@@ -66,19 +66,35 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
 #bigMap.plate-large svg{max-height:none}
 @media(max-width:550px){.plate-bar{gap:6px;padding:8px 10px}.plate-choice{flex:1 1 100%;font-size:.9rem}.plate-bar button{font-size:.85rem}.plate-table{font-size:.83rem}.floor-plate{padding:12px 8px}.plate-table td,.plate-table th{padding:7px 4px}}
 @media print{.plate-bar,.wall-directory,.build-note{display:none!important}.work-plate,.floor-plate{border:0;padding:0}.floor-plate svg,.work-plate figure{break-inside:avoid}.floor-plate svg{max-height:85mm}.work-plate table{width:100%;overflow:visible}.work-plate thead{display:table-header-group}.work-plate tr{break-inside:avoid}.work-plate h3{break-after:avoid}}
+
+.ref-navigation{margin:18px 0 8px;font-size:.91rem}.ref-navigation summary{cursor:pointer;font-weight:650;padding-block:8px}.rail-title a{color:inherit;text-decoration:none}
+.field-index{display:grid;gap:16px}.field-stage,.field-card{border:1px solid var(--line);border-radius:9px;background:white;overflow:hidden}
+.field-order{margin:12px 0 18px;padding:12px 15px;border-left:3px solid #547f70;background:#eaf2ed}.field-order>strong{font-size:.93rem}.field-order>div{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px}.field-order-link{display:inline-flex;align-items:center;min-height:42px;padding:0 4px;font-weight:650;text-decoration-thickness:1px}.field-order span{color:#688277}
+.field-stage{padding:clamp(13px,2vw,24px)}.field-stage>header{display:flex;align-items:center;gap:11px}.field-stage h2{margin:0}.field-stage h2 a{text-decoration:none;color:var(--ink)}.field-stage h2 a:hover{text-decoration:underline}.field-stage>p{margin:8px 0 14px;max-width:76ch;color:var(--mut)}
+.crew-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.crew-lane{border:1px solid var(--line);min-width:0;border-radius:6px;background:white;overflow:hidden}.crew-lane h3{font-size:.91rem;padding:8px 12px;margin:0;color:#235e54;background:#edf5f0;font-weight:700}
+.field-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:9px 12px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.32}.field-row:hover{background:#f0f6f1}.field-row>span:last-child:not(:first-child){font-size:1.3rem;color:#53726c}.field-row small{color:var(--teal)}
+.field-card .field-actions{margin:0;padding:clamp(15px,2vw,24px);list-style:none;counter-reset:action;display:grid;gap:13px}
+.field-actions li{position:relative;counter-increment:action;padding-left:2.25em;max-width:84ch;line-height:1.53}.field-actions li:before{position:absolute;left:0;top:.02em;content:counter(action);font:650 .84rem/1.6 var(--mono);width:1.65rem;text-align:center;color:#24554e;border-radius:4px;background:#e7f1eb}
+.field-illustration{border-block:1px solid var(--line)}.field-controls{display:flex;justify-content:flex-end;padding:7px 15px;background:#f2f6f3;border-bottom:1px solid var(--line)}.field-controls button{min-height:42px}.field-figure{background:#fff;padding:clamp(8px,1.7vw,20px);min-width:0}.field-figure figure{margin:0}.field-figure svg{max-width:100%;width:100%;height:auto;display:block;margin-inline:auto}.field-figure>svg,.field-figure>figure>svg{max-width:760px}.field-figure>table,.field-figure>figure{margin-inline:auto}.field-figure figcaption{margin:6px 0;color:var(--mut)}.field-figure th{text-align:left}
+.field-figure details summary{cursor:pointer}.field-stop,.field-check,.field-handoff{margin:0;padding:13px clamp(15px,2vw,24px)}.field-stop{background:#fff3e3;border-left:4px solid #b06a2c}.field-check{background:#edf5f0}.field-handoff{border-bottom:1px solid var(--line);background:white}.field-stop p,.field-check p,.field-handoff p{margin:3px 0;max-width:84ch}
+.field-figure.field-expanded{max-width:none}#bigMap.field-expanded svg{max-width:none!important}#bigMap.field-expanded{min-width:100%;background:white}
+.field-pager{flex-wrap:wrap}.field-pager a{white-space:normal}
+@media(max-width:550px){.crew-lanes{grid-template-columns:1fr}.field-stage>p{font-size:.94rem}.field-figure{padding:8px}.field-figure table{font-size:.9rem}}
+@media print{.field-controls,.field-pager,.field-card .stepfoot{display:none!important}.field-card{border:0;overflow:visible}.field-actions li,.field-handoff,.field-check,.field-stop,.field-figure svg{break-inside:avoid}.field-figure>svg,.field-figure>figure>svg{max-width:156mm;max-height:98mm}.field-figure,.field-card .field-actions{padding:6px}.field-figure .table-scroll{overflow:visible}.field-figure .disclosure{break-inside:auto}}
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">Skip to guide</a>
 <header class="mast">
-  <a class="brand" href="#/overview" aria-label="Orama field guide overview"><svg viewBox="0 0 39 39" aria-hidden="true"><rect x="1" y="1" width="37" height="37" rx="5" fill="#d5ece0"/><path d="M9 28V10h21m-18 9h11v9m-2-13h8v7" fill="none" stroke="#193b3e" stroke-width="3.3"/></svg><span>ORAMA</span></a>
+  <a class="brand" href="#/build" aria-label="Orama field guide overview"><svg viewBox="0 0 39 39" aria-hidden="true"><rect x="1" y="1" width="37" height="37" rx="5" fill="#d5ece0"/><path d="M9 28V10h21m-18 9h11v9m-2-13h8v7" fill="none" stroke="#193b3e" stroke-width="3.3"/></svg><span>ORAMA</span></a>
   <span class="mast-name">Field guide</span>
-  <nav class="global" aria-label="Site"><a href="#/overview" data-top="guide">Guide</a><a href="#/parts" data-top="parts">Parts index</a><a href="#/materials" data-top="materials">Order check</a><a href="#/assembly" data-top="assembly" id="openAssembly"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6zM3 6l7 4 7-4m-7 4v8"/></svg><span>3D assembly</span></a></nav>
+  <nav class="global" aria-label="Site"><a href="#/build" data-top="guide">Guide</a><a href="#/parts" data-top="parts">Parts index</a><a href="#/materials" data-top="materials">Order check</a><a href="#/assembly" data-top="assembly" id="openAssembly"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6zM3 6l7 4 7-4m-7 4v8"/></svg><span>3D assembly</span></a></nav>
 </header>
 <div class="shell">
 <aside class="rail" aria-label="Guide navigation"><div class="rail-inner">
-  <a href="#/overview" class="project"><strong>Booth 494</strong><span>I/ITSEC 2026 · Orlando</span></a>
+  <a href="#/build" class="project"><strong>Booth 494</strong><span>I/ITSEC 2026 · Orlando</span></a>
   <a class="overview-link" href="#/overview" id="overviewNav">Plan overview</a>
-  <h2 class="rail-title">Construction phases</h2><nav id="phaseNav" aria-label="Construction phases"></nav>
+  <h2 class="rail-title"><a id="buildHome" href="#/build">Crew build order</a></h2><nav id="buildNav" aria-label="Crew build order"></nav>
+  <details id="refNavigation" class="ref-navigation"><summary>Detailed reference cards</summary><nav id="phaseNav" aria-label="Reference phases"></nav></details>
   <div id="progressBox" class="progressBox"></div>
 </div></aside>
 <main id="main" tabindex="-1">
@@ -649,13 +665,13 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
           'Check field edges, corner overlaps and board joints against the issued backing layout before measuring a cap width. Label each offcut with the wall, face and end.'],
         'Five end tags each identify the correct receiving surface, finish thickness, attachment and corner treatment.',finish+' · post-bounded field review',
         'Backing at free tips and cap fasteners into heavy posts are unresolved. Hold end-cap installation and any joint whose receiver is unspecified.'),
-      step('cut-ticket','Write one cut ticket before marking a sheet','Turn the face schedule into a measured ticket that another crew member can read back.',ids('wall','B E H'),'faces',
-        ['Wall-face schedule','Cut-ticket labels','Tape measure','Pencil','Backing layout'],[
-          'Write wall ID, face, piece position, actual field width, measured height and orientation on the ticket. Mark the nearest backed edges on a small sketch. Have the measurer read the numbers to a second person.',
-          'For example, B’s 75-in inner face is budgeted as a 48-in and a 27-in piece. E’s 147-in front face is budgeted as 32, 48, 48 and 19 in. Field measurements determine the final tickets.',
-          'Pair B’s planned 27-in piece and E’s planned 19-in piece on the same 48-in stock width when the actual heights, orientation and kerf allow. The H 16-in and 29-in widths are another planned pairing.',
-          'Label every resulting piece with its destination. Keep remaining offcuts for the five narrow closures until those have been measured.'],
-        'The cutter and measurer agree on one face, one backed location and the actual dimensions. Each paired piece retains its own ticket.',finish),
+      step('cut-ticket','Measure one piece of drywall','Measure the space on the wall and give the cutter one width and one height.',ids('wall','B'),'faces',
+        ['Tape measure','Pencil','Drywall T-square'],[
+          'Start where the next board belongs. Measure across from its starting edge to the finished end or to the middle of the stud shared by the next board. Check the width at the top and bottom.',
+          'Measure the height on both sides. Allow for the top and bottom gaps on the approved wall drawing. If the readings differ, tell the cutter which edge each number belongs to.',
+          'Give the cutter the wall letter, the side facing you, and the width and height. The 27-inch piece shown here is only an example. Use the measurements from your wall.',
+          'On the sheet, measure from the same factory edge at both ends and connect the marks. After cutting, write the wall letter and side on the back of the piece.'],
+        'The cutter can point to where the piece goes and which side of the pencil line to keep.',finish),
       step('fit-board','Mark, cut and check a released board piece','Use a field-measured board ticket and the board manufacturer’s technique.',walls,'faces',
         ['Approved board ticket','Pencil','Drywall T-square','Utility knife','Drywall rasp','Eye and hand protection'],[
           'Confirm the wall letter, face, actual width and height, specified clearance and backing positions. Mark the rear of the piece with its destination. Support the sheet and have a trained crew member control the cut.',
@@ -3097,24 +3113,20 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       ['End','Plan (X, Y) in','Close-up check']);
   }
   function cutTicket(){
-    const x=38,k=8.7;
-    function nesting(y,pieces){
-      let offset=0,draw='';
-      pieces.forEach(([width,label,fill])=>{
-        draw+=rect(x+offset*k,y,width*k,40,fill,C.gray,1);
-        if(width>4)draw+=text(x+(offset+width/2)*k,y+25,label,16,C.ink,'middle',true);
-        offset+=width;
-      });
-      return draw;
-    }
-    const svg=dim([x,36],[x+48*k,36],'48 in stock width')+
-      nesting(54,[[27,'B inner · 27','#c2dbd7'],[19,'E front · 19','#d5e3ec'],[2,'','#eedfc6']])+
-      text(456,117,'2 in left',14,C.ochre,'end',true)+
-      nesting(142,[[16,'H front · 16','#c2dbd7'],[29,'H front · 29','#d5e3ec'],[3,'','#eedfc6']])+
-      text(456,205,'3 in left',14,C.ochre,'end',true)+text(38,248,'Widths in inches  ·  two separate stock sheets',16,C.muted);
-    return plate('Pair measured pieces on a 48 in sheet','These two layouts illustrate the planning allowance. The nominal remainder precedes actual trim and cutting loss. Pair pieces only if the measured height and edge orientation also fit.',svg,
-      [['Stock','48 × 96 × ½ in'],['Ticket for each piece','Wall, face and position']],
-      [['Record before marking','Measured width × height, orientation and adjoining backed edges.'],['Mark each finished piece','Copy its ticket ID onto the back and read the two dimensions back to the measurer.']],['Cut ticket','Field entry']);
+    // The sheet is drawn at 2 SVG units per inch. The dashed line is 27 in
+    // from the left factory edge, leaving 21 in to the right before any trim.
+    const left=62,top=42,scale=2;
+    const width=48*scale,height=96*scale,cut=left+27*scale,right=left+width;
+    const svg=rect(left,top,width,height,'#ede9df',C.gray,1.5)+
+      rect(left,top,cut-left,height,'#a9d7ca',C.tealDark,1)+
+      dim([left,26],[right,26],'48 in')+line(cut,top,cut,top+height,C.amber,2.5,'6 3')+
+      dim([left,253],[cut,253],'27 in')+
+      line(cut,84,205,66,C.amber,1.7)+text(216,70,'Cut on this line',20,C.amber,'start',true)+
+      line(90,148,205,133,C.tealDark,1.5)+text(216,139,'Keep the green piece',19,C.tealDark,'start',true)+
+      line(138,197,205,193,C.gray,1.4)+text(216,199,'Save the offcut',18,C.muted);
+    return plate('One drywall sheet, one cut','Example only. If the last piece on the inside of wall B measures 27 inches wide, mark 27 inches from the same long edge at both ends of a fresh sheet. Join the marks with a straight line. Measure the height separately.',svg,
+      [['New sheet','48 in wide by 96 in tall'],['Green piece in this example','27 in wide, cut height to fit']],
+      [['Where to measure','From the edge of the last board to the planned finished edge or the middle of the stud that will support the next joint.'],['What to write on the back','Wall letter, which side, width and height. For the pictured piece: B / inside / 27 in wide / your measured cut height.']],['Check','What to do']);
   }
   function fitBoard(){
     const bd='#e4dbc7',paper='#faf8ef';
@@ -3150,6 +3162,540 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   window.TaskPlates={render,stepIds:[...Object.keys(plates),...closeout]};
 })();
 </script>
+<script>/* Four field cards for laying out the booth and preparing track on the bench. */
+(() => {
+  'use strict';
+  const ink='#173b45', muted='#415f67', teal='#11695d', pale='#d6eae4';
+  const linework='#78938e', kraft='#efe3cc', cut='#9c451d';
+  const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function svg(height,title,description,body) {
+    return `<svg class="start-diagram" xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 440 ${height}" role="img" aria-label="${esc(title)}" style="display:block;height:auto;font-family:system-ui,sans-serif"><title>${esc(title)}</title><desc>${esc(description)}</desc>${body}</svg>`;
+  }
+  const rect=(x,y,w,h,fill,stroke=linework,weight=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${weight}"/>`;
+  const label=(x,y,s,size=14,anchor='middle',color=ink)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="650">${esc(s)}</text>`;
+  const line=(x1,y1,x2,y2,color=linework,width=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="'+dash+'"':''}/>`;
+  const dimension=(x1,x2,y,s)=>line(x1,y,x2,y)+line(x1,y-3,x1,y+4)+line(x2,y-3,x2,y+4)+label((x1+x2)/2,y-5,s,13);
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="${teal}"/>`;
+
+  function plywoodCut() {
+    // Show the single parent sheet as a face, rather than a stack of strips.
+    const x=89,y=48,w=260,h=130;
+    let art=dimension(x,x+w,y-8,'96 in')+
+      rect(x,y,w,h/2,pale)+rect(x,y+h/2,w,h/2,kraft)+
+      label(x+w/2,y+39,'KEEP   ·   96 × 24 in',18,'middle',teal)+
+      label(x+w/2,y+108,'Offcut',16,'middle',muted)+
+      line(x-7,y+h/2,x+w+7,y+h/2,cut,2.6,'6 4')+
+      line(78,y,78,y+h/2)+line(74,y,82,y)+line(74,y+h/2,82,y+h/2)+
+      label(68,y+37,'24 in',14,'end')+
+      line(365,y,365,y+h)+line(361,y,369,y)+line(361,y+h,369,y+h)+
+      `<g transform="translate(386 ${y+h/2}) rotate(-90)">${label(0,0,'48 in',14)}</g>`+
+      line(33,206,72,206,cut,2.6,'6 4')+label(82,211,'Cut along the 96 in length',15,'start',cut);
+    return svg(225,'Plywood sheet 6. One full-length cut.','Starting with a 48 by 96 inch sheet, measure 24 inches from the same long edge at both ends. The kept area spans the full 96 inches.',art);
+  }
+
+  function plywoodPlace(plan) {
+    const x=40,y=49,k=1.5;
+    let art=rect(x,y,240*k,120*k,'#f9f7f0');
+    for(const p of CrewModel.physicalSheets(plan)) {
+      const left=x+(p.x-p.width/2)*k,top=y+(p.y-p.depth/2)*k;
+      const strip=p.depth<48;
+      art+=rect(left,top,p.width*k,p.depth*k,strip?'#add6c8':p.x%96<48?'#e8f1ee':'#d6e8e4')+
+        label(x+p.x*k,y+p.y*k+5,strip?'One 96 × 24 strip':p.label,strip?13:15);
+    }
+    art+=label(x,y-13,'Rear left',14,'start')+label(x+360,y-13,'Rear right',14,'end')+
+      label(x+180,y-13,'20 ft',14)+
+      `<g transform="translate(22 ${y+90}) rotate(-90)">${label(0,0,'10 ft',14)}</g>`+
+      label(x+108,y+165,'Open seating',14,'middle',muted)+
+      label(x,y+204,'Front left',14,'start')+label(x+360,y+204,'Front right',14,'end')+label(x+180,y+204,'Expo aisle',14);
+    for (const [dx,dy] of [[0,0],[360,0],[0,180],[360,180]]) art+=dot(x+dx,y+dy);
+    return svg(266,'Place five full panels and one front strip.','Rear-left is the starting corner. The five full sheets run left to right. The single strip completes the front right, under sheets four and five in this view.',art);
+  }
+
+  function wallBands(plan) {
+    return plan.items.filter(w=>w.type==='wall').map(w=>{
+      const horizontal=w.y1===w.y2;
+      const left=Math.min(w.x1,w.x2)-(horizontal?0:w.thickness/2);
+      const rear=Math.min(w.y1,w.y2)-(horizontal?w.thickness/2:0);
+      return {id:w.id.slice(5),left,rear,width:horizontal?Math.abs(w.x2-w.x1):w.thickness,
+        depth:horizontal?w.thickness:Math.abs(w.y2-w.y1)};
+    }).sort((a,b)=>a.id.localeCompare(b.id));
+  }
+  function tapeTracks(plan) {
+    const bands=wallBands(plan), x=32,y=39,k=1.55;
+    let art=rect(x,y,240*k,120*k,'#f0f5f2');
+    const offset={A:[0,16],B:[-12,5],C:[-6,-9],D:[-13,5],E:[0,-8],
+      F:[-12,5],G:[0,-9],H:[0,-9],I:[12,5],J:[0,-9]};
+    for(const b of bands)art+=rect(x+b.left*k,y+b.rear*k,b.width*k,b.depth*k,teal,teal,.7);
+    for(const b of bands){
+      const [dx,dy]=offset[b.id];
+      art+=label(x+(b.left+b.width/2)*k+dx,y+(b.rear+b.depth/2)*k+dy,b.id,14);
+    }
+    art+=label(x,y-12,'Rear left',13,'start')+label(x+372,y-12,'Rear right',13,'end')+
+      label(220,y+207,'Front / expo aisle',13);
+    const rows=bands.map(b=>`<tr><th scope="row">${b.id}</th><td>${b.left}–${b.left+b.width}</td><td>${b.rear}–${b.rear+b.depth}</td></tr>`).join('');
+    const sample=rect(37,132,367,16,kraft)+line(44,125,44,147,ink,1)+
+      label(44,166,'Rear edge',13,'start')+label(398,166,'Aisle side',13,'end')+
+      '<path d="M123 93 V130 H255 V93" fill="none" stroke="#588079" stroke-width="4"/>'+
+      rect(257,62,41,69,pale,teal)+rect(99,129,22,3,'#e5a74f',cut)+rect(257,129,22,3,'#e5a74f',cut)+
+      label(183,112,'Steel track',14)+label(307,84,'Drywall',14,'start',teal)+
+      line(44,50,44,127,linework,1,'3 3')+line(298,26,298,62,linework,1,'3 3')+
+      line(256,58,256,91,linework,1,'3 3')+dimension(44,298,30,'3 in to finished face')+
+      dimension(44,256,59,'2½ in to steel edge')+
+      label(223,202,'Tape the two outside edges of the metal.',15);
+    return svg(253,'Where each finished wall sits on the floor.','All ten wall outlines in plan with their letters. The table gives their distances from the rear-left booth corner.',art)+
+      '<details class="disclosure"><summary>Measurements for all ten wall outlines</summary><div class="body"><table class="plate-table"><caption>Finished wall edges, in inches</caption><thead><tr><th scope="col">Wall</th><th scope="col">From left edge</th><th scope="col">From rear edge</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>'+
+      '<details class="disclosure"><summary>How to use the track and drywall as a template</summary><div class="body">'+svg(217,'Wall A, looking at the end of a sample track.','Example with a single half-inch layer of drywall directly on the aisle face. Masking tape on the plywood sits immediately outside each track edge.',sample)+'</div></details>';
+  }
+
+  function railLabel() {
+    function channel(x,y,length,tag) {
+      const right=x+length;
+      return `<path d="M${x} ${y} l12 -7 H${right+12} l-12 7Z" fill="#cadad8" stroke="#65837f"/>
+        <path d="M${x} ${y} H${right} v22 H${x}Z" fill="#e5efed" stroke="#65837f"/>
+        <path d="M${right} ${y} l12 -7 v22 l-12 7Z" fill="#b1c9c5" stroke="#65837f"/>`+
+        label(x+length/2,y+16,tag,14,'middle',ink);
+    }
+    const art=dimension(52,391,43,'One stock track · 120 in')+
+      channel(47,64,335,'10 ft ProTRAK')+
+      line(54,102,393,102,'#b8c9c6',1,'4 5')+
+      label(54,127,'Example labels on two cut pieces',15,'start')+
+      channel(58,151,239,'A   BOTTOM   1')+channel(58,202,239,'A   TOP   1')+
+      label(57,253,'Write the measured cut length on each piece.',14,'start',muted);
+    return svg(266,'Write A, top or bottom, and the piece number on each rail.','The stock track is ten feet long. Two sample sections illustrate matching labels only. Their cut lengths come from the wall detail.',art);
+  }
+
+  window.FieldStart=[
+    {id:'plywood-cut',title:'Cut one strip from plywood sheet 6',crew:'Floor crew',action:'Keep sheets 1–5 whole. Sheet 6 supplies the strip at the front right of the booth.',
+      drawing:plywoodCut,steps:[
+        'Label five full 48 × 96 in sheets S1 through S5. Set them aside.',
+        'On sheet 6, measure 24 in from the same long edge at both ends. Join the marks with one straight line. Write KEEP on the 24 in side.',
+        'Have the saw operator support the sheet and offcut and cut on the offcut side of the line. Label the kept piece FRONT RIGHT. S7a and S7b on the old map are the two halves of this one piece.'
+      ],check:'You have five full sheets, one 96 × 24 in strip, and a separate offcut.'},
+    {id:'plywood-place',title:'Find the four booth corners and lay the plywood',crew:'Floor crew',action:'Start at the rear-left corner. The strip goes at the opposite corner, beside the aisle.',
+      drawing:plywoodPlace,steps:[
+        'Find the assigned booth boundaries and the front aisle. With a tape measure, check 20 ft along the rear and front, and 10 ft down both sides. If the shape looks skewed, both diagonals should measure about 268⅓ in.',
+        'Put down the floor protection specified for this booth. Start S1 at the rear left, with its 96 in edges pointing toward the aisle. Lay S2, S3, S4 and S5 to its right, aligning their rear edges and allowing the joint gaps in the floor detail.',
+        'Turn the 96 × 24 in strip so its long edge runs along the aisle. Place it directly in front of S4 and S5. The front-left 144 × 24 in stays open. Keep S1–S3 full length unless the lead confirms a trim after checking table feet, floor edges and brace positions.'
+      ],check:'All six pieces fit inside the booth. The front-right strip reaches the aisle and has no joint in the middle.'},
+    {id:'tape-tracks',title:'Tape the floor rail positions',crew:'Layout crew',action:'Use the same rear-left corner for every measurement. X means across to the right. Y means toward the aisle.',
+      drawing:tapeTracks,steps:[
+        'Start with A along the back. Open the table below the drawing for each wall’s edges. For A, the finished wall spans 0–240 in across and 0–3 in from the rear. The face toward the aisle is at 3 in.',
+        'Use the wall detail to pick the finished face that must line up with your mark. Hold actual drywall and a short piece of track together on that line, including any specified spacer. For example, one ½ in sheet directly on A’s aisle side puts that metal edge 2½ in from the rear. Use that offset only if your wall detail matches.',
+        'Place masking tape on the plywood just outside both metal edges, leaving the space between the tapes clear for the track. Repeat at both ends of the run and carry the tape straight between them. Write the wall letter beside it. At a corner, use the joint drawing to find where each steel piece ends.',
+        'Check the three passage widths between their finished faces. The map shows 51 in at B–C, 42 in at D–H and 42 in at F–J. If the finished-face position or corner detail is missing, mark the wall outline and leave the rail lines for the lead.'
+      ],check:'The crew can point to each track’s two edges and each passage still has its planned finished width.'},
+    {id:'cut-tracks',title:'Cut and label the bottom and top tracks for A first',crew:'Track cutting crew',action:'Bring the rear-wall pieces to the framing crew first. Keep cutting the remaining released pieces at the bench while framing gets underway.',
+      drawing:railLabel,steps:[
+        'Bring U-shaped 10 ft ProTRAK to the bench. The continuous-track plan sets aside four full sticks for A, two for the bottom and two for the top. A is 240 in across its finished face. Get each steel cut length and joint position from the detail for the frame you are building.',
+        'Measure each required length along the stock. Make a square cut mark, cut with the tool appropriate for that stock, then measure the piece again. Use the top and bottom lengths listed for that section.',
+        'Use a Sharpie on the metal. Write the wall letter, BOTTOM or TOP, the piece number and its measured length. Stack the pieces in order from the left end of A. Deliver A first, then cut B and the remaining walls in the framing lead’s order.',
+        'If the only dimensions available are from the earlier heavy-post design, keep the stock full length. The cutting crew can sort stock and prepare labels while the lead gets the dimensions for the frame being built.'
+      ],check:'Every delivered piece has a wall, a position, a number and a verified length. Each top and bottom piece goes to the matching section.'}
+  ];
+})();
+</script>
+<script>/* Crew-facing work order. Wall letters refer to finished R1 wall bands. */
+(() => {
+  'use strict';
+  const teal='#086c62', dark='#183942', grey='#81949b', light='#d7e2e1', blue='#32637a', amber='#96511d';
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const line=(x1,y1,x2,y2,color,width=2,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+  const rect=(x,y,w,h,fill,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const text=(x,y,s,size=15,color=dark,anchor='start',weight=550)=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" font-weight="${weight}">${esc(s)}</text>`;
+  const path=(d,color,width=2,fill='none')=>`<path d="${d}" stroke="${color}" stroke-width="${width}" fill="${fill}" stroke-linejoin="round"/>`;
+  const plate=(title,desc,h,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 ${h}" role="img" aria-label="${esc(title)}" style="display:block;width:100%;max-width:760px;height:auto;margin:auto;font-family:system-ui,sans-serif"><title>${esc(title)}</title><desc>${esc(desc)}</desc>${body}</svg>`;
+  const fig=(svg,cap)=>`<figure class="crew-field-figure" style="margin:0">${svg}<figcaption>${cap}</figcaption></figure>`;
+  const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4" fill="white" stroke="${c}" stroke-width="2"/>`;
+  const mapLabels={A:[116,10],B:[8,24],C:[73,35],D:[106,62],E:[64,75],F:[143,101],G:[188,114],H:[193,35],I:[232,61],J:[212,75]};
+  const X=x=>34+1.72*x,Y=y=>30+1.34*y;
+  function planMap(plan,title,letters,caption,points=[]){
+    const selected=new Set(letters);
+    let art=rect(X(0),Y(0),240*1.72,120*1.34,'#f6f7f5',light)+text(34,19,'Rear of booth',15);
+    for(const i of plan.items.filter(i=>i.type==='table')){
+      art+=rect(X(i.x-i.width/2),Y(i.y-i.depth/2),i.width*1.72,i.depth*1.34,'#efe6d5','#c8b799');
+    }
+    const walls=plan.items.filter(i=>i.type==='wall');
+    for(const i of [...walls].sort((a,b)=>Number(selected.has(a.id.slice(5)))-Number(selected.has(b.id.slice(5))))){
+      const key=i.id.slice(5), hot=selected.has(key);
+      art+=line(X(i.x1),Y(i.y1),X(i.x2),Y(i.y2),hot?teal:'#b7c7c8',hot?6:3);
+    }
+    for(const k of letters){
+      const [x,y]=mapLabels[k];
+      art+=text(X(x),Y(y),k,18,teal,'middle',750);
+    }
+    for(const [x,y] of points)art+=dot(X(x),Y(y),dark);
+    art+=text(34,217,'Expo aisle',15);
+    return fig(plate(title,caption,225,art),esc(caption));
+  }
+  function aDrawing(plan){
+    const profile=
+      rect(51,74,115,13,'#dfd0ae','#a4906d')+
+      path('M85 61 V73 H132 V61',teal,4)+
+      path('M85 31 V20 H132 V31',teal,4)+
+      rect(97,24,22,45,'#d3e3e1',grey,1.5)+
+      line(133,21,192,21,grey)+text(200,26,'Top track opens down',15)+
+      line(121,48,192,48,grey)+text(200,53,'One upright stud',15)+
+      line(134,71,192,71,grey)+text(200,77,'Bottom track opens up',15);
+    return planMap(plan,'Wall A at the rear edge',['A'],'A is the 240 in finished rear wall. Cut and label A’s track first.')+
+      fig(plate('How the two track channels face','The legs of the top track point down and those of the bottom track point up. One stud is shown between them above plywood.',105,profile),'Enlarged end view. The piece count and screw positions come from the drawing for the frame being built.');
+  }
+  function cornerDrawing(){
+    // Separate the locator, the plan section through the studs, and the board-screw inset.
+    // The AWCI drawing supplies the standard nonstructural reference; this is an original identification sketch.
+    const board='#e3cfa8', steelA=blue, steelB=teal;
+    const art=
+      text(20,23,'Looking down on the rear-left corner',19,dark,'start',700)+
+      rect(32,50,228,42,'#eaf0ef')+rect(32,92,40,115,'#e1efec')+
+      rect(74,92,186,8,board)+rect(72,100,8,107,board)+
+      path('M56 55 V50 H33 V91 H56 V86',steelA,3.5)+
+      path('M100 55 V50 H76 V91 H100 V85',steelA,3.5)+
+      path('M39 119 H33 V94 H70 V119 H64',steelB,3.5)+
+      text(43,79,'1',14,steelA,'middle',700)+text(87,79,'2',14,steelA,'middle',700)+text(53,113,'3',14,steelB,'middle',700)+
+      text(127,78,'A · rear wall',16,steelA,'start',700)+text(90,154,'B · left return',16,teal,'start',700)+
+      line(93,102,93,85,amber,2)+line(89,102,97,102,amber,2)+
+      line(95,102,248,129,grey)+text(255,133,'Board screw',15)+
+      line(99,90,226,90,grey)+line(226,90,249,74,grey)+text(255,78,'Steel flange',15)+
+      dot(45,92,amber)+line(43,96,13,162,amber,1.5)+text(13,181,'See',12,amber)+text(13,197,'zoom',12,amber)+
+      text(28,232,'Blue  A studs',15,steelA)+text(174,232,'Teal  B stud',15,steelB)+text(306,232,'Tan  drywall',15,amber);
+    const zoom=text(20,25,'Zoom · where the two steel studs touch',18,dark,'start',700)+
+      path('M44 71 H199 V45',steelA,7)+path('M43 79 H194',steelB,7)+
+      path('M109 111 Q121 120 133 111 L124 108 V60 L121 47 L118 60 V108 Z',dark,1.5,'#738890')+
+      path('M118 60 L125 56 M118 67 L125 63 M118 74 L125 70 M118 81 L125 77 M118 88 L125 84 M118 95 L125 91 M118 102 L125 98',dark,1)+
+      line(196,54,235,45,grey,1.3)+text(243,50,'A stud · flange',15,steelA)+
+      line(180,80,235,89,grey,1.3)+text(243,94,'B stud · web',15,steelB)+
+      line(131,112,234,126,grey,1.3)+text(243,132,'Metal framing screw',15,dark)+
+      text(22,166,'One example screw shown. Drawing is enlarged.',15);
+    return fig(plate('A and B meet at 90 degrees','Typical three-stud backing shown in plan, with two studs in A and a stud turned a quarter turn for B. Tan outlines identify the adjoining board faces.',248,art),
+      'Only the inward drywall is shown. It covers the front of A and the right side of B. The board screw goes through the drywall into a steel flange.')+
+      fig(plate('Example metal-to-metal joint in the three-stud corner','Schematic enlarged stud contact. A metal framing screw passes through two touching steel members. The head rests against the first member.',185,zoom),
+      'The AWCI partition detail calls for self-tapping framing screws where studs join. The enlarged example shows the screw passing through the B stud’s broad back (web) into the A stud’s flat side (flange). Use the booth connection drawing for the actual fittings, screw type, count and spacing. <a href="https://www.awci.org/wp-content/uploads/Interior-Wall-3-Stud-Corner-Detail.pdf" target="_blank" rel="noopener">AWCI three-stud drawing (PDF)</a> · <a href="https://www.steelframing.org/assets/ConsDetails/Nonstructural/Images/Wall%203%20Stud%20Corner.JPG" target="_blank" rel="noopener">Original corner image</a>.');
+  }
+  function braceDrawing(){
+    const a=text(20,25,'Looking at a wall face',16,dark,'start',700)+
+      path('M27 133 V53 H197 V133 Z',grey,3)+line(41,123,173,63,teal,4,'6 4')+
+      text(24,157,'Slopes in height',15,teal)+
+      text(251,25,'Looking down from above',16,dark,'start',700)+
+      path('M259 137 V54 H442',grey,4)+line(259,121,387,54,blue,4,'6 4')+
+      text(252,157,'Stays at one height',15,blue);
+    return fig(plate('Two meanings of a diagonal at a corner','A diagonal in a vertical plane changes height. A diagonal across the corner in plan can stay at the same height. Sample lines show direction only.',178,a),'Compare the views before cutting. The booth detail must name the high and low attachment points or give the common height for an overhead tie.');
+  }
+  function jackDrawing(){
+    let a=text(20,25,'Rear-wall jack count requested',18,dark,'start',700);
+    for(let k=0;k<4;k++){
+      const x=25+k*113;
+      a+=path(`M${x} 117 v-60 l55 60 z`,grey,3,'#e6eeeb')+text(x+19,148,'A'+(k+1),17,teal,'middle',700);
+    }
+    a+=text(20,179,'Counts only. Locations and sizes are still open.',15,dark);
+    const detail=text(20,24,'One rear-wall jack · side view',18,dark,'start',700)+
+      rect(39,43,12,118,'#a7bfc8',blue,2)+rect(52,64,10,18,'#6c8e93',dark,1.5)+
+      line(59,75,192,153,teal,8)+line(48,160,202,160,grey,8)+line(23,166,227,166,'#bbaa87',3)+
+      rect(78,133,56,21,'#c9ae89','#876b48',1.5)+
+      path('M72 142 V157 H141 V142',dark,2.5)+path('M89 155 V130 H124 V155',amber,2)+
+      line(61,68,224,49,grey,1.3)+text(234,53,'Fitting into wall frame',15)+
+      line(113,107,223,83,grey,1.3)+text(234,88,'Diagonal leg',15)+
+      line(124,132,225,119,grey,1.3)+text(234,124,'Retained ballast',15)+
+      line(192,160,225,158,grey,1.3)+text(234,162,'Floor leg',15)+
+      text(20,196,'Footprint, fittings and ballast are still to be sized.',15,dark);
+    return fig(plate('Four proposed rear-wall jacks','Four individual support diagrams for the proposed quantity.',197,a),'These four symbols count the jacks. Their positions along A still need to be specified.')+
+      fig(plate('Names of the parts of a proposed wall jack','One conceptual jack in side view shows a connection to the steel frame, a diagonal leg, a leg against the floor and retained ballast on a support if called for.',213,detail),
+      'The wall fitting connects to the receiving frame specified on the booth drawing. If that drawing calls for ballast, it must also show how the weight is supported and held to the foot.');
+  }
+  function bridgeDrawing(){
+    const a=text(22,26,'Side view across a passage',18,dark,'start',700)+
+      path('M60 166 V70 H81 V166',grey,3,'#dfe8e7')+
+      path('M353 166 V70 H374 V166',grey,3,'#dfe8e7')+
+      line(72,58,362,58,teal,4,'7 5')+dot(72,58,teal)+dot(362,58,teal)+
+      line(216,65,216,146,grey,1.5)+line(206,146,226,146,grey)+
+      text(228,114,'Clear height',15)+line(47,166,391,166,grey,1.5)+
+      text(50,193,'Wall end 1',16)+text(314,193,'Wall end 2',16);
+    return fig(plate('Two receiving walls and a proposed overhead crossing','Shows the information needed for an overhead connection without assigning receiving walls or dimensions.',209,a),'Read both wall letters, the supporting studs, the clear height and each end fitting from the booth drawing. The dashed line shows the idea of a bridge.');
+  }
+  function sequenceMap(plan,which){
+    if(which==='dc')return planMap(plan,'Wall four is D and wall five is C',['E','D','C'],'From the T in E, D goes toward the rear. At the rear end of D, C turns left.',[[100.5,79.5],[100.5,40.5]]);
+    if(which==='u')return planMap(plan,'Walls six, seven and eight form the right-hand U',['H','I','J'],'Start H, turn toward the aisle at I and turn left at J. The two dots mark the H–I and I–J corners.',[[238.5,40.5],[238.5,79.5]]);
+    if(which==='u-head')return planMap(plan,'First overhead work group',['A','H','I','J'],'This work group connects the right-hand U to rear wall A and ties the U together overhead. Each end location comes from the booth connection drawing.');
+    if(which==='fg')return planMap(plan,'Wall nine is F and wall ten is G',['E','F','G'],'F turns from the right end of E toward the aisle. G turns right from F, parallel to rear wall A.',[[148.5,79.5],[148.5,118.5]]);
+    if(which==='fg-head')return planMap(plan,'Final overhead work group',['F','G'],'This final group serves F and G. The booth connection drawing must identify the opposite support for each bar.');
+    return planMap(plan,'Wall E and the desk side',['B','E'],'B meets E at its aisle-side end. E runs 150 in rightward behind the two desks. The desk side faces the expo aisle.',[[1.5,79.5]]);
+  }
+  window.FieldFrame=[
+    {id:'frame-a',title:'Start with the long rear wall A',crew:'Framing crew · track crew continues cutting',action:'Use the A bundles first. A runs along the back edge of the booth.',drawing:aDrawing,
+      steps:[
+        'Lay the A bottom-track pieces end to end along the rear tape line, channel opening up. Keep the matching top pieces beside them. The finished wall is 240 in long.',
+        'Check how the floor panels join where A crosses them. Use the specified floor joint and track fasteners. A track spanning a plywood seam does not by itself make that seam a structural joint.',
+        'Use the upright count, spacing, heights and end detail on the current A framing drawing. Mark both tracks together so the upper and lower marks match. The cut crew can continue preparing the next labeled track bundles.',
+        'Assemble A in the position and order shown on its erection drawing. Put the specified temporary support in place for the first lift or first upright. Keep the frame flat if that method is missing.'
+      ],hold:'Before securing the floor or standing A, the lead needs the floor joint, A base, current stud layout and first temporary support details.',check:'Both ends of A match the rear tape line. The lead has checked the first stable condition before anyone lets go.'},
+    {id:'return-b',title:'Join the left return B to A',crew:'Framing crew',action:'B turns toward the aisle at the left end of A. Its finished length is 81 in.',drawing:cornerDrawing,
+      steps:[
+        'Lay B’s labeled bottom and top track at the rear-left corner. Check the right angle against the tape and the two finished wall faces.',
+        'Look down at the corner in the drawing. The C-shaped outlines are upright steel studs. Each board edge needs a flange behind it so its screws have steel to grip.',
+        'At floor level, compare the selected booth corner with the example. Locate the A end stud, the backing for the inside board edge and the B end stud. Check which faces receive drywall before closing the corner.',
+        'Use the booth connection detail for the actual track ends, metal-to-metal fasteners and temporary support. Fit B in the specified order and keep the support for A in place until the lead checks the joined frame.'
+      ],hold:'AWCI’s example explains drywall backing. The joint that keeps these freestanding walls stable still needs a booth-specific detail.',check:'B turns toward the aisle. Both board edges have backing, and the lead has inspected the A-to-B frame connection while it is visible.'},
+    {id:'brace-ab',title:'Fit the first corner diagonal at A–B',crew:'Framing crew',action:'Match the diagonal to the view on the booth drawing before cutting a stud.',drawing:braceDrawing,
+      steps:[
+        'Find the two named attachment points and their heights. Confirm whether the member slopes up a wall or crosses between the tops of the two walls.',
+        'If the booth detail specifies one of the purchased studs here, use its cut dimension and end shapes. Mark it “A–B DIAGONAL” and label each end for its receiving member.',
+        'Keep the connection points uncovered. The installer fits the diagonal with the specified fittings and fasteners. The lead checks both ends before drywall hides them.'
+      ],hold:'The plane, endpoints, stud suitability, end shapes and fasteners for the proposed diagonal are still open.',check:'The actual diagonal lines up with the two assigned attachment points and the lead can inspect both joints.'},
+    {id:'rear-jacks',title:'Prepare the four requested rear-wall jacks',crew:'Support crew',action:'Gather the pieces for the four rear supports as a separate job.',drawing:jackDrawing,
+      steps:[
+        'Label four sets “A JACK 1” through “A JACK 4.” Compare each set with the booth support drawing before cutting or drilling it.',
+        'For each jack, identify the wall fitting, upright or backing, diagonal, foot, floor contact and retained ballast. Check that it clears the booth boundary, the passage and the floor edge at its assigned location.',
+        'Assemble and connect each jack as detailed. The lead checks the fittings and ballast retention before releasing a wall for drywall. Any jack needed for an earlier lift must already be in place for that lift.'
+      ],hold:'Four is the requested quantity. Jack capacity, positions, materials, connections and retained weight still need to be established for this booth.',check:'The lead can identify and inspect each installed rear support by number before releasing A.'},
+    {id:'frame-e',title:'Build E from B, then fit the E supports',crew:'Framing and support crews',action:'The third wall is E. It runs along the backs of the desks and is already parallel to A.',drawing:p=>sequenceMap(p,'e'),
+      steps:[
+        'Start at the aisle end of B. E turns right at this corner and extends 150 in across the booth. Put the matched E tracks and studs on their marked line.',
+        'Follow the B–E corner detail and the support sequence as E goes up. Fit the proposed B–E diagonal only when its exact endpoints, end fittings and cut length are identified.',
+        'Stage the one proposed E jack on the desk side. Only 9 in separates E’s finished face from the backs of the two tabletops. Check the actual jack foot, weights, desk legs and plywood edge for conflicts before installation.',
+        'When the lead releases A for boarding, the drywall crew can start there while the framing crew continues. Keep people clear of lifting or overhead work and leave any connection that still needs inspection exposed.'
+      ],hold:'E’s temporary restraint, corner diagonal and desk-side jack need a released arrangement. Its location must fit the actual desk legs and floor.',check:'The B–E joint and supports have been checked. The lead tells the drywall crew which A faces and connections may be covered.'},
+    {id:'branch-four',title:'Build wall D, then turn left to build C',crew:'Framing crew · drywall follows on released walls',action:'D is wall four. C is wall five. Both join the assembly that already includes A, B and E.',drawing:p=>sequenceMap(p,'dc'),
+      steps:[
+        'Bring D to the T in the middle of E. Build D toward the rear of the booth. Its finished wall band is 42 in long.',
+        'From D’s rear end, turn left to build the 48 in wall C. C’s free tip is 54 in from the booth’s left boundary, leaving 51 in to B’s inside face.',
+        'Use the T connection where D ends against E and the corner connection where C meets D. The drywall crew can keep boarding A and then B as each face is released.'
+      ],hold:'Stage D and C flat until their base, T, corner and temporary supports are specified for this stage.',check:'D meets E at a T. C runs left from D and ends at the 51 in opening.'},
+    {id:'right-u',title:'Build the separate U in order H, I, J',crew:'Framing crew',action:'H, I and J are the sixth, seventh and eighth walls. Their U lies on the right side of the booth.',drawing:p=>sequenceMap(p,'u'),
+      steps:[
+        'Start H at the free tip 144 in from the booth’s left edge and run it 96 in to the right boundary. The finished opening between D and H is 42 in.',
+        'At H’s right end, turn I toward the aisle. Its finished band is 42 in long. At I’s aisle-side end, turn left with the 48 in wall J.',
+        'Use the supports specified for each stage of this separate U. Leave the head connections at H, I and J visible for the overhead crew.'
+      ],hold:'H–I–J needs its own bases and temporary restraints from the first lift. The overhead connections come later.',check:'Both corners are in the correct places. The lead confirms the U is supported for the next operation.'},
+    {id:'first-bridges',title:'Connect the right-hand U and rear wall A overhead',crew:'Framing and support crews',action:'After H, I and J, fit the group of supports that connects their frames to each other and to A.',drawing:p=>sequenceMap(p,'u-head')+bridgeDrawing(),
+      steps:[
+        'At ground level, match each bar to the two receiving frames named on the booth drawing. Label the bar and both ends. The earlier heavy rails on the reference map belong to a different proposal.',
+        'Use the specified span, section, clear height and end fittings. For crossed bars, identify the detail at the crossing. Keep the temporary supports in place until their removal is specifically released.',
+        'Clear the area below the lift. Have the lead inspect each overhead connection and release the area before the drywall crew returns or framing proceeds to F and G.'
+      ],hold:'The work group is known. Individual bar endpoints, member sizes, clear heights, fittings, fastening and the lifting method still need to be specified.',check:'Each H–I–J/A support has two named receiving members and checked connections.'},
+    {id:'finish-frame',title:'Build F beside the desks, then G at the aisle',crew:'Framing crew · drywall follows behind',action:'After the first overhead group, build the ninth and tenth walls in order F then G.',drawing:p=>sequenceMap(p,'fg'),
+      steps:[
+        'At the right end of E, turn F toward the aisle. Its finished wall is 42 in long. F’s desk-side face is 147 in from the booth’s left edge.',
+        'At F’s aisle end, turn right and build G for 93 in. Check the 42 in opening between F’s right face and J’s left tip.',
+        'Hand each checked face to the drywall crew by letter. Leave the connection points for the last overhead group exposed.'
+      ],hold:'Stage F and G flat until the lead has their E–F and F–G corner connections, bases and temporary support for this stage.',check:'G runs from F to the right-hand booth boundary. F and G are ready for their overhead work.'},
+    {id:'last-bridges',title:'Fit the last crossbar supports for F and G',crew:'Framing and support crews',action:'The final overhead work follows completion of F and G.',drawing:p=>sequenceMap(p,'fg-head')+bridgeDrawing(),
+      steps:[
+        'Bring the bars labeled for the F/G group. Match the receiving stud or other specified support at each end and verify the installed clear height.',
+        'Keep the area under the lift clear. Use the released installation method and fittings, then have the lead inspect both ends of every crossbar.',
+        'Tell the drywall crew which remaining faces can now be covered. Keep temporary restraints in place until the booth support drawing releases them.'
+      ],hold:'The F/G crossbars still need named endpoints, member sizes, connections, clear heights and a lifting method.',check:'The lead has checked this last group and released the remaining faces for drywall.'}
+  ];
+})();
+</script>
+<script>/* Plain-language handoffs for the drywall and finishing crew. */
+(() => {
+  'use strict';
+  const ink='#173943', muted='#4b676e', gray='#b1c0c2', teal='#177466', pale='#d9ece5';
+  const text=(x,y,value,{size=18,color=ink,anchor='start',weight=600}={})=>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${value}</text>`;
+  const line=(x1,y1,x2,y2,stroke,width=2,dash='')=>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+  const box=(x,y,w,h,color,stroke=gray)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" stroke="${stroke}"/>`;
+  function figure(title,desc,body,height){
+    return `<figure style="margin:0"><svg viewBox="0 0 500 ${height}" role="img" aria-label="${title}" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;font-family:system-ui,sans-serif"><title>${title}</title><desc>${desc}</desc>${body}</svg></figure>`;
+  }
+  function drywallHandoff(){
+    // Room-facing side of A looks toward the aisle. B looks toward booth right.
+    const svg=box(48,41,400,6,gray,ink)+box(48,41,6,135,gray,ink)+
+      line(54,50,446,50,teal,5)+line(58,51,58,176,teal,5)+
+      text(255,28,'A · rear wall',{anchor:'middle'})+
+      text(74,118,'B · left return')+
+      line(47,116,26,116,muted)+text(25,139,'Left',{size:12,anchor:'middle',color:muted})+
+      text(249,85,'Board this side of A first',{color:teal,anchor:'middle'})+
+      line(254,64,254,54,teal)+
+      text(74,143,'Then this side of B',{size:16,color:teal})+
+      line(73,145,61,150,teal)+
+      line(48,184,448,184,gray,1,'4 5')+
+      text(249,208,'Front / expo aisle',{size:14,color:muted,anchor:'middle'});
+    return figure('First drywall faces on A and B','Plan view. The teal lines are the face of A inside the booth and the face of B that looks right. Other walls are omitted for clarity.',svg,220);
+  }
+  function continuingFaces(){
+    // The green edge is the specified board face; the grey bar is the frame.
+    const oneSided=box(44,68,148,16,gray,muted)+line(44,88,192,88,teal,5);
+    const twoSided=box(302,68,148,16,gray,muted)+line(302,88,450,88,teal,5)+line(302,64,450,64,teal,5);
+    const svg=text(119,36,'One side',{anchor:'middle'})+text(376,36,'Both sides',{anchor:'middle'})+
+      oneSided+twoSided+text(119,119,'A, B, G, I',{color:teal,anchor:'middle'})+
+      text(376,119,'C, D, E, F, H, J',{color:teal,anchor:'middle'})+
+      line(247,29,247,129,'#dce6e4',1)+
+      line(54,160,85,160,teal,5)+text(93,165,'Drywall',{size:16})+
+      box(255,154,32,10,gray,muted)+text(296,165,'Steel frame',{size:16})+
+      text(250,206,'A → B → E → D → C',{size:18,anchor:'middle'})+
+      text(250,237,'then H → I → J, then F → G',{size:18,anchor:'middle'});
+    return figure('Board faces and crew order','Green marks the planned drywall faces. Start at A, follow B, E, D and C, then H, I and J, and finish at F and G as the frame lead hands each wall over.',svg,251);
+  }
+  function finishPlan(plan){
+    const project=(x,y)=>[32+x*1.8,33+y*1.8];
+    let draw=box(32,33,432,216,'#f9fbfa',gray);
+    const ordered=plan.items.filter(p=>p.type==='wall');
+    for(const wall of ordered){
+      draw+=line(...project(wall.x1,wall.y1),...project(wall.x2,wall.y2),ink,5);
+    }
+    for(const table of plan.items.filter(p=>p.type==='table')){
+      const [x,y]=project(table.x-table.width/2,table.y-table.depth/2);
+      draw+=box(x,y,table.width*1.8,table.depth*1.8,pale,teal);
+    }
+    const gap=(x1,x2,y,label)=>{
+      const [a,cy]=project(x1,y),[b]=project(x2,y);
+      return line(a,cy,b,cy,teal,2)+line(a,cy-4,a,cy+4,teal)+line(b,cy-4,b,cy+4,teal)+
+        text((a+b)/2,cy-6,label,{color:teal,size:16,anchor:'middle'});
+    };
+    draw+=gap(3,54,40.5,'51 in')+gap(102,144,40.5,'42 in')+gap(150,192,79.5,'42 in')+
+      text(32,22,'Rear of booth',{size:15,color:muted})+text(247,278,'Front / expo aisle',{size:15,color:muted,anchor:'middle'});
+    return figure('Check three finished openings and both tables','The table footprints appear in green. Measure clear openings at the closest actual wall, finish or support.',draw,290);
+  }
+  window.FieldBoard=[
+    {
+      id:'drywall-rear',title:'Start drywall on A while the frame crew moves on',crew:'Drywall crew + frame lead',
+      action:'The first sheet goes on the booth-facing side of rear wall A. The framing crew can keep working in a separate area.',
+      steps:[
+        'Wait for the frame lead to hand over A after checking its supports, the B return, the third wall and its desk-side support against the approved design. Leave any corner or brace connection that still needs access uncovered.',
+        'Start at the end shown on your board layout. Hold a tape across the steel face where one sheet will go. Its left and right edges need steel backing. Measure the height at both sides and allow for the specified gaps above and below the sheet.',
+        'Give the cutter one wall letter, side, width and height. For a straight cut, mark both ends from the same factory edge. Score the face paper along a drywall square, snap the core, cut the paper on the back and smooth the cut edge.',
+        'Write “A / booth side” on the back. Try the piece in place, check both edges land on the supporting steel, then fasten with the board screws and spacing on the approved wall detail. Keep the face paper intact around each screw.'
+      ],drawing:plan=>drywallHandoff()+`<details class="disclosure"><summary>See one sheet with the cut line</summary><div class="body">${TaskPlates.render(plan,{id:'cut-ticket'})}</div></details>`,
+      hold:'Begin only after A is stable, its connections are inspected and the lead approves the drywall work area. Keep everyone clear of framing or overhead work taking place above them.',
+      check:'The piece fits and both board edges have backing. The frame lead knows which connection points are still exposed.'
+    },
+    {
+      id:'drywall-follow',title:'Follow the frame crew one wall at a time',crew:'Drywall crew',
+      action:'Follow the frame crew through A, B, E, D and C, then H, I and J, and finish with F and G. Start each wall when the lead hands it over.',
+      steps:[
+        'From inside the booth, face the left wall. That is B’s inside face. Repeat the same measure, cut, try and fasten routine you used on A.',
+        'Follow the wall letters shown in the drawing. G gets board on its rear-facing side and I on its inside face. C, D, E, F, H and J have board on both sides in the face plan.',
+        'At each shared seam, check that both sheet edges have steel behind them. At each exposed wall end, measure the narrow cover only after the adjoining face boards are fitted and the crew can see its backing.',
+        'For the H–I–J bridges, leave the crew’s overhead work area clear and keep the steel at both attachment points exposed until the lead has checked the completed connections. Do the same at F–G for their bridges. While you wait, cut board or work on an earlier wall outside the overhead work area.'
+      ],drawing:continuingFaces,
+      check:'Every installed sheet is on the correct side of its wall. Connections that still need inspection are visible.'
+    },
+    {
+      id:'handover-strike',title:'Set the tables, check the openings and hand over the booth',crew:'Crew lead + finish crew',
+      action:'Once the wall and overhead work is finished, measure the usable space with the furniture and support feet in place.',
+      steps:[
+        'Place the two 72 by 30 in tables side by side in the front bay. Check where all feet land. The plywood ends under part of the tables, so verify level, firm footing at each leg.',
+        'Measure the three labeled gaps at their narrowest points. Use the nearest finished wall, support foot or projecting hardware. Compare your readings with the plan and venue requirements.',
+        'Walk the seating edge and front aisle. Check the floor transitions and clear path. Have the lead and venue complete the required acceptance before admitting visitors.',
+        'At move-out, close the work area and remove loose furniture. Follow the approved removal order for the actual frame. Leave each brace and weight in place until the lead names it for removal. Take up the floor last and collect the five large panels and one front strip.'
+      ],drawing:finishPlan,
+      check:'The lead has the measured openings and the required acceptance before opening the booth.'
+    }
+  ];
+})();
+</script>
+<script>/* The installation guide keeps the floor, cutting, framing and drywall crews on separate work paths. */
+(() => {
+  'use strict';
+  const cards=[...FieldStart,...FieldFrame,...FieldBoard];
+  const byId=new Map(cards.map(card=>[card.id,card]));
+  const stages=[
+    {id:'floor',title:'Lay the floor and tape the walls',note:'Cut one strip, find the booth corners, lay six pieces and tape the wall locations.',lanes:[
+      ['Floor crew',['plywood-cut','plywood-place','tape-tracks']]]},
+    {id:'frames',title:'Cut the tracks and start the rear corner',note:'The cutting bench feeds A first, then B. The framers can work as soon as each labeled set is ready.',lanes:[
+      ['Cutting bench',['cut-tracks']],['Framing crew',['frame-a','return-b']]]},
+    {id:'support',title:'Brace the rear corner and reach the desks',note:'Match each support to the booth drawing before standing a frame or releasing its temporary restraint.',lanes:[
+      ['Framing crew',['brace-ab','rear-jacks','frame-e']]]},
+    {id:'parallel',title:'Split into framing and drywall crews',note:'Framing takes the D–C branch first. Drywall starts on A when the lead clears it for board. Keep the two work areas separate during lifts and overhead installation.',lanes:[
+      ['Framing crew',['branch-four','right-u','first-bridges','finish-frame','last-bridges']],['Drywall crew',['drywall-rear','drywall-follow']]]},
+    {id:'finish',title:'Check the finished booth and plan removal',note:'Walk the finished route before opening. Use the dismantling order at move-out.',lanes:[
+      ['Crew lead',['handover-strike']]]}
+  ];
+  const stageById=new Map(stages.map(stage=>[stage.id,stage]));
+  const stageOf=id=>stages.find(stage=>stage.lanes.some(([,ids])=>ids.includes(id)));
+  const front=['floor-S7a','floor-S7b'], floor=[1,2,3,4,5].map(n=>'floor-S'+n).concat(front);
+  const walls=letters=>[...letters].map(letter=>'wall-'+letter);
+  const spots={'plywood-cut':front,'plywood-place':floor,'tape-tracks':walls('ABCDEFGHIJ'),'cut-tracks':walls('AB'),
+    'frame-a':walls('A'),'return-b':[...walls('AB'),'junction-AB'],'brace-ab':[...walls('AB'),'junction-AB'],'rear-jacks':walls('A'),
+    'frame-e':[...walls('BE'),'junction-BE','table-1','table-2'],'branch-four':walls('EDC'),'right-u':walls('HIJ'),
+    'first-bridges':walls('AHIJ'),'finish-frame':walls('EFG'),'last-bridges':walls('FG'),'drywall-rear':walls('AB'),'drywall-follow':walls('BEDCHIJFG'),
+    'handover-strike':[...walls('ABCDEFGHIJ'),'table-1','table-2']};
+  const references={
+    'plywood-place':[['Floor dimensions','#/phase/floor/front-pieces']],
+    'tape-tracks':[['Finished opening widths','#/phase/setout/openings']],
+    'cut-tracks':[['Stock lengths and order','#/materials']],
+    'frame-a':[['Earlier measured stud layout for A','#/phase/walls/rear-fields?view=wall-A']],
+    'return-b':[['Earlier measured stud layout for B','#/phase/walls/rear-fields?view=wall-B']],
+    'drywall-rear':[['Board cut example','#/phase/finishes/cut-ticket']],
+    'drywall-follow':[['Wall faces and board quantities','#/phase/finishes/face-map']]
+  };
+  const parallelNotes={
+    'cut-tracks':['Framers','Take the labeled A set first. The cutting bench can keep preparing approved cuts for the remaining walls.'],
+    'frame-a':['Cutting bench','Work on B next. Keep its top and bottom pieces together.'],
+    'return-b':['Cutting bench','Set out the E track while framers work on the rear-left corner.'],
+    'frame-e':['Drywall crew','Stage full sheets where the crew can reach A. Wait for the lead to clear its face for board.'],
+    'branch-four':['Drywall crew','Start on rear wall A once it is ready. Leave its future bridge attachment points accessible.'],
+    'right-u':['Drywall crew','Continue on cleared faces. Keep the H–I–J work area and access to the rear-wall connections open.'],
+    'first-bridges':['Drywall crew','Stay clear of the lift and the space below the H–I–J bridges. Resume there after the connections are checked.'],
+    'finish-frame':['Drywall crew','Continue on the checked walls while framers build F and G beside the desks.'],
+    'last-bridges':['Drywall crew','Leave the F/G attachment points open. Cover them when the lead confirms the last connections have been checked.'],
+    'drywall-rear':['Framing crew','Continue from E to D and C, then begin H, I and J.'],
+    'drywall-follow':['Framing crew','Hand each completed wall face to the board crew when all hidden connections are checked.']
+  };
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stageUrl=id=>'#/build/stage/'+id;
+  const cardUrl=id=>'#/build/'+id;
+  const link=(label,url,cls='btn',attrs='')=>`<a class="${cls}" href="${esc(url)}" ${attrs}>${esc(label)}</a>`;
+  const storeKey='orama.booth494.installation.checks.1';
+  const checkable=cards.filter(c=>!c.hold);
+  let checked=new Set();
+  try {const data=JSON.parse(localStorage.getItem(storeKey)||'[]');if(Array.isArray(data))checked=new Set(data.filter(id=>checkable.some(card=>card.id===id)));}catch{}
+  function toggle(id){
+    if(!checkable.some(c=>c.id===id))return false;
+    if(checked.has(id))checked.delete(id);else checked.add(id);
+    try{localStorage.setItem(storeKey,JSON.stringify([...checked]));return true;}catch{return false;}
+  }
+  function progress(){return `<strong>Installation checklist</strong><progress value="${checked.size}" max="${checkable.length}"></progress><span>${checked.size} of ${checkable.length} available checks</span><small>On this device</small>`;}
+  function cardRow(id){
+    const card=byId.get(id);
+    return `<a class="field-row" href="${cardUrl(id)}"><span>${esc(card.title)}</span>${checked.has(id)?'<small>Checked</small>':'<span aria-hidden="true">›</span>'}</a>`;
+  }
+  function workList(stage){
+    return `<div class="crew-lanes">${stage.lanes.map(([crew,ids])=>`<section class="crew-lane"><h3>${esc(crew)}</h3>${ids.map(cardRow).join('')}</section>`).join('')}</div>`;
+  }
+  function navLinks(active){return stages.map((stage,i)=>`<a class="ph-link" href="${stageUrl(stage.id)}" ${active===stage?'aria-current="step"':''}><span class="phase-no">${i+1}</span><span>${esc(stage.title)}</span></a>`).join('');}
+  function start({header,planPane}){
+    return header('Booth 494 · I/ITSEC Orlando','Crew build order','Start with sheet 6. The other five plywood sheets stay full size in this layout.',link('Start with the plywood',cardUrl('plywood-cut'),'btn primary')+link('Open floorplan','#/overview'),false)+
+      `<nav class="field-order" aria-label="Frame and bridge order"><strong>Frame order</strong><div>${[['A','frame-a'],['B','return-b'],['E','frame-e'],['D → C','branch-four'],['H → I → J','right-u'],['H/I/J bridges','first-bridges'],['F → G','finish-frame'],['F/G bridges','last-bridges']].map(([s,id])=>link(s,cardUrl(id),'field-order-link')).join('<span aria-hidden="true">→</span>')}</div></nav>`+
+      '<div class="field-index">'+stages.map((stage,i)=>`<section class="field-stage"><header><span class="phase-no">${i+1}</span><h2><a href="${stageUrl(stage.id)}">${esc(stage.title)}</a></h2></header><p>${esc(stage.note)}</p>${workList(stage)}</section>`).join('')+'</div>'+
+      `<details class="disclosure"><summary>Full booth floorplan</summary>${planPane('Booth 494',{onOverview:true})}</details>`;
+  }
+  function stagePage(stage,{header,planPane,crumb}){
+    const i=stages.indexOf(stage),ids=[...new Set(stage.lanes.flatMap(([,items])=>items.flatMap(id=>spots[id]||[])))];
+    return crumb([['Build order','#/build'],['Stage '+(i+1)]])+header('Stage '+(i+1)+' of '+stages.length,stage.title,stage.note)+workList(stage)+
+      planPane('Work area',{ids})+(i+1<stages.length?link('Next stage · '+stages[i+1].title,stageUrl(stages[i+1].id)):'');
+  }
+  function routeNav(card,stage){
+    const si=stages.indexOf(stage), lane=stage.lanes.find(([,ids])=>ids.includes(card.id)), i=lane[1].indexOf(card.id);
+    const siNext=stages[si+1];
+    let prev=i?cardUrl(lane[1][i-1]):stageUrl(stage.id), prevTitle=i?byId.get(lane[1][i-1]).title:stage.title;
+    let next=i+1<lane[1].length?lane[1][i+1]:null;
+    if(card.id==='cut-tracks')next='frame-a';
+    if(card.id==='frame-a'){prev=cardUrl('cut-tracks');prevTitle=byId.get('cut-tracks').title;}
+    const nextUrl=next?cardUrl(next):siNext?stageUrl(siNext.id):'#/build';
+    const nextTitle=next?byId.get(next).title:siNext?siNext.title:'Build order';
+    return `<nav class="subnav field-pager" aria-label="Build order">${link('Back · '+prevTitle,prev,'btn','rel="prev"')}${link('Next · '+nextTitle,nextUrl,'btn primary','rel="next"')}</nav>`;
+  }
+  function cardPage(card,plan,{header,crumb,planPane}){
+    const stage=stageOf(card.id), parallel=parallelNotes[card.id], refs=references[card.id]||[];
+    const mapIds=spots[card.id]||[];
+    const bridgeStep=['first-bridges','last-bridges'].includes(card.id);
+    const locate=(bridgeStep?'<p class="pad">This map highlights the walls named for this bridge group. The booth drawing still needs to specify each span, height and attachment point.</p>':'')+planPane(bridgeStep?'Walls in this bridge group':'Work location',{ids:mapIds});
+    const checkedNow=checked.has(card.id);
+    return crumb([['Build order','#/build'],[stage.title,stageUrl(stage.id)]])+header(card.crew,card.title,card.action)+
+      `<article class="field-card" data-build-card="${esc(card.id)}">${card.hold?`<aside data-build-hold class="field-stop"><strong>Before installation</strong><p>${esc(card.hold)}</p></aside>`:''}
+        <ol class="field-actions">${card.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
+        <div class="field-illustration"><div class="field-controls"><button type="button" data-build-enlarge>Enlarge drawing</button></div><div class="field-figure">${card.drawing(plan)}</div></div>
+        ${parallel?`<aside class="field-handoff"><strong>Meanwhile · ${esc(parallel[0])}</strong><p>${esc(parallel[1])}</p></aside>`:''}
+        <div class="field-check"><strong>Check your work</strong><p>${esc(card.check)}</p></div>
+        <footer class="stepfoot"><div>${!card.hold?`<button type="button" data-build-done aria-pressed="${checkedNow}" class="${checkedNow?'':'primary'}">${checkedNow?'Checked · undo':'Mark checked'}</button>`:''}</div><div class="actions"><button type="button" data-share>Copy link</button><button type="button" data-print>Print card</button></div></footer></article>
+        <details class="disclosure"><summary>Locate on the floorplan</summary>${locate}</details>
+        ${refs.length?`<details class="disclosure"><summary>Measurements and reference drawings</summary><div class="body actions">${refs.map(([label,url])=>link(label,url)).join('')}</div></details>`:''}${routeNav(card,stage)}`;
+  }
+  window.FieldGuide={byId,stages,stageById,stageOf,navLinks,start,stagePage,cardPage,toggle,progress};
+})();
+</script>
 <script>/* Page routing, illustrated work cards and a device-local checklist. */
 (() => {
   'use strict';
@@ -3180,7 +3726,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   function notice(message) { const node=$('toast');node.textContent=message;node.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{node.hidden=true;},3600); }
   function crumb(items) {
     return '<nav class="crumb" aria-label="Breadcrumb">'+
-      [['Guide','#/overview'],...items].map(([a,u])=>u?`<a href="${esc(u)}">${esc(a)}</a>`:`<span>${esc(a)}</span>`).join('<span class="sep" aria-hidden="true">/</span>')+'</nav>';
+      [['Guide','#/build'],...items].map(([a,u])=>u?`<a href="${esc(u)}">${esc(a)}</a>`:`<span>${esc(a)}</span>`).join('<span class="sep" aria-hidden="true">/</span>')+'</nav>';
   }
   function header(eyebrow,title,desc,actions='',small=true) {
     return `<section class="hero ${small?'small':''}"><div class="hero-row"><div><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1></div>${actions?'<div class="actions">'+actions+'</div>':''}</div>${desc?'<p>'+esc(desc)+'</p>':''}</section>`;
@@ -3191,7 +3737,10 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const view=new URLSearchParams(search).get('view');
     try { a=path.replace(/^\/?/,'').split('/').filter(Boolean).map(decodeURIComponent); }
     catch { return {name:'missing'}; }
-    if(!a.length||a[0]==='overview'&&a.length===1)return {name:'overview'};
+    if(!a.length||a[0]==='build'&&a.length===1)return {name:'build'};
+    if(a[0]==='overview'&&a.length===1)return {name:'overview'};
+    if(a[0]==='build'&&a[1]==='stage'&&a.length===3&&FieldGuide.stageById.has(a[2]))return {name:'buildStage',stage:FieldGuide.stageById.get(a[2])};
+    if(a[0]==='build'&&a.length===2&&FieldGuide.byId.has(a[1]))return {name:'workcard',card:FieldGuide.byId.get(a[1]),stage:FieldGuide.stageOf(a[1])};
     if(['parts','studio','references','materials'].includes(a[0])&&a.length===1)return {name:a[0]};
     if(a[0]==='assembly'){
       if(a.length===1)return {name:'assembly'};
@@ -3211,14 +3760,20 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function navigation(){
     const p=active.p;
+    const build=['build','workcard','buildStage'].includes(active.name);
+    $('buildNav').innerHTML=FieldGuide.navLinks(active.stage);
+    $('buildHome').toggleAttribute('aria-current',active.name==='build');if(active.name==='build')$('buildHome').setAttribute('aria-current','page');
+    $('refNavigation').open=Boolean(p);
     $('phaseNav').innerHTML=phases.map((ph,i)=>`<a class="ph-link" href="${pUrl(ph)}" ${p===ph?'aria-current="step"':''}><span class="phase-no">${num(i+1)}</span><span>${esc(ph.title)}</span></a>`).join('');
     $('overviewNav').toggleAttribute('aria-current',active.name==='overview'); if(active.name==='overview')$('overviewNav').setAttribute('aria-current','page');
     const section=active.name==='studio'?'assembly':['parts','materials','assembly'].includes(active.name)?active.name:'guide';
     document.querySelectorAll('[data-top]').forEach(a=>{if(a.dataset.top===section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     const options=[['#/overview','Plan overview'],['#/assembly','3D assembly'],['#/materials','Order check and stock plan'],...phases.map((v,i)=>[pUrl(v),num(i+1)+' · '+v.title]),['#/parts','Parts index'],['#/references','Sources and open details'],['#/studio','Editable floorplan studio']];
     $('jumpPhase').innerHTML=options.map(([u,t])=>`<option value="${esc(u)}">${esc(t)}</option>`).join('');
-    $('jumpPhase').value=p?pUrl(p):(active.name==='piece'?'#/parts':'#/'+active.name);
+    $('jumpPhase').insertAdjacentHTML('afterbegin','<optgroup label="Crew build order"><option value="#/build">Crew build order</option>'+FieldGuide.stages.map((stage,i)=>`<option value="#/build/stage/${stage.id}">${i+1} · ${esc(stage.title)}</option>`).join('')+'</optgroup>');
+    $('jumpPhase').value=build?(active.stage?'#/build/stage/'+active.stage.id:'#/build'):p?pUrl(p):(active.name==='piece'?'#/parts':'#/'+active.name);
     $('progressBox').innerHTML=`<strong>Your checklist</strong><progress value="${done.size}" max="${checkable.length}"></progress><span>${done.size} of ${checkable.length} available checks</span><small>${saved?'Saved on this device':'This session only'}</small>`;
+    if(build)$('progressBox').innerHTML=FieldGuide.progress();
   }
   function scope(opts) {return {...{ids:[],selected:null,step:null,onOverview:false,phase:''},...opts};}
   function planPane(title,opts,{tabs=false,stats=false}={}){
@@ -3231,9 +3786,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function overview(){
     const layers={plan:[],floor:cards.filter(c=>c.category==='Plywood'),frame:cards.filter(c=>['Vertical posts','Through rails','Crossbars','Diagonal braces'].includes(c.category)),corners:cards.filter(c=>c.category==='Wall junctions')};
-    return header('I/ITSEC 2026   /   Orlando','Booth 494','Crew construction guide for the 20 × 10 ft mixed-reality exhibit.',btn('Start field guide',pUrl(phases[0]),true)+btn('Wall stud layouts','#/phase/walls/rear-fields?view=wall-A'),false)+
+    return header('I/ITSEC 2026   /   Orlando','Booth 494','Crew construction guide for the 20 × 10 ft mixed-reality exhibit.',btn('Crew build order','#/build',true)+btn('Wall stud layouts','#/phase/walls/rear-fields?view=wall-A'),false)+
     planPane('R1 floor plan',{ids:layers[overviewView].map(c=>c.id),onOverview:overviewView==='plan'}, {tabs:true,stats:true})+
-    `<section class="section"><div class="between"><h2>Construction phases</h2><span class="small-text">${phases.length} phases · ${allSteps.length} illustrated steps</span></div><div class="phase-grid">${phases.map((p,i)=>`<a class="phase-tile" href="${pUrl(p)}"><span class="phase-no">${num(i+1)}</span><div><b>${esc(p.title)}</b><small>${p.steps.length} steps</small></div></a>`).join('')}</div></section>
+    `<section class="section"><div class="between"><h2>Reference drawings by phase</h2><span class="small-text">${phases.length} phases · ${allSteps.length} illustrated steps</span></div><div class="phase-grid">${phases.map((p,i)=>`<a class="phase-tile" href="${pUrl(p)}"><span class="phase-no">${num(i+1)}</span><div><b>${esc(p.title)}</b><small>${p.steps.length} steps</small></div></a>`).join('')}</div></section>
     <section class="section"><h2>Installation details</h2><p>Use the R1 dimensions for layout and identification. The base restraints, retained ballast, overhead connections and erection sequence still need released details before the crew can use them for installation.</p><a class="inline-link" href="#/references">View sources and open details</a></section>`;
   }
   function stepStatus(p,s) {return s.hold?'<span class="status hold right">Detail required</span>':done.has(key(p,s))?'<span class="status done right">Checked</span>':'';}
@@ -3363,6 +3918,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     navigation();document.body.classList.toggle('studio-mode',name==='studio');document.body.classList.toggle('assembly-mode',name==='assembly');$('studioShell').hidden=name!=='studio';
     let markup;
     switch(name){
+      case 'build':markup=FieldGuide.start({header,planPane});break;
+      case 'buildStage':markup=FieldGuide.stagePage(active.stage,{header,planPane,crumb});break;
+      case 'workcard':markup=FieldGuide.cardPage(active.card,plan,{header,planPane,crumb});break;
       case 'overview':markup=overview();break;
       case 'phase':markup=phasePage(p);break;
       case 'step':markup=stepPage(p,s);break;
@@ -3372,7 +3930,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       case 'materials':markup=header('R1 procurement','Order check','Compare your order with the wall-material allowance, then see how the track pieces fit into stock lengths.',btn('View pieces in 3D','#/assembly'))+'<section id="materialsWorkspace" aria-label="Order quantities and stock layout"></section>';break;
       case 'assembly':markup=header('R1 component model','3D assembly','Inspect the stud and track profiles, the floor panels and the earlier post-and-rail layout. Select a wall to inspect its measured reference layout.',btn('Order and stock counts','#/materials')+btn('Edit floor plan','#/studio'))+'<section id="assemblyWorkspace" aria-label="Explorable assembly model"></section>';break;
       case 'studio':markup=header('Editable project','Floorplan Studio','The editor opens the original R1 plan with its full floor and earlier overhead grid. The crew guide shows the revised six-sheet floor. Studio edits save as a separate project.',btn('View physical assembly','#/assembly'));break;
-      default:markup=header('Page unavailable','Guide link not found','Choose a phase or search the parts index.',btn('Open overview','#/overview',true));
+      default:markup=header('Page unavailable','Guide link not found','Choose a phase or search the parts index.',btn('Open crew guide','#/build',true));
     }
     $('screen').innerHTML=markup;
     if(name==='materials')activeWorkspace=OrderMatrix.mount($('materialsWorkspace'));
@@ -3389,11 +3947,19 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const dialog=$('mapDialog');
     const title=detail?(active.c?.label||active.s?.title||'Step diagram'):'Booth 494 · Plan detail';
     dialog.setAttribute('aria-label',title);dialog.querySelector('header strong').textContent=title;
-    dialog.querySelector('p').textContent=detail?'Zoom to read the diagram. Scroll to see its edges.':'Zoom to read dimensions. Tap a piece to open its instructions.';
+    dialog.querySelector(':scope > p').textContent=detail?'Zoom to read the diagram. Scroll to see its edges.':'Zoom to read dimensions. Tap a piece to open its instructions.';
     const rich=Boolean(detail&&drawingOptions.plate);
-    $('bigMap').classList.toggle('plate-large',rich);
+    $('bigMap').className=rich?'plate-large':'';
     zoom=1;$('bigMap').innerHTML=rich?plateBody(drawingOptions.step,drawingOptions.selected):detail?FieldVisual.detail(plan,drawingOptions):FieldVisual.map(plan,mapOptions);
     setZoom(0);dialog.showModal();dialog.querySelector('.mapScroll').scrollTo(0,0);
+  }
+  function enlargeWorkCard(){
+    const card=active.card;if(!card)return;
+    const dialog=$('mapDialog');
+    dialog.setAttribute('aria-label',card.title);dialog.querySelector('header strong').textContent=card.title;
+    dialog.querySelector(':scope > p').textContent='Use + to enlarge. Scroll to see the rest of the drawing.';
+    $('bigMap').className='field-figure field-expanded';$('bigMap').innerHTML=card.drawing(plan);
+    zoom=1;setZoom(0);dialog.showModal();dialog.querySelector('.mapScroll').scrollTo(0,0);
   }
   async function share(){
     if(location.protocol==='file:'){notice('Open the hosted guide to copy a link that works on another device.');return;}
@@ -3412,8 +3978,14 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     if(mapOptions){mapOptions=locatedSubject({...mapOptions,selected:null,ids:active.s.items},selected);$('planStage').innerHTML=FieldVisual.map(plan,mapOptions);}
   });
   document.addEventListener('click',e=>{
-    const t=e.target.closest?.('[data-piece],[data-view],[data-done],[data-share],[data-enlarge],[data-detail-large],[data-print]');
+    const t=e.target.closest?.('[data-piece],[data-view],[data-done],[data-share],[data-enlarge],[data-detail-large],[data-print],[data-build-enlarge],[data-build-done]');
     if(!t)return;
+    if(t.hasAttribute('data-build-enlarge')){enlargeWorkCard();return;}
+    if(t.hasAttribute('data-build-done')&&active.card&&!active.card.hold){
+      const persisted=FieldGuide.toggle(active.card.id);
+      render(false);document.querySelector('[data-build-done]')?.focus({preventScroll:true});
+      notice(persisted?'Checklist updated on this device.':'Checklist updated for this session.');return;
+    }
     if(t.hasAttribute('data-piece')){selectPiece(t.dataset.piece);return;}
     if(t.hasAttribute('data-view')){overviewView=t.dataset.view;render(false);return;}
     if(t.hasAttribute('data-enlarge')){enlarge();return;}
