@@ -747,7 +747,7 @@ button.location-token[aria-pressed=true],button.location-link[aria-pressed=true]
       step('base-fit','Check a proposed base against the booth boundary','Use the measured N11 example to recognize a base that falls outside the booth.',['post-N11'],'base',
         ['Issued base detail when available','Tape measure','Booth floorplan'],[
           'Read the trial footprint in plan. A 6 x 6 in base has a 3 in half-width. Centering it at X=1.5, Y=1.5 puts two edges 1.5 in outside the booth.',
-          'When an actual base drawing arrives, place its footprint against the finished wall faces, openings, table legs, exposed floor edges and booth perimeter.',
+          'This square is a corner example. The four proposed A wall jacks extend specifically behind the rear line at Y = 0. Compare their complete foot and ballast outlines with the usable rear strip confirmed by show operations. Check E separately against the desk legs and plywood edge.',
           'Identify the foot, restraint, retained ballast and load path in its issued detail. Report any changed clearance to the lead.'],
         'The proposed base fits within the approved footprint, leaves measured openings and has an issued restraint detail, or the issue is recorded.',fit,
         'Base design, temporary restraint and ballast retention remain open. Keep assemblies at floor level until released.'),
@@ -3832,23 +3832,21 @@ button.location-token[aria-pressed=true],button.location-link[aria-pressed=true]
     return fig(plate('Two meanings of a diagonal at a corner','A diagonal in a vertical plane changes height. A diagonal across the corner in plan can stay at the same height. Sample lines show direction only.',178,a),'Compare the views before cutting. The booth detail must name the high and low attachment points or give the common height for an overhead tie.');
   }
   function rearJackFit(){
-    const k=1.8,px=u=>24+k*u,py=v=>61+k*v;
-    const cStart=54,cEnd=102,hStart=144,hEnd=240;
-    const wall=(id,first,last,y,fill)=>LocationData.svg('wall:'+id,
-      rect(px(first),py(y),(last-first)*k,3*k,fill)+
-      text(px((first+last)/2),py(y)+(id==='A'?28:27),'Wall '+id,16,dark,'middle',700),'Wall '+id);
-    const dimensionX=px(163);
-    const art=text(24,25,'A • rear wall, seen from above',21,dark,'start',700)+
-      text(24,52,'Rear booth boundary',16,blue)+
-      rect(px(cStart),py(3),(cEnd-cStart)*k,36*k,'#eaf2ef')+
-      rect(px(hStart),py(3),(hEnd-hStart)*k,36*k,'#eaf2ef')+
-      wall('A',0,240,0,teal)+wall('C',cStart,cEnd,39,blue)+wall('H',hStart,hEnd,39,blue)+
-      LocationData.svg('y:0',line(px(0),py(0),px(240),py(0),dark,1.6,'5 3'),'Rear booth boundary at Y 0')+
-      LocationData.svg('yrange:3,39',line(dimensionX,py(3),dimensionX,py(39),amber,2)+
-        line(dimensionX-6,py(3),dimensionX+6,py(3),amber,2)+line(dimensionX-6,py(39),dimensionX+6,py(39),amber,2)+
-        text(dimensionX+7,py(23),'36 in clear',17,amber,'start',700),'Face-to-face passage from Y 3 to Y 39');
-    return fig(plate('Rear wall A and the passage in front of it','Wall A lies on the rear booth boundary. Pale areas show the parts of the passage where its inside face is 36 inches from C or H.',177,art),
-      'The requested four rear jacks would have to fit inside the booth. From A to the facing parts of C and H there are 36 in before placing a foot or weight. Mark the entire proposed footprint and measure the walking space left at its narrowest point.');
+    // Schematic section perpendicular to A; it assigns no station or foot dimensions.
+    const art=text(17,24,'A • section across the rear booth boundary',20,dark,'start',700)+
+      text(17,54,'Adjoining area',17,amber,'start',700)+text(283,54,'Inside booth 494',17,teal,'start',700)+
+      path('M98 74 H30 L39 68 M30 74 L39 80',amber,2.2)+text(109,80,'toward negative Y',16,amber)+
+      LocationData.svg('wall:A',rect(235,90,23,75,'#a2c2bd',teal,2)+text(275,103,'Wall A',17,teal,'start',700)+line(260,99,271,99,teal,1.5),'Finished rear wall A')+
+      LocationData.svg('y:0',line(235,82,235,202,dark,2,'5 4')+text(225,207,'Y 0',16,dark,'end',700),'Y 0, the rear booth boundary and plywood edge')+
+      LocationData.svg('y:3',line(258,137,279,122,teal,1.3)+text(285,128,'Inside face at Y 3',16,teal),'Y 3, the finished inside face of wall A')+
+      rect(236,166,221,9,'#e1c79d','#997f52',1.3)+text(280,159,'Booth plywood',16,'#75542b')+
+      line(18,177,457,177,grey,2)+
+      line(92,171,223,171,blue,6)+rect(135,149,42,17,'#ccb393','#94754c',1.5)+
+      path('M128 157 V168 H184 V157',dark,2)+line(145,147,115,117,grey,1.4)+
+      text(17,111,'Foot and retained weight',16,dark,'start',700)+
+      text(17,229,'Measure usable depth behind the Y 0 line.',18,amber,'start',700);
+    return fig(plate('The four rear jack feet go behind wall A','Schematic side view. The rear side is toward negative Y. Wall A occupies Y 0 to Y 3. The jack foot and retained weight would occupy the adjoining area behind Y 0. No jack station or foot depth is assigned.',244,art),
+      'The 36 in passage between A and the facing parts of C or H is inside the booth. The four proposed A feet are on the opposite side. Confirm the adjoining space is available for use, then measure from Y 0 to the nearest permitted limit or obstruction at each proposed foot. Include the entire foot and the weight retainer. The booth plywood ends at Y 0. If bare venue floor continues behind the wall, it lies nominally ¾ in below the plywood top. Check the actual floor surface and level before choosing the base.');
   }
   function deskJackFit(){
     const edge=133,desk=223;
@@ -3920,10 +3918,11 @@ button.location-token[aria-pressed=true],button.location-link[aria-pressed=true]
         'If the booth detail specifies one of the purchased studs here, use its cut dimension and end shapes. Mark it “A–B DIAGONAL” and label each end for its receiving member.',
         'Keep the connection points uncovered. The installer fits the diagonal with the specified fittings and fasteners. The lead checks both ends before drywall hides them.'
       ],hold:'The plane, endpoints, stud suitability, end shapes and fasteners for the proposed diagonal are still open.',check:'The actual diagonal lines up with the two assigned attachment points and the lead can inspect both joints.'},
-    {id:'rear-jacks',title:'Fit the wall jacks at A and E',crew:'Support crew and installation lead',action:'The plan requests four supports on rear wall A and one on the desk side of E. Confirm a support system for both walls before the first lift.',drawing:jackDrawing,
+    {id:'rear-jacks',title:'Fit the wall jacks at A and E',crew:'Support crew and installation lead',action:'Four proposed jacks go on the back of A, outside the 20 × 10 ft booth. One goes on the desk side of E. The fitting and floor conditions differ at the two walls.',drawing:jackDrawing,
       steps:[
         'While the frames are flat, take the stud bundle label and this floorplan to the installation lead. Obtain the support drawing for each wall. It needs to show which upright takes the load, the wall fitting and fasteners, the complete foot, how the weight is held, and how to support the first wall during the lift.',
-        'Tape the full outline of each specified foot and its weights on the actual floor. Inside A, check the narrowest remaining passage to C or H. At E, check the plywood edge, desk legs, chairs and table underside. If a foot rocks, crosses the booth boundary or blocks the passage, return it to the designer for a different detail.',
+        'At A, stand behind the wall facing its exposed framing. The booth plywood starts at the rear booth line, Y = 0. Each of the four feet points away from the booth into the rear space. Confirm the usable strip with show operations, then measure straight back from that line at each proposed jack. Mark the limit and check any aisle, service access or other obstruction.',
+        'Tape the entire foot and ballast holder inside the usable rear strip. Measure the height of the outside bearing surface relative to the plywood that supports A. Tell the installer whether the foot would sit flat on one surface or straddle the edge. At E, check the separate 9 in desk gap, floor step, legs and table underside against that foot’s outline.',
         'Lay each complete kit beside its wall label. Match the upright or backing, wall fitting, diagonal, foot, ballast holder, fasteners and weights to its parts list. Keep the receiving steel exposed so the installer can see both the connection and the backing. A washer bearing on drywall is not a jack attachment.',
         'Have the installation lead follow the kit’s assembly and lifting sequence, including when to fit the diagonal and when to load the foot. Install the specified temporary support before the wall needs it. Keep the space around the lift clear. If the kit uses ballast, verify the weight for each foot and engage its retainer.',
         'Before anyone releases the wall or covers the connection, the lead checks the actual fasteners and backing, full bearing of the foot, restraint against sliding or tipping in either direction, retained weight and clear passage against the drawing. At dismantling, reinstate the specified temporary support before disconnecting any jack or unloading its ballast.'
@@ -4144,7 +4143,7 @@ button.location-token[aria-pressed=true],button.location-link[aria-pressed=true]
   function jackMaterials(){
     return `<section class="jack-materials" aria-label="Wall jack material selection">
       <h2>What to get for these walls</h2>
-      <p>Ask the on-floor <a href="https://expoportal.com/202602006/svx/services-booth-labor">Expo Group Service Desk</a> for a complete freestanding exhibit-wall brace with a retained ballast base and a documented connection to the wall frame. Give the installation lead the actual stud size and floor plan. A and E have different floor and clearance conditions.</p>
+      <p>Ask the on-floor <a href="https://expoportal.com/202602006/svx/services-booth-labor">Expo Group Service Desk</a> for a complete freestanding exhibit-wall brace with a retained ballast base and a documented connection to the wall frame. A’s four jacks face out of the booth. The framing schedule puts A’s drywall on the booth side, leaving the rear frame accessible for the specified fitting. E’s jack faces the desks.</p>
       <dl>
         <dt>Wall connection</dt><dd>The supplier must identify the receiving upright or added backing, the wall fitting, and the exact bolts or screws. The purchased stud is a 1⅝ in ClarkDietrich 162PDS125-18 with 18-mil steel. The order’s drywall screws and stud-to-track screws have no specified jack duty here.</dd>
         <dt>Diagonal and floor foot</dt><dd>Get the brace member, both end fittings, and the foot as a matched set. Obtain the footprint including every projecting fitting and weight. The detail must account for the surface beneath the foot and how the assembly resists sliding and overturning.</dd>
@@ -4153,7 +4152,7 @@ button.location-token[aria-pressed=true],button.location-link[aria-pressed=true]
       <h3>Home Depot materials</h3>
       <p><strong>Additional jack hardware to buy now: none verified.</strong> If the detail specifies contained sand, <a href="https://www.homedepot.com/p/100318450">Quikrete 50 lb sand, SKU 137263</a> is fill for the specified container. Fifty pounds is the retail package size. If it specifies captured concrete blocks, a <a href="https://www.homedepot.com/p/100333077">12 × 12 × 1½ in Pavestone, SKU 556211</a> is a size to compare. A 12 in block already exceeds E’s 9 in clear strip before adding any tray. Quantities and Orlando pickup for these alternatives are unconfirmed.</p>
       <h3>At the South Concourse service desk</h3>
-      <p>Show The Expo Group this request. <strong>“Booth 494 has an 8 ft tall, 20 ft long rear wall framed in 1⅝ in, 18-mil steel with ½ in drywall, on loose-laid ¾ in plywood. We need freestanding supports for it and for wall E at a floor-level change. Can your installation lead provide or arrange a documented wall connection, foot, retained weight per support and first-lift sequence that fit these clearances?”</strong></p>
+      <p>Show The Expo Group this request. <strong>“Booth 494 has an 8 ft tall, 20 ft long rear wall framed in 1⅝ in, 18-mil steel with ½ in drywall, on loose-laid ¾ in plywood. Our four proposed jacks point outside the booth behind wall A. Please confirm how much of that strip we can use. We also need a desk-side support for E. Can the installation lead provide a compatible wall fitting, foot and retained weight for each location, plus the first-lift sequence?”</strong></p>
       <p><a href="tel:+19725809000">The Expo Group · 972-580-9000</a> · <a href="https://iitsec2026.smallworldlabs.com/exhibitorservices">Official I/ITSEC contacts</a>. For the stud connection, <a href="tel:+18778323206">ClarkDietrich Engineering · 877-832-3206</a>.</p>
       <p>If the installation team cannot provide a compatible detail in time, ask which <a href="https://expoportal.com/202602006/svx/services-rental-exhibits">installed rental wall system</a> they can supply for the space. Same-day availability is unconfirmed. Keep the affected DIY wall flat until a supported arrangement is available.</p>
       <details><summary>Why the catalog examples don’t establish this connection</summary><p>The <a href="https://www.clarkdietrich.com/sites/default/files/media/cad/CDBS_Kicker_Connection_to_Stud_0.pdf">ClarkDietrich kicker detail</a> shows a connection to building structure above and leaves fasteners and brace size to the designer. The <a href="https://images.thdstatic.com/catalog/pdfImages/68/68b10fe9-0973-4451-ac0b-e445ce56fd57.pdf">stud product sheet</a> identifies the actual steel. The <a href="https://www.homedepot.com/catalog/pdfImages/e7/e75a5c82-f683-4c1f-8611-4e3bc4b53b25.pdf">Qual-Craft 2601 manual</a> describes lifting and then removing its jack. None supplies a ballast schedule or wall fitting for this booth.</p></details>
@@ -4212,7 +4211,7 @@ button.location-token[aria-pressed=true],button.location-link[aria-pressed=true]
       'strip-cut':'This single piece fills the front-right corner. S7a and S7b are two labels on the same piece.',
       'cut-tracks':'Prepare A first at the cutting bench, then B. The highlighted runs show where those rails go.',
       'brace-ab':'A and B meet at the rear-left corner. The booth detail still needs to specify the two brace attachments.',
-      'rear-jacks':'A is on the rear booth boundary. E is beside the desks. The drawing shows which walls need a support review; individual jack positions are still open.',
+      'rear-jacks':'A’s four jacks face outward past the rear boundary at Y 0. E’s jack faces the desks. The specific attachment stations and rear footprint still need to be established.',
       'first-bridges':'The first overhead group involves H, I, J and the rear wall A. Exact spans and attachments are still open.',
       'last-bridges':'F and G are involved in the final overhead group. Exact spans and attachments are still open.'
     };
