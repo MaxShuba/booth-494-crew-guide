@@ -43,6 +43,29 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
 @media(max-width:540px){.om-root small{font-size:.8rem}.om-order-table,.om-order-table tbody{display:block}.om-order-table thead{display:none}.om-order-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem .55rem;border-top:1px solid var(--om-line);padding:.65rem}.om-order-table tbody td,.om-order-table tbody th{border:0;padding:0;width:auto}.om-order-table th:first-child{grid-column:1/-1}.om-input-label,.om-qty::before{display:block;color:var(--om-sub);font-size:.77rem;font-weight:600}.om-qty::before{content:"Plan allowance"}.om-order-table .om-entry{width:auto}.om-entry input{width:100%;max-width:8rem}.om-root .om-schedule,.om-root .om-stock{font-size:.84rem}.om-root .om-schedule thead,.om-root .om-stock thead{font-size:.74rem}.om-est-fields input{max-width:7rem}.om-tabs{gap:.25rem}.om-tabs button{font-size:.88rem;padding:.4rem .52rem}.om-group summary small{float:none;margin-left:.5rem}.om-panel{padding:.7rem}.om-selectors label{min-height:38px;padding:.4rem .52rem}}
 @media print{.om-tabs,.om-selectors,.om-entry input{display:none}.om-root .om-panel{border:0;padding:0}.om-group{break-inside:auto}.om-root tr,.om-interfaces div{break-inside:avoid}}
 @media(max-width:540px){.om-order-table .om-entry{min-width:0}.om-prov{overflow-wrap:anywhere}}
+
+.work-plate{background:white;border-bottom:1px solid var(--line);min-width:0}
+.plate-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px clamp(12px,2vw,25px);background:#f3f7f5;border-bottom:1px solid var(--line)}
+.plate-choice{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:650;max-width:100%}
+.plate-choice select{flex:1;min-width:0;max-width:100%;min-height:44px;border-radius:6px;background:white;border:1px solid #b5c8be;padding:4px 8px}
+.plate-bar button{min-height:44px}
+[data-plate-body]{min-width:0}
+.work-plate .wall-plate,.work-plate .task-plate,#bigMap.plate-large .wall-plate,#bigMap.plate-large .task-plate{max-width:1000px;margin-inline:auto;padding:clamp(12px,2vw,24px)}
+.work-plate .task-plate>svg,.plate-large .task-plate>svg{max-width:780px;margin-inline:auto}
+.floor-plate{max-width:1000px;margin:auto;padding:clamp(12px,2vw,24px)}
+.floor-plate h3{font-size:clamp(1.13rem,2.1vw,1.45rem)}
+.floor-plate svg{display:block;max-width:730px;margin:10px auto}
+.plate-table{width:100%;border-collapse:collapse;text-align:left;margin:12px 0 0;font-size:.95rem}
+.plate-table td,.plate-table th{padding:8px clamp(5px,1.2vw,12px);border-bottom:1px solid #d5dfdc;vertical-align:top}
+.plate-table thead{background:#eff4f1}.plate-table tbody th{font-weight:600}
+.wall-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(212px,100%),1fr));gap:8px;margin:14px 0}
+.wall-entry{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:7px;padding:10px 12px;text-decoration:none;line-height:1.3}
+.wall-entry:hover{border-color:#5b8d80;background:#edf5f1}.wall-entry strong{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:5px;background:var(--mint)}.wall-entry small{display:block;color:var(--mut);margin-top:3px}
+.build-note{margin-top:28px}
+#bigMap.plate-large{background:white;margin:0 auto;min-width:100%}
+#bigMap.plate-large svg{max-height:none}
+@media(max-width:550px){.plate-bar{gap:6px;padding:8px 10px}.plate-choice{flex:1 1 100%;font-size:.9rem}.plate-bar button{font-size:.85rem}.plate-table{font-size:.83rem}.floor-plate{padding:12px 8px}.plate-table td,.plate-table th{padding:7px 4px}}
+@media print{.plate-bar,.wall-directory,.build-note{display:none!important}.work-plate,.floor-plate{border:0;padding:0}.floor-plate svg,.work-plate figure{break-inside:avoid}.floor-plate svg{max-height:85mm}.work-plate table{width:100%;overflow:visible}.work-plate thead{display:table-header-group}.work-plate tr{break-inside:avoid}.work-plate h3{break-after:avoid}}
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">Skip to guide</a>
@@ -60,13 +83,12 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
 </div></aside>
 <main id="main" tabindex="-1">
 <div class="mobile-nav"><label for="jumpPhase">Jump to</label><select id="jumpPhase" aria-label="Jump to a phase or section"></select></div>
-<aside class="hold-box" aria-label="Walkway bracing revision">
-  <strong>Proposed walkway bracing</strong>
-  <p>Two diagonal ProSTUDs would form an X above the walkway and connect the opposing wall top tracks. The 3D model still shows the earlier 12-gauge Superstrut grid. Brace locations, connections and base support remain open. Hold wall erection until the support details are confirmed.</p>
-  <p><a href="https://github.com/MaxShuba/booth-494-crew-guide/blob/main/Booth-494-Orlando-Pickup.pdf">View revised diagram and checklist (PDF)</a> · <a href="https://github.com/MaxShuba/booth-494-crew-guide/blob/main/Booth-494-Orlando-Pickup.html?raw=true" download>Download interactive checklist (HTML)</a></p>
-</aside>
+
 <div id="screen"></div>
 <div id="studioShell" hidden><iframe id="studio" title="Interactive Floorplan Studio"></iframe></div>
+<details class="disclosure build-note"><summary>Walkway bracing and base support</summary><div class="body"><p>Two diagonal ProSTUDs would form an X above the walkway and connect the opposing wall top tracks. The 3D model still shows the earlier 12-gauge Superstrut grid. Brace locations, connections and base support remain open. Hold wall erection until the support details are confirmed.</p>
+  <p><a href="https://github.com/MaxShuba/booth-494-crew-guide/blob/main/Booth-494-Orlando-Pickup.pdf">View revised diagram and checklist (PDF)</a> · <a href="https://github.com/MaxShuba/booth-494-crew-guide/blob/main/Booth-494-Orlando-Pickup.html?raw=true" download>Download interactive checklist (HTML)</a></p>
+</div></details>
 </main></div>
 <dialog id="mapDialog" aria-label="Enlarged floor plan"><header><strong>Booth 494 · Plan detail</strong><div><button id="mapMinus" aria-label="Zoom out">−</button><button id="mapPlus" aria-label="Zoom in">+</button><button id="mapClose">Close</button></div></header><div class="mapScroll" tabindex="0"><div id="bigMap"></div></div><p>Zoom to read dimensions. Tap a piece to open its instructions.</p></dialog>
 <div role="status" aria-live="polite" id="toast" class="toast" hidden></div>
@@ -403,11 +425,38 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
 })();
 
 </script>
+<script>/* The crew overlay keeps the original studio drawing and its reference labels intact. */
+(() => {
+  'use strict';
+
+  const omittedZones = new Set(['floor-S6a', 'floor-S6b', 'floor-S6c']);
+  const isFrontZone = id => id === 'floor-S7a' || id === 'floor-S7b';
+  const physicalId = id => isFrontZone(id) ? 'floor-S7a' : id;
+
+  function initial() {
+    const plan = window.PlanModel.initial();
+    plan.items = plan.items.filter(item => !omittedZones.has(item.id)).map(item =>
+      isFrontZone(item.id) ? {...item, stock:'Sheet 6'} : item
+    );
+    return plan;
+  }
+
+  function physicalSheets(plan) {
+    const panels = plan.items.filter(item => item.type === 'plywood' && !omittedZones.has(item.id));
+    return panels.filter(item => item.id !== 'floor-S7b').map(item => {
+      if (!isFrontZone(item.id)) return item;
+      return {...item, label:'S7a / S7b', stock:'Sheet 6', x:192, y:108, width:96, depth:24};
+    });
+  }
+
+  window.CrewModel = {initial, physicalSheets, physicalId, isFrontZone};
+})();
+</script>
 <script>/* Booth 494 crew instructions. IDs link to measured R1 objects and plan junctions. */
 (() => {
   'use strict';
   const ids = (prefix, labels) => labels.split(' ').map(label => prefix + '-' + label);
-  const floors = ids('floor', 'S1 S2 S3 S4 S5 S6a S6b S6c S7a S7b');
+  const floors = ids('floor', 'S1 S2 S3 S4 S5 S7a S7b');
   const full = floors.slice(0, 5), strip = floors.slice(5);
   const walls = ids('wall', 'A B C D E F G H I J');
   const posts = ids('post', 'N11 N12 N13 N14 N21 N22 N23 N24 N31 N32 N33 N34 N43 N44');
@@ -417,7 +466,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   const corners = ids('junction', 'AB BE CD DE EF FG HI IJ');
   const tables = ['table-1', 'table-2'];
   const geometry = 'Metal-Optimized-Booth-Dimensions · recommended R1 band schedule';
-  const floorPlan = 'Booth-494-Plywood-Floor-Blueprint · sheet placement drawing';
+  const floorPlan = 'Revised six-sheet floor layout in the Orlando pickup guide; R1 zone labels retained';
   const fields = 'Booth-494-Wall-Rail-and-Base-Fit-Review · post-bounded field schedule';
   const fit = 'Booth-494-Wall-Rail-and-Base-Fit-Review · proposed support interfaces';
   const finish = 'Booth-494-Wall-Materials-Shopping-List · pages 1–3';
@@ -430,14 +479,14 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       'Count the shipment, sort similar-looking parts and establish which drawings the crew can work from.', [
       step('count-floor','Count and label the floor stock','Match every planned floor piece to its parent sheet before unpacking the wall kit.',floors,'stock',
         ['Delivery ticket','Tape measure','Removable labels','Marker'],[
-          'Find the seven nominal 4 × 8 ft fire-retardant plywood sheets. Read the product stamp or ticket, photograph it, and record the measured thickness.',
-          'Label the five sheets that stay full S1 through S5. Label the remaining parents S6 and S7. If pieces arrived precut, count three marked S6 and two marked S7 against the map.',
-          'Keep offcuts separate from installed pieces. Record damaged edges, bowed panels and missing labels against the delivery ticket.'],
-        'The tally accounts for five whole panels and five front pieces, or the two parent sheets from which those pieces will be made.',floorPlan),
+          'Count six nominal 48 × 96 in fire-retardant plywood sheets against the order. Photograph the treatment stamp and record the actual thickness.',
+          'Label the first five sheets S1 through S5. Tag stock sheet 6 for the continuous front-right strip. Its single 96 × 24 in piece spans both original plan zones S7a and S7b.',
+          'Set offcuts aside. Log damaged edges, bowed panels and missing pieces against the delivery ticket. The revised floor leaves the original S6a, S6b and S6c seating zones uncovered.'],
+        'The tally records six parent sheets. Once cut, the layout has six physical pieces: five main panels and one aisle-side strip.',floorPlan),
       step('sort-metal','Separate light framing, heavy channel and fasteners','Create three labeled staging groups that people can recognize at a glance.',[...walls,...posts],'inventory',
         ['Packing list','Marker','Part bins','Labels'],[
-          'Read the stock labels. Group the 1⅝-in light ProSTUD C-studs and matching U-shaped ProTRAK together. The wall allowance lists 85 studs and 18 track lengths.',
-          'Put the heavier full-depth, half-slotted channel in a separate group. Its proposed uses include vertical posts, top rails and braces. Preserve the factory labels on fittings.',
+          'Read the stock labels. The order contains 90 eight-foot 1⅝-in ProSTUD C-studs and 21 ten-foot ProTRAK U-tracks. Record the delivered counts separately. The reference wall allowance is 85 studs and 18 track lengths.',
+          'Record any heavier full-depth, half-slotted channel and fittings separately. These belong to a proposed support scheme and are outside the itemized order.',
           'Keep three separate screw bins for light stud-to-track framing, ½-in gypsum-to-light steel, and track positioning on plywood. Keep sample fasteners and unverified fittings in a separate marked bin.',
           'Record received counts beside ordered counts. Leave aisles clear and secure staged materials against sliding or falling.'],
         'A second crew member can pick the light stud, matching track and heavy channel by profile and read each fastener’s intended use.',finish+' · OSHA 1926.250(a)'),
@@ -471,45 +520,45 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
         'The record shows 51, 42 and 42 in passages, a 147-in table bay and three 36-in clear bands. Venue access criteria require separate confirmation.',geometry),
     ]),
     phase('floor','Floor','Fit and identify the plywood floor',
-      'Five full panels occupy the rear eight feet. Five short panels complete the front two feet in the same five columns.', [
+      'Set out five main panels and one continuous strip across the two front-right zones. Leave the front-left seating area uncovered.', [
       step('rear-panels','Position S1 through S5','Place or verify the five 48 × 96 in rectangles in the approved floor arrangement.',full,'floor',
         ['Tape measure','Panel labels','Venue floor-protection detail'],[
           'Confirm the specified floor separator and protection for the actual substrate before bringing panels into contact with it. Use the crew lead’s handling arrangement.',
           'Orient the 96-in direction from rear toward aisle. Starting at the rear-left corner, place S1 in X=0–48 and S2 in X=48–96.',
-          'Continue with S3 in X=96–144, S4 in X=144–192 and S5 in X=192–240. The nominal front edge of all five pieces lies on Y=96.',
+          'Continue with S3 in X=96–144, S4 in X=144–192 and S5 in X=192–240. All five extend from Y=0 to Y=96 in the current untrimmed layout. A possible 6-in trim on S1–S3 would bring their front edges to Y=90; defer the cut until the actual furniture, support footprints and floor transition are checked.',
           'Check both ends of the five-column run against the 240-in footprint. Actual sheet dimensions and specified joint gaps affect the final fit.'],
         'All five labels read left to right, each piece is oriented lengthwise toward the aisle, and the measured row fits the booth.',floorPlan),
-      step('front-pieces','Fit the five front pieces','Match the 48 × 24 in strip pieces to the corresponding columns.',strip,'stock',
+      step('front-pieces','Fit the continuous front-right strip','Place the single 96 × 24 in strip across plan zones S7a and S7b.',strip,'stock',
         ['Tape measure','Square','Panel labels','Cut ticket'],[
-          'On sheet 6 identify three planned 48 × 24 in pieces, S6a, S6b and S6c. On sheet 7 identify S7a and S7b. Keep the full 48-in direction running across the booth.',
-          'If pieces need cutting, give the operator the field-verified cut ticket. Have the operator account for blade width, actual sheet size, joint allowances and any treatment required at cut edges.',
-          'Place the short pieces in order from left to right at Y=96–120. S6a aligns with S1, S6b with S2, S6c with S3, S7a with S4 and S7b with S5.',
-          'Sight down the row and measure the front edge against Y=120. Record a shortfall, overlap or projection before accepting the fit.'],
-        'Five pieces complete the strip. Each has its own label and the nominal cross-seam runs across the booth at Y=96.',floorPlan),
+          'Use stock sheet 6 for one nominal 96 × 24 in strip. Keep the 96-in dimension continuous across the booth. Both map labels refer to this same piece.',
+          'Give the operator the field-verified cut ticket. Allow for actual stock size, fit, blade width and treatment of cut edges in the product directions. Retain the remainder separately.',
+          'Locate the rear-left corner of the strip at (144,96) and the front-right corner at (240,120). The strip meets S4 and S5 along its rear edge.',
+          'Leave X=0–144, Y=96–120 uncovered. Check the position of the edge at X=144 against the table feet and the transition. Wall F starts at X=147, leaving 3 in of strip within the table bay.'],
+        'One strip occupies both aisle-side zones. Its front edge reads Y=120, with no joint at X=192 in the strip.',floorPlan),
       step('seams','Check seams and the aisle edge','Inspect the fitted floor before attaching anything to it.',floors,'seam',
         ['Straightedge','Tape measure','Floor joint and transition details'],[
-          'Follow the four column seams near X=48, 96, 144 and 192 and the transverse joint at Y=96. Locate steps, rocking pieces, gaps and projecting edges.',
+          'Trace the four main-panel joints at X=48, 96, 144 and 192 from Y=0 to 96, then the strip joint at Y=96 from X=144 to 240. Inspect the exposed edges at the seating cutout and front aisle for steps, rocking and gaps.',
           'Compare the joint, floor protection, edge transition and all planned penetrations against the issued floor detail. Record a photo and piece IDs for each discrepancy.',
           'For any approved track-positioning screw, test the actual track, screw and measured plywood on an offcut above the venue floor. Inspect the underside for breakthrough. Keep the approved track position and structural base detail separate.'],
         'The lead has a documented seam and edge condition for every panel and the attachment detail for the actual floor.',floorPlan+' · wall-material list, floor screw boundary',
-        'The R1 overlay gives panel positions only. Floor-joint connections, edge transition, post ties and the separator need a released detail before fastening or public use. Never drill into the venue floor.'),
+        'The revised floor overlay establishes panel placement. Floor-joint connections, edge transition, post ties and the separator need a released detail before fastening or public use. Never drill into the venue floor.'),
     ]),
     phase('walls','Wall fields','Identify and stage wall fields',
-      'Read A–J as finished wall bands. The smaller light-frame fields run between heavy post faces and have separate fit dimensions.', [
-      step('rear-fields','Label the A and B fields','Prepare the long rear run and its left return as identified groups at floor level.',ids('wall','A B'),'wall',
+      'The wall bands A–J establish the booth layout. The stud tables use the earlier design with separate heavy posts. For the proposed freestanding build, the stud schedule and restraint details are still open.', [
+      step('rear-fields','Label the A and B fields','Read the earlier stud schedule for the rear wall and its left return. Use the numbered webs and station table to identify each position.',ids('wall','A B'),'wall',
         ['Field schedule','Tape measure','Removable labels'],[
           'Label A from left to right N11–N12, N12–N13 and N13–N14. The three nominal clear envelopes are 97⅜, 46⅜ and 88⅜ in.',
           'Label B from rear to front N11–N21 and N21–N31. Each nominal envelope is 37⅜ in.',
           'Write the wall letter and both node IDs on each staging tag. Lay the tags on the corresponding bundle ends and mark which side faces into the exhibit.'],
         'Three A fields and two B fields match the map. Measured clearances, clips and end gaps are applied on the fabrication ticket before stock is cut.',fields),
-      step('inner-fields','Label C, D, E, F and G','Distinguish free ends, paired-post fields and the wall behind the tables.',ids('wall','C D E F G'),'wall',
+      step('inner-fields','Label C, D, E, F and G','Read the earlier stud schedule for the interior runs, their free ends and the wall behind the tables.',ids('wall','C D E F G'),'wall',
         ['Field schedule','Tape measure','Bundle labels'],[
           'Identify C’s free tip at X=54 and its N22 end. D connects N22–N32 with a 37⅜-in nominal clear envelope.',
           'Divide E at N32. Label N31–N32 as 97⅜ in available and N32–N33 as 46⅜ in available. D ends at E where the N32 mark sits.',
           'Label F as N33–N43, 37⅜ in available. G runs from N43 to N44, 88⅜ in available. Mark which face of G points toward the booth rear.',
           'Separate the field tags from the finished-band dimensions. The 42-in overall D and F bands include overlapping corner zones.'],
         'Every field has an endpoint at a named post or a named free tip; E has two separate field groups.',fields),
-      step('right-fields','Label H, I and J','Identify the right-hand U and the small H nose before any cutting.',ids('wall','H I J'),'wall',
+      step('right-fields','Label H, I and J','Read the earlier stud schedule for the right-hand U and identify the small H tip that needs a closure detail.',ids('wall','H I J'),'wall',
         ['Field schedule','Tape measure','Bundle labels'],[
           'Mark the left tip of H at X=144. The post center N23 is at X=148.5, making the tip-to-center distance 4½ in. The nominal tip-to-post-face envelope is only 3 11/16 in.',
           'Label H’s main field N23–N24, 88⅜ in available. Label I as N24–N34, 37⅜ in available.',
@@ -530,22 +579,22 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
         'Eight junction tags are matched to the correct map location, with a detail reference or an open issue on each.',fields,
         'A touching pair of wall bands gives a plan location. Raising or fastening these fields needs the specified post connection, temporary support and erection method.'),
     ]),
-    phase('posts','Posts and bases','Verify post positions and bases',
-      'Check the 14 upright locations. The map can identify every post while the support designer resolves the base under it.', [
-      step('post-grid','Identify all 14 post centers','Transfer the N-number grid onto the working layout.',posts,'post',
-        ['Tape measure','Removable labels','Node schedule'],[
-          'On the rear row at Y=1.5, locate N11, N12, N13 and N14 at X=1.5, 100.5, 148.5 and 238.5.',
-          'Repeat the same four X coordinates at Y=40.5 for N21–N24 and at Y=79.5 for N31–N34.',
-          'On the front row at Y=118.5 place only N43 at X=148.5 and N44 at X=238.5. Keep each label visible beside the post center.',
-          'Read back each node from row, column and nearby wall. Identify the free tips of C, H and J separately.'],
-        'Row counts are 4, 4, 4 and 2. Every node maps to one upright card.',fit),
-      step('base-fit','Check the footprint around each base','Compare the proposed shoe, foot and ballast envelope with the finished booth footprint.',posts,'base',
-        ['Base detail when issued','Tape measure','Wall and passage layout'],[
-          'Identify which posts support the A–G group and which support H–I–J. Locate the 147 × 9 in strip behind the tables and the distinct right-side U.',
-          'Using the issued full-size base footprint, check the booth perimeter, finished wall faces, passages, front table legs and floor transition at each post.',
-          'Record the indicated retention, load path and clear access to every base connection. Flag a base that crosses a boundary or changes an opening.'],
-        'Each post has an identified base and clearance record, with the designer’s details for bearing, locking and retained ballast.',fit,
-        'Base shoes, structural sills, ballast retention and temporary restraints are open. The examined centered 6 × 6 in bases project outside the planned envelopes. Keep uprights and walls down.'),
+    phase('posts','Posts and bases','Read the reference grid and check the base detail',
+      'The 14 upright stations belong to an earlier heavy-channel option. Use this map to compare a support drawing with the floorplan.', [
+      step('post-grid','Read the 14 earlier post stations','Use N labels to read a row and column on the reference drawing.',posts,'post',
+        ['R1 model','Reference station schedule'],[
+          'Start at the rear-left. In the model, row 1 contains N11, N12, N13 and N14 at X=1.5, 100.5, 148.5 and 238.5 in.',
+          'Read the four modeled Y positions from the rear edge: 1.5, 40.5, 79.5 and 118.5 in. The first three rows contain four stations each.',
+          'Find N43 and N44 on row 4. The table bay occupies the aisle-side area to their left.',
+          'Identify which support system the issuer specified for the build. Record the actual detail and its member IDs before transferring any structural stations.'],
+        'The row counts on the earlier drawing are 4, 4, 4 and 2. Actual upright quantities and stations require the selected support drawing.',fit),
+      step('base-fit','Check a proposed base against the booth boundary','Use the measured N11 example to recognize a base that falls outside the booth.',posts,'base',
+        ['Issued base detail when available','Tape measure','R1 floorplan'],[
+          'Read the trial footprint in plan. A 6 x 6 in base has a 3 in half-width. Centering it at X=1.5, Y=1.5 puts two edges 1.5 in outside the booth.',
+          'When an actual base drawing arrives, place its footprint against the finished wall faces, openings, table legs, exposed floor edges and booth perimeter.',
+          'Identify the foot, restraint, retained ballast and load path in its issued detail. Report any changed clearance to the lead.'],
+        'The proposed base fits within the approved footprint, leaves measured openings and has an issued restraint detail, or the issue is recorded.',fit,
+        'Base design, temporary restraint and ballast retention remain open. Keep assemblies at floor level until released.'),
       step('raise-release','Check the erection release','Read the installation sequence and temporary-support requirements aloud with the crew lead.',[...posts,...walls],'elevation',
         ['Issued erection sequence','Base and temporary-brace details','Crew assignment record'],[
           'Find the drawing that specifies the first stable assembly, how it is restrained during the lift, and the condition for releasing hands or lifting equipment.',
@@ -554,30 +603,30 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
         'The lead can point to a written stable condition for every intermediate stage and the named person authorized to release it.',book+' · support fit review',
         'The supplied package contains no released erection or temporary-bracing sequence. Leave the assembly at floor level until the responsible designer and installation lead issue one.'),
     ]),
-    phase('overhead','Overhead','Identify rails, crossbars and braces',
-      'Use the proposed overhead layout to tag stock at ground level. Bar lengths in the R1 model are coordination dimensions.', [
-      step('through-rails','Match the four front-to-back rails','Identify each continuous Y member by its X position and endpoint rows.',rails,'rails',
-        ['Rail schedule','Tags','Tape measure'],[
-          'Tag Y1 at X=1.5 and Y2 at X=100.5. Each spans rear through table-back rows, with a nominal overall length of 79⅝ in.',
-          'Tag Y3 at X=148.5 and Y4 at X=238.5. Each continues to the front row, with a nominal overall length of 118⅝ in.',
-          'Match each rail tag to its terminal post labels. Record the channel-mouth direction shown in the later detail proposal and the allowance required by the issued fittings and end caps.'],
-        'There are two shorter and two longer Y rails, running from rear to front in the correct columns.',fit,
-        'Final cut lengths, fittings, fastening and lifting method remain open. Stage and identify these members at ground level.'),
-      step('crossbars','Sort the ten side-to-side crossbars','Group X pieces by span and by the row in which they sit.',bars,'crossbar',
-        ['Rail schedule','Tags','Tape measure'],[
-          'For rows 1, 2 and 3, tag three crossbars per row. From left to right the nominal clear spans are 97⅜, 46⅜ and 88⅜ in.',
-          'For row 4, tag only X43, the 88⅜-in piece between Y3 and Y4. Count three long-left, three short-middle and four right-hand pieces.',
-          'At a crossing, the Y rail continues through and the X pieces terminate at its sides. Mark the corresponding Y rail on both ends of each crossbar tag.'],
-        'Each crossbar has two identified hosts and its own row label. No X member crosses the open left-hand portion of row 4.',fit,
-        'The all-heads fastening arrangement, bearing, tool access and hardware are unresolved. An inventory match does not release overhead work.'),
-      step('diagonals','Locate the seven overhead diagonals','Match each brace to its named corner in plan view.',braces,'diagonal',
-        ['Node map','Seven location tags','Gusset detail when issued'],[
-          'Locate N11, N12 and N13 in the rear row. Locate N21, N22 and N23 in the middle row, then N33 in the table-back row.',
-          'For each node, identify the two host arms extending in +X and +Y. Label the brace with its exact host node and keep its two ends identified.',
-          'Check the detail register for the actual gusset plate, approved holes, fasteners, clearances and assembly access at both ends. Record each missing specification.'],
-        'Seven brace tags match the seven highlighted locations. Each end has an issued connection reference or remains on hold.',fit+' · diagonal fitting review',
-        'The source has a proposed 24-in brace but no verified gusset or released end connection. Do not attach a generic straight plate across the diagonal.'),
-      step('head-access','Review the four conflict nodes','Allow both the wall-to-post and overhead connections to be checked before concealing them.',ids('post','N11 N31 N32 N43'),'elevation',
+    phase('overhead','Overhead','Compare the walkway X and the earlier rail design',
+      'The proposed walkway X uses light studs. The numbered Y rails, X crossbars and seven corner diagonals belong to an earlier heavy-channel model.', [
+      step('through-rails','Read the four reference through rails','Trace the numbered Y members in the earlier layout.',rails,'rails',
+        ['Reference rail diagram','Model station schedule'],[
+          'Find Y1 at X=1.5 and Y2 at X=100.5 in. Each runs from the rear row to the row behind the tables.',
+          'Find Y3 at X=148.5 and Y4 at X=238.5 in. These extend to the front row. Read each nominal length in the diagram table.',
+          'Compare the issued system and member list with the drawing. Record which, if any, of those members is specified.'],
+        'The earlier drawing has two shorter and two longer Y members.',fit,
+        'These model dimensions are for identifying the earlier option. Cutting, assembly and lifting require the issued member and connection schedule.'),
+      step('crossbars','Read the ten reference crossbars','Read the station names and host Y rails for each group.',bars,'crossbar',
+        ['Reference crossbar diagram','Host rail labels'],[
+          'Read X11, X12 and X13 across row 1. Rows 2 and 3 repeat those three spans. See the dimensioned table for each group.',
+          'Find X43 on row 4 between Y3 and Y4. The left-hand portion of this row is the open table bay.',
+          'At a crossing in the model, the Y rail runs through and an X bar terminates at its side. Compare any selected detail for bearing, fastening and access.'],
+        'The earlier reference has three left spans, three middle spans and four right spans.',fit,
+        'This archived heavy-channel model supplies no fabrication or overhead release for the light-stud walkway X.'),
+      step('diagonals','Read the proposed light-stud walkway X','Compare the current concept with the archived corner braces.',[],'diagonal',
+        ['Walkway X concept diagram','Selected support drawing when issued'],[
+          'In the concept drawing, two light studs cross in a horizontal plane above a walkway. Two stock pieces are shown for one X. The ordered studs are 96 in long before cutting.',
+          'Read the bay, actual member length, orientation, attachment at each of the four ends, crossover treatment and elevation from the issued drawing. Those values and the number of X pairs remain open.',
+          'The older model calls for seven separate 24 in corner diagonals. Their node names and quantities belong only to the earlier heavy-channel option.'],
+        'The crew can distinguish a walkway X from a short corner diagonal and identify which connection details remain open.',fit+' / current concept',
+        'Keep the proposed overhead members on the floor until the site-specific support and erection details are issued.'),
+      step('head-access','Review the four conflict nodes','Review the four archived head conflicts and confirm the height datum for the selected arrangement.',ids('post','N11 N31 N32 N43'),'elevation',
         ['Node-specific head detail','Height datum','Access checklist'],[
           'Inspect N11, N31, N32 and N43 individually on the map. These are the four reported conflicts between post-mouth direction and the proposed head sleeve.',
           'Check the actual fitting, the faces that receive wall fields, the available socket path and the space occupied by other bolts or screw tips against the issued detail.',
@@ -595,7 +644,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
         'The labels account for 16 planned broad wall faces. The separate optional outside face of G has its own decision.',finish),
       step('edge-backing','Tag the five free-end closures','Keep an identifiable backing and closure detail for each exposed wall tip.',ids('wall','A C G H J'),'corner',
         ['Free-end tags','Cap and backing details','Tape measure'],[
-          'Tag A-right and G-right. Their exposed ends land at heavy posts N14 and N44, so their receiving surfaces differ from ordinary light-steel field flanges.',
+          'Tag A-right and G-right. Those tips coincide with N14 and N44 in the earlier model. Identify the installed terminal receiver before measuring a cap.',
           'Tag C-left, H-left and J-left. These free tips need terminal backing. Check H’s short nose at N23 against the proposed head and field arrangement.',
           'Check field edges, corner overlaps and board joints against the issued backing layout before measuring a cap width. Label each offcut with the wall, face and end.'],
         'Five end tags each identify the correct receiving surface, finish thickness, attachment and corner treatment.',finish+' · post-bounded field review',
@@ -656,7 +705,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       step('pack','Reconcile and release the floor area','Pack parts by their map labels and complete the venue floor inspection.',[...floors,...walls],'inventory',
         ['Pack list','Marker','Hardware bins','Cleanup equipment'],[
           'As released items reach ground level, mark the part ID and condition. Bag loose fasteners by assembly and separate damaged pieces for inspection.',
-          'After all supported work is removed, follow the floor detail for removing edge transitions, sheets and the separator. Account for each S1–S7b piece and separate offcuts.',
+          'After all supported work is removed, follow the floor detail for removing edge transitions, sheets and the separator. Reconcile S1 through S5 and the one S7a + S7b strip; pack offcuts separately.',
           'Collect debris, remove authorized markings by the venue-approved method, and inspect the floor with the lead. Reconcile packed, discarded and missing pieces before freight leaves.'],
         'Every labeled piece has a disposition, the route is clear and the lead has recorded the condition of the returned booth floor.',floorPlan+' · move-out record'),
     ]),
@@ -708,19 +757,33 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const left = piece.x-halfWidth, right = piece.x+halfWidth;
     const back = piece.y-halfDepth, front = piece.y+halfDepth;
     const strip = piece.depth < 48;
+    if (strip) {
+      return {
+        id:piece.id, label:piece.label+' · Right-front strip zone', category:'Plywood', phase:'floor', step:'front-pieces',
+        detail:'S7a and S7b identify two map zones on one continuous 96 × 24 in strip. Its stock is sheet 6.',
+        measurements:[measure('Stock',piece.stock),measure('Physical strip','96 × 24 in'),measure('Nominal thickness',inches(piece.height)),measure('Whole strip X / Y','144–240 / 96–120 in'),measure(piece.label+' label zone',range(left,right)+' along X')],
+        instructions:[
+          'Label the same physical strip S7a at the left and S7b at the right. Each drawing zone occupies 48 in of the strip length.',
+          'Turn its 96 in edge parallel to the aisle. Locate the rear-left corner at X 144, Y 96 and the front-right at X 240, Y 120 in.',
+          'Align the rear long edge with the aisle-side edges of S4 and S5. The X 192 reference line between S7a and S7b stays inside the continuous sheet.'
+        ],
+        check:'Both labels are on a single strip. Its left edge faces the uncovered table bay.',
+        hold:'Use the released joint, exposed-edge, entry-transition and floor-protection details before opening the route.'
+      };
+    }
     const paired = inventory.find(i => i.type==='plywood' && i.x===piece.x && i.id!==piece.id);
     const nominal = inches(piece.width) + ' × ' + inches(piece.depth);
     return {
-      id:piece.id, label:piece.label+' · '+(strip?'Front piece':'Full sheet'), category:'Plywood', phase:'floor', step:strip?'front-pieces':'rear-panels',
-      detail:strip?'Nominal 4 × 2 ft piece in the aisle-side row, cut from '+piece.stock+'.':'Nominal 4 × 8 ft sheet. The eight-foot dimension runs from the rear toward the aisle.',
+      id:piece.id, label:piece.label+' · Full sheet', category:'Plywood', phase:'floor', step:'rear-panels',
+      detail:'Nominal 4 × 8 ft sheet. The eight-foot dimension runs from the rear toward the aisle.'+(paired?'':' The current plan keeps this sheet full length.'),
       measurements:[measure('Stock',piece.stock),measure('Nominal footprint',nominal),measure('Nominal thickness',inches(piece.height)),measure('Left to right',range(left,right)),measure('Rear to front',range(back,front))],
       instructions:[
-        'Find the mark “'+piece.label+'” on '+piece.stock+(strip?' or its cut piece. Match it against the front-piece diagram.':'. Set the 48 in edge parallel to the rear booth line.'),
+        'Find the mark "'+piece.label+'" on '+piece.stock+'. Set the 48 in edge parallel to the rear booth line.',
         'Locate its rear-left corner at '+station(left,back)+'. Measure both coordinates from the rear-left booth origin.',
         'Dry-position the piece within its marked rectangle using the released floor protection and gap detail. The opposite corner is at '+station(right,front)+'.',
-        'Follow the Y 96 seam across to '+(paired?paired.label:'the companion row')+'. Check that both pieces share the same left and right stations.'
+        paired?'At Y 96, match this 48 in edge with zone '+paired.label+' on the continuous front strip.':'At Y 96 the plywood ends. Check the exposed edge facing the uncovered table bay.'
       ],
-      check:piece.label+' covers its assigned rectangle. The long seam aligns with the adjoining row and both measured corners match the drawing.',
+      check:piece.label+' covers its assigned rectangle, with its long edges running rear to front. Both measured corners match the drawing.',
       hold:'The nominal footprint gives placement. The floor-protection, joint, edge-transition and restraint details must be resolved before fastening or admitting traffic.'
     };
   }
@@ -739,7 +802,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     ];
     return {
       id:piece.id, label:code+' · '+spec.name, category:'Walls', phase:'walls', step:'AB'.includes(code)?'rear-fields':'HIJ'.includes(code)?'right-fields':'inner-fields',
-      detail:'Finished planning band for wall '+code+' and the later post-bounded light-frame field schedule.',
+      detail:'Finished planning band for wall '+code+'. Field sizes shown here assume the earlier heavy-post design.',
       measurements:[measure('Finished band length',inches(Math.hypot(piece.x2-piece.x1,piece.y2-piece.y1))),measure('Allocated X',range(xLow,xHigh)),measure('Allocated Y',range(yLow,yHigh)),measure('Fields between posts or to tip',spec.allowance),measure('Scheduled board faces',spec.faces),measure('Candidate board widths',spec.widths)],
       instructions:directions, check:spec.check,
       hold:'Confirm the actual post faces, clip space, backing, end allowance and board laps on the released wall detail before cutting or fastening. Field envelopes and finish-width budgets alone do not set the cuts.'
@@ -819,7 +882,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       detail:'Six-foot table in the aisle-side bay. '+(first?'Its left end is 1½ in from the left booth boundary.':'Its right end is 1½ in from the table-side face of F.'),
       measurements:[measure('Actual position in R1',station(piece.x,piece.y)+' (center)'),measure('Nominal table top',inches(piece.width)+' × '+inches(piece.depth)),measure('Left to right X',range(left,right)),measure('Rear to front Y',range(back,front))],
       instructions:['Check the actual top measures 72 × 30 in and identify the '+(first?'left':'right')+' table.','Once the work zone is released for furniture, position the long side parallel to the aisle. Locate the rear-left top corner at '+station(left,back)+'.','Line up the front top edge at Y 120 and the shared table ends at X 73.5. Check the table legs, feet and any coverings stay inside the bay.'],
-      check:'Both tables together occupy X 1.5–145.5 and Y 90–120 in. The 9 in strip behind them remains outside the circulation route.'};
+      check:'The tabletop spans Y 90–120, crossing the plywood edge at Y 96.'+(first?'':' Its rightmost 1½ in also overhang the front strip.')+' Check the actual feet on the installed floor and confirm the table sits level without rocking before loading it.'};
   }
 
   function build(plan) {
@@ -827,7 +890,12 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const cards=inventory.map(item=>{
       if(item.type==='plywood') return floorCard(item,inventory);
       if(item.type==='wall' && walls[item.id.slice(5)]) return wallCard(item);
-      if(item.type==='frameBar') return frameCard(item,inventory);
+      if(item.type==='frameBar') {
+        const card=frameCard(item,inventory);
+        card.detail='Archived heavy-channel proposal. '+card.detail;
+        card.instructions=['Use this card to identify the earlier design on the reference drawing. The current walkway X concept has its own unresolved end connections.',...card.instructions];
+        return card;
+      }
       if(item.type==='table' && ['table-1','table-2'].includes(item.id)) return tableCard(item);
       return null;
     }).filter(Boolean);
@@ -894,7 +962,8 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const ids=new Set(options.ids||[]), selected=options.selected;
     if(selected)ids.add(selected);
     const active=Boolean(ids.size)&&!options.onOverview;
-    const isFocus=id=>id===selected||(active&&ids.has(id));
+    const isFocus=id=>id===selected||(active&&ids.has(id))||(window.CrewModel.isFrontZone(id)&&
+      (window.CrewModel.isFrontZone(selected)||(active&&(ids.has('floor-S7a')||ids.has('floor-S7b')))));
     const tint=(id,normal)=>isFocus(id)?C.focus:normal;
     const visibleFrame=plan.items.filter(i=>i.type==='frameBar'&&ids.has(i.id)&&(!options.onOverview||i.id===selected));
     const visibleJoints=Object.values(junctions).filter(j=>ids.has(j.id)&&(!options.onOverview||j.id===selected));
@@ -903,14 +972,17 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       const hot=isFocus(i.id), muted=active&&!hot;
       if(i.type==='plywood'){
         const x=i.x-i.width/2,y=i.y-i.depth/2;
-        const fill=hot?C.peach:muted?'#eff3f1':i.depth===24?(i.stock==='Sheet 6'?'#ebe3c8':'#e1e9da'):(Math.floor(x/48)%2?'#dce8eb':'#e7f0f1');
+        const frontZone=window.CrewModel.isFrontZone(i.id);
+        const fill=hot?C.peach:muted?'#eff3f1':frontZone?'#ebe3c8':(Math.floor(x/48)%2?'#dce8eb':'#e7f0f1');
         const labelY=y+16;
-        floor+=hit(i.id,'Plywood '+i.label+', '+i.width+' by '+i.depth+' inches',rect(x,y,i.width,i.depth,fill)+
-          '<path d="M'+x+' '+y+'h'+i.width+' M'+x+' '+y+'v'+i.depth+'" fill="none" stroke="'+(hot?C.focus:'#91aeb7')+'" stroke-width=".6" stroke-dasharray="2.2 1.4"/>'+
-          (i.id===selected?rect(x+.6,y+.6,i.width-1.2,i.depth-1.2,'none',C.focus,1.2):''),i.id===selected);
+        const edgeColor=hot?C.focus:'#91aeb7';
+        const side=frontZone?(i.id==='floor-S7a'?line(x,y,x,y+i.depth,edgeColor,.6):''):line(x,y,x,y+i.depth,edgeColor,.6,'2.2 1.4');
+        floor+=hit(i.id,'Plywood '+i.label+(frontZone?', one zone of the continuous 96 by 24 inch strip':', '+i.width+' by '+i.depth+' inches'),
+          rect(x,y,i.width,i.depth,fill)+line(x,y,x+i.width,y,edgeColor,.6,'2.2 1.4')+side+
+          (!frontZone&&i.id===selected?rect(x+.6,y+.6,i.width-1.2,i.depth-1.2,'none',C.focus,1.2):''),i.id===selected);
         if(!muted||(!visibleFrame.length&&!visibleJoints.length)){
           labels+=txt(i.x,labelY,i.label,4.4,hot?C.focus:muted?'#72888b':'#416570','middle',650);
-          // The front sheets lie under tables. Their labels remain independent tap targets.
+          // Keep both strip zones selectable even when the diagram is layered over furniture.
           labelHits+='<g data-piece="'+esc(i.id)+'" role="button" tabindex="-1" aria-label="Plywood '+esc(i.label)+'" style="cursor:pointer">'+
             title('Plywood '+i.label)+rect(i.x-5,labelY-4,10,5.6,'transparent')+'</g>';
         }
@@ -939,8 +1011,10 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     for(const j of visibleJoints){
       nodes+=hit(j.id,'Wall junction '+j.label,circle(j.x,j.y,2.5,'white',C.focus,.95)+circle(j.x,j.y,1.0,C.focus)+circle(j.x,j.y,4,'transparent'),j.id===selected);
     }
+    if(window.CrewModel.isFrontZone(selected))floor+='<g pointer-events="none">'+rect(144.6,96.6,94.8,22.8,'none',C.focus,1.2)+'</g>';
     const outer=rect(0,0,240,120,'none',C.edge,.55);
     const captions=txt(0,-4.3,'REAR',4.35,C.muted,'start',650)+txt(240,-4.3,'20 FT',4.35,C.muted,'end',650)+
+      (visibleFrame.length?txt(120,-4.3,'ARCHIVED HEAVY-CHANNEL PROPOSAL',3.9,C.focus,'middle',650):'')+
       txt(120,130,'FRONT  /  EXPO AISLE',4.45,C.muted,'middle',650);
     return svg('-7 -12 254 146','Booth 494. Rear at top. Select a labeled piece.',
       floor+furniture+walls+outer+'<g pointer-events="none">'+labels+'</g>'+labelHits+frame+nodes+captions,true);
@@ -985,38 +1059,28 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       txt(235,126,'Rear-left datum',14,C.ink,'middle'),'Coordinates in inches. X runs right. Y runs toward the aisle.');
   }
   function stock(items,selected){
-    const chosen=items.find(i=>i.id===selected);
-    const rows=[['S6a','S6b','S6c'],['S7a','S7b']];
-    let out='';
-    for(let row=0;row<2;row++){
-      const y=42+row*79, x=101, step=75,h=38;
-      out+=txt(17,y+24,'Sheet '+(row+6),15,C.ink);
-      out+=rect(x,y,step*4,h,'#f0f1e9',C.edge,1);
-      rows[row].forEach((id,index)=>{
-        const chosenPiece=chosen?.label===id;
-        out+=rect(x+step*index,y,step,h,chosenPiece?C.orange:row===0?C.wood:'#d8e7d1',C.edge,.8)+
-          txt(x+step*(index+.5),y+24,id,14,C.ink,'middle',700);
-      });
-      out+=txt(x+step*(4+rows[row].length)/2,y+22,'Offcut',12,C.muted,'middle');
-      out+=txt(x,y+54,'48″ wide × 96″ long stock',12,C.muted);
-    }
-    return plate('Front strip stock allocation',out,'Each labeled piece is nominally 48″ × 24″. Offcuts depend on kerf.');
+    const fill=window.CrewModel.isFrontZone(selected)?C.peach:C.wood;
+    const panel=rect(105,62,232,116,'#f0f1e9',C.edge,1)+rect(105,62,232,58,fill,C.edge,1)+
+      dimH(105,337,49,'96 in')+dimV(84,62,178,'48 in')+
+      txt(221,85,'S7a / S7b',15,C.ink,'middle',700)+txt(221,107,'Keep one 96 × 24 in strip',13,C.ink,'middle')+
+      txt(221,155,'Offcut',14,C.muted,'middle')+line(338,120,384,120,C.focus,1.3)+txt(389,124,'Cut',13,C.focus);
+    return plate('Sheet 6 · one lengthwise cut',panel,'Measure 24 in from the long factory edge. Allow for kerf on the offcut.');
   }
   function floor(plan,items,selected,seam){
     const first=plan.items.find(i=>i.id===selected&&i.type==='plywood');
-    const active=new Set(items.filter(i=>i.type==='plywood').map(i=>i.id));
-    let drawing=rect(0,0,240,120,C.pale,C.edge,1);
-    for(const i of plan.items.filter(i=>i.type==='plywood')){
-      const chosen=first?i.id===first.id:active.has(i.id);
+    const active=new Set(items.filter(i=>i.type==='plywood').map(i=>window.CrewModel.physicalId(i.id)));
+    let drawing=rect(0,0,240,120,'#fbfbf6',C.edge,1)+txt(72,110,'Exposed venue floor',7,C.muted,'middle');
+    for(const i of window.CrewModel.physicalSheets(plan)){
+      const chosen=first?i.id===window.CrewModel.physicalId(first.id):active.has(i.id);
       const x=i.x-i.width/2,y=i.y-i.depth/2;
       drawing+=rect(x,y,i.width,i.depth,chosen?C.peach:(i.depth>24?C.floor:'#e5e7d4'),C.edge,.6)+
         txt(i.x,i.y+3,i.label,8.2,chosen?C.focus:C.muted,'middle',650);
     }
-    if(seam)for(const x of [48,96,144,192])drawing+=line(x,0,x,120,C.focus,1.2,'3 2');
-    if(seam)drawing+=line(0,96,240,96,C.focus,1.3,'3 2');
+    if(seam)for(const x of [48,96,144,192])drawing+=line(x,0,x,96,C.focus,1.2,'3 2');
+    if(seam)drawing+=line(144,96,240,96,C.focus,1.3,'3 2');
     const who=first?first.label:seam?'Floor seam inspection':'Plywood placement';
-    const text=first?first.stock+'  ·  '+inch(first.width)+' × '+inch(first.depth):
-      seam?'Long seams at X = 48, 96, 144 and 192″. Cross seam at Y = 96″.':'Five full sheets behind the 96″ line. Five pieces along the aisle.';
+    const text=first?first.stock+'  ·  '+(window.CrewModel.isFrontZone(first.id)?'96 × 24 in continuous strip':inch(first.width)+' × '+inch(first.depth)):
+      seam?'Dashed lines mark joints. The strip meets S4 and S5 at Y 96.':'Five full sheets and one continuous right-front strip cover 176 sq ft.';
     return plate(who,tr(90,40,1.25,drawing),text);
   }
   function wallView(plan,items,first){
@@ -1074,7 +1138,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     }
     const names={post:'Vertical post centers',rails:'Continuous front-to-back rails',crossbar:'Crossbars between rail faces',diagonal:'Diagonal locations in plan'};
     const caps={post:'Four posts in each of the first three rows. Two at the front right.',rails:'Y1 and Y2 end at row 3. Y3 and Y4 continue to row 4.',crossbar:'Three crossbars in rows 1–3. One spans the front-right bay.',diagonal:'Seven proposed diagonal locations. The connections require detailing.'};
-    return plate(selected?groupFor(selected)+' '+selected.label:names[kind],tr(79,41,1.33,drawing),
+    return plate('Archive · '+(selected?groupFor(selected)+' '+selected.label:names[kind]),tr(79,41,1.33,drawing),
       selected?(groupFor(selected)+' '+selected.label+'  ·  '+inch(Math.hypot(selected.x2-selected.x1,selected.y2-selected.y1,selected.z2-selected.z1))+' modeled length'):caps[kind]);
   }
   function elevation(first,base){
@@ -1174,9 +1238,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       const x=28+i*59;
       return rect(x,60,44,89,C.floor,C.edge,1.3)+txt(x+22,109,'S'+(i+1),14,C.dark,'middle',720);
     }).join('');
-    return plate('Identify seven stock sheets',full+rect(352,70,33,67,C.wood,C.edge,1)+rect(399,70,33,67,'#d8e7d1',C.edge,1)+
-      txt(368,109,'6',14,C.ink,'middle',700)+txt(415,109,'7',14,C.ink,'middle',700)+
-      txt(166,175,'Five full panels',15,C.teal,'middle')+txt(392,175,'Strip stock',15,C.teal,'middle'),
+    return plate('Identify six stock sheets',full+rect(363,60,44,89,C.wood,C.edge,1.3)+
+      txt(385,109,'6',14,C.ink,'middle',700)+
+      txt(166,175,'Five full panels',15,C.teal,'middle')+txt(385,175,'Strip stock',15,C.teal,'middle'),
       'Each stock panel is nominally 48″ × 96″ × ¾″.');
   }
   function inventory(mode){
@@ -1637,14 +1701,15 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       if(isWall && bar.role!=='post')continue;
       const pp=createPiece(bar.id,bar.label+' · '+({post:'Heavy post',rail:'Through rail',crosspiece:'Crossbar',diagonal:'Diagonal brace'}[bar.role]),layerForRole(bar.role),COLORS[bar.role],{
         shape:'Open-lipped 1⅝ in channel · proposed',length:fmt(Math.hypot(...sub(b,a)))+' in modeled length',
-        ends:bar.role==='post'?station(a)+' · proposed mouth '+mouth(bar.label).label:'Z '+fmt(a[2])+' in centerline',text:bar.role==='post'?holdPost+(['N11','N31','N32','N43'].includes(bar.label)?' This node has a documented face, base or finish conflict.':''):holdHead},
+        ends:bar.role==='post'?station(a)+' · proposed mouth '+mouth(bar.label).label:'Z '+fmt(a[2])+' in centerline',text:bar.role==='post'?holdPost+(['N11','N31','N32','N43'].includes(bar.label)?' The proposed mouth direction conflicts with the head sleeve at this node. Its fitting and tool access require a node-specific detail.':''):holdHead},
         bar.role==='post'?[0,0,7]:[0,0,9]);
       heavyMesh(pp,span[0],span[1],bar.label,isJoint);pieces.push(pp);
     }
-    for(const sheet of plan.items.filter(i=>i.type==='plywood')){
+    for(const sheet of window.CrewModel.physicalSheets(plan)){
       const box=intersectBox(...boxForSheet(sheet),regionLo,regionHi);if(!box)continue;
-      const pp=createPiece(sheet.id,sheet.label+' · Plywood','floor',sheet.stock==='Sheet 6'?'#c9b689':sheet.stock==='Sheet 7'?'#bac4aa':Math.floor(sheet.x/48)%2?'#cfb78e':'#dbc8a5',{
-        shape:'Single nominal ¾ in plywood',length:sheet.width+' × '+sheet.depth+' in',ends:sheet.stock,text:'Upper face is Z = 0. The seam, floor protection, entry transition and positive restraint require separate details.'},[0,0,-2.4]);
+      const pp=createPiece(sheet.id,sheet.label+' · Plywood','floor',sheet.stock==='Sheet 6'?'#c9b689':Math.floor(sheet.x/48)%2?'#cfb78e':'#dbc8a5',{
+        shape:'Single nominal ¾ in plywood',length:sheet.width+' × '+sheet.depth+' in',ends:sheet.stock,
+        text:(sheet.id==='floor-S7a'?'One continuous 96 × 24 in strip spans both reference zones, X 144–240 and Y 96–120 in. ':'')+'Upper face is Z = 0. Obtain the floor protection, edge transitions and restraint detail.'},[0,0,-2.4]);
       board(pp,...box);pieces.push(pp);
     }
     return pieces;
@@ -1773,11 +1838,12 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     return '<section class="av-root" aria-label="3D component inspector">'+
       '<div class="av-filters"><label>View<select data-av="mode"><option value="wall">Wall by wall</option><option value="booth">Whole assembly</option><option value="joint">Post and track junction</option><option value="bench">Fastener sample</option></select></label><label data-av="scope-label"><span>Wall</span><select data-av="scope"></select></label><label data-av="level-label" hidden>Height<select data-av="level"><option value="base">Floor section</option><option value="head">Head section</option></select></label></div>'+
       '<div class="av-title"><div><span class="av-eyebrow">Assembly drawing</span><h2 data-av="title"></h2></div><span class="av-badge" data-av="count"></span></div>'+
+      '<p data-av="basis">Wall fields in this model assume the earlier heavy-post and rail proposal. The current walkway X concept uses light studs. Its locations, end connections and restraint have yet to be issued.</p>'+
       '<div class="av-stage"><canvas data-av="canvas" tabindex="0" aria-label="Interactive orthographic 3D assembly. Drag to orbit. Arrow keys orbit. Tab to the piece selector to inspect any visible part."></canvas><div class="av-touch">Drag to orbit · Shift-drag to pan</div></div>'+
       '<div class="av-toolbar" aria-label="3D controls"><div><button data-av="left" type="button" aria-label="Orbit left">↶</button><button data-av="right" type="button" aria-label="Orbit right">↷</button><button data-av="zoom-out" type="button" aria-label="Zoom out">−</button><button data-av="zoom-in" type="button" aria-label="Zoom in">+</button><button data-av="fit" type="button">Fit</button></div><select data-av="angle" aria-label="Camera angle">'+rot.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select><label><input type="checkbox" data-av="explode"> Explode</label></div>'+
       '<details class="av-layer-box"><summary>Visible components</summary><div class="av-layers">'+layers+'</div></details>'+
       '<div class="av-inspector"><div><label>Inspect a piece<select data-av="piece"></select></label><article data-av="info" aria-live="polite"></article></div><div data-av="summary"></div></div>'+
-      '<details class="av-source"><summary>Drawing basis and dimensions</summary><p>Wall fields and post interfaces follow the Booth 494 Wall, Rail and Base Fit Review, pp. 3–5. The floor follows the R1 plywood placement drawing. The fastener samples use the Wall Materials Shopping List. Elevations use the proposed 96 in rail top and the top of plywood as zero.</p><p>'+profileNote+' Stud-end positions and clearances are planning references. The head track is drawn beneath the proposed rail datum. Confirm head/end gaps, fitting orientation, hole patterns and usable heights on the released details.</p><p><a href="https://www.clarkdietrich.com/products/prostud-drywall-framing-system" target="_blank" rel="noopener">ClarkDietrich ProSTUD / ProTRAK product information</a></p></details></section>';
+      '<details class="av-source"><summary>Drawing basis and dimensions</summary><p>Wall fields and post interfaces follow the earlier Booth 494 Wall, Rail and Base Fit Review, pp. 3–5. The current crew floor uses five full sheets and a continuous 96 × 24 in strip from sheet 6. The fastener samples use the Wall Materials Shopping List. Elevations use the proposed 96 in rail top and the top of plywood as zero.</p><p>'+profileNote+' Stud-end positions and clearances are planning references. The head track is drawn beneath the proposed rail datum. Confirm head/end gaps, fitting orientation, hole patterns and usable heights on the released details.</p><p><a href="https://www.clarkdietrich.com/products/prostud-drywall-framing-system" target="_blank" rel="noopener">ClarkDietrich ProSTUD / ProTRAK product information</a></p></details></section>';
   }
   function faceContacts(T,node){
     const dir=mouth(node.id).open;
@@ -1788,6 +1854,10 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function summary(T,state){
     const data=T.stockPlans[state.pattern],mode=state.mode,scope=state.scope;
+    if(mode==='booth'&&state.enabled.size===1&&state.enabled.has('floor')){
+      return ['Plywood placement',[['Physical pieces','6'],['Full sheets','5 × 48 × 96 in'],['Right-front strip','1 × 96 × 24 in'],['Floor covered','176 sq ft']],
+        'S7a and S7b identify the two halves of one strip. S1 through S3 are shown at their full 96 in length.'];
+    }
     if(mode==='wall'){
       const wall=T.walls.find(w=>w.id===scope);
       const floors=data.pieces.filter(p=>p.wall===scope && p.layer==='floor'),heads=data.pieces.filter(p=>p.wall===scope && p.layer==='head');
@@ -1811,10 +1881,10 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       return scope==='flange'?['Sample joint',[['Outside layer','Track flange'],['Receiving layer','Stud flange'],['Sample fastener','#7 × 7/16 in sharp-point pan head']], 'One example screw is shown at enlarged scale with representative head and shank. Confirm the receiver, screw and procedure using the project sample.']:
         ['Sample joint',[['Upper layer','Track web'],['Receiver','Nominal ¾ in plywood'],['Sample fastener','#8 × ½ in pan head']], 'A positioning screw is shown on a cutaway coupon. It does not provide the missing overturning restraint.'];
     }
-    return ['Whole-booth quantities',[['Floor / head pieces',data.pieceCount/2+' / '+data.pieceCount/2],['10 ft track sticks · example nesting',data.stockCount],['Light studs · working allowance',data.studCount],['Heavy posts','14'],['Physical track butts',data.trackSplices]],'The track total includes one H1 floor allowance and one H1 head allowance pending the short-nose detail. Select a wall for individual stock assignments.'];
+    return ['Reference frame quantities',[['Floor / head pieces',data.pieceCount/2+' / '+data.pieceCount/2],['10 ft track sticks · example nesting',data.stockCount],['Light studs · working allowance',data.studCount],['Archived heavy posts','14'],['Physical track butts',data.trackSplices]],'The track total includes one H1 floor allowance and one H1 head allowance pending the short-nose detail. Select a wall for individual stock assignments.'];
   }
   function mount(host, options={}){
-    const T=window.TrackData,plan=window.PlanModel.initial();
+    const T=window.TrackData,plan=window.CrewModel.initial();
     host.innerHTML=panelHTML();
     const root=host.querySelector('.av-root'),el=name=>root.querySelector('[data-av="'+name+'"]');
     const pattern=options.variant==='transport'?'transport':'standard';
@@ -1831,6 +1901,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       state.mode='joint';state.scope=requested.label;
     }else if(requested?.type==='frameBar'||requested?.type==='plywood'){
       state.mode='booth';state.enabled=new Set(requested.type==='plywood'?['floor']:['post','overhead','floor']);
+      if(requested.type==='plywood')state.piece=window.CrewModel.physicalId(requested.id);
     }else if(requested?.type==='wall'){
       state.scope=requested.id.slice(-1);state.piece='';
     }else if(/^[A-J][1-3]/.test(state.piece)){
@@ -1863,16 +1934,18 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     function refresh(built=true){
       if(built)pieces=buildAssembly(plan,T,state);
       visible=pieces.filter(p=>state.enabled.has(p.layer));
+      const floorOnly=state.mode==='booth'&&state.enabled.size===1&&state.enabled.has('floor');
+      el('basis').hidden=floorOnly||state.mode==='bench';
       if(!visible.some(p=>p.id===state.piece))state.piece='';
       el('mode').value=state.mode;el('pattern').value=state.pattern;
       el('scope-label').hidden=state.mode==='booth';el('level-label').hidden=state.mode!=='joint';el('level').value=state.level;
-      patternLabel.hidden=state.mode==='bench';el('pattern').disabled=state.mode==='joint'&&state.scope.startsWith('splice-');
+      patternLabel.hidden=floorOnly||state.mode==='bench';el('pattern').disabled=state.mode==='joint'&&state.scope.startsWith('splice-');
       el('scope-label').querySelector('span').textContent=state.mode==='wall'?'Wall':state.mode==='joint'?'Junction':'Sample';
       el('scope').innerHTML=spotOptions().map(([v,t])=>option(v,t)).join('');el('scope').value=state.scope;
       el('explode').checked=state.explode;
       el('title').textContent=state.mode==='wall'?'Wall '+state.scope+' · '+wallNames[state.scope]:
         state.mode==='joint'?(state.scope.startsWith('splice-')?'Transport joint · wall '+state.scope.slice(-1):state.scope+' · '+getNodeName(state.scope)):
-        state.mode==='bench'?spotOptions().find(o=>o[0]===state.scope)[1]:'Whole booth frame';
+        state.mode==='bench'?spotOptions().find(o=>o[0]===state.scope)[1]:floorOnly?'Crew plywood layout':'Whole booth frame';
       el('count').textContent=visible.length+' visible '+(visible.length===1?'piece':'pieces');
       for(const input of root.querySelectorAll('[data-av-layer]')){
         input.checked=state.enabled.has(input.dataset.avLayer);input.disabled=!pieces.some(p=>p.layer===input.dataset.avLayer);
@@ -1948,7 +2021,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     make('stud','311149450','ProSTUD 20 EQ · 1⅝ in × 8 ft',85,'individual studs','162PDS125-18. The 85-stud allowance includes the optional transported panel splits, tip, backing and spares.'),
     make('track','311149451','ProTRAK 20 EQ · 1⅝ in × 10 ft',18,'10-ft sticks','162PDT125-18. One stock stick can supply several floor and head pieces. See the track schedule for both layout options.'),
     make('gypsum','202530243','UltraLight gypsum · ½ in × 4 × 8 ft',30,'individual sheets','14113411708. The selected face schedule uses 28 sheets plus two spares. Confirm the specified face material for the exhibit.'),
-    make('plywood','309628627','Fire-retardant CDX plywood · nominal ¾ in × 4 × 8 ft',7,'individual sheets','368211. Five whole sheets and five smaller pieces cover the floor. Include this quantity if the booth is using the R1 plywood floor.'),
+    make('plywood','309628627','Fire-retardant CDX plywood · nominal ¾ in × 4 × 8 ft',6,'individual sheets','368211. Five sheets stay whole. Sheet 6 supplies one continuous 96 × 24 in strip labeled S7a and S7b.'),
     make('framing-screws','100126679','Grip-Rite #7 × 7/16 in framing screws',2,'1-lb boxes','716FPHS1. About 353 per box per the source. Light stud flange to light track flange.'),
     make('drywall-screws','100097819','Grip-Rite #6 × 1¼ in drywall screws',1,'5-lb boxes','114DWS5. Fine-thread bugle head, for one layer of ½-in board into a light steel flange.'),
     make('floor-screws','204275048','Everbilt #8 × ½ in positioning screws',2,'50-count packs','802912. Two packs supply 100 screws for track positioning on plywood. The independent base restraint is a separate detail.')
@@ -2003,17 +2076,17 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     return base+(Object.hasOwn(edits,row.id)?' · locally edited':'');
   }
   const groups = [
-    {label:'Wall and floor order', source:'Wall Materials Shopping List, pp. 1–2 · Plywood Floor Blueprint, p. 1.', rows:materials},
-    {label:'Heavy frame stock · proposal only', source:'Wall, Rail and Base Fit Review, pp. 2–6 · original pricing workbook. Enter what was purchased. These quantities remain outside the shortage calculation until the support and connection design is released.', rows:frameStock},
+    {label:'Wall and floor order', source:'Wall Materials Shopping List, pp. 1–2, and revised six-sheet crew floor. Wall allowances assume the earlier post-bounded design.', rows:materials},
+    {label:'Archived heavy-channel proposal', source:'Wall, Rail and Base Fit Review, pp. 2–6 and original pricing workbook. This proposal is retained for comparison. The current light-stud X concept has no released connection schedule.', rows:frameStock},
     {label:'Tools and protective equipment', source:'Wall Materials Shopping List, p. 3. These reference quantities can be covered by suitable equipment already on hand. Additional dust collection, handling, staging and heavy-channel tools depend on the actual work.', rows:tools},
     {label:'Optional taped finish', source:'Wall Materials Shopping List, p. 3. Compare these only if applying the taped finish.', rows:finish}
   ];
   const unresolved = [
-    ['Floor sheets and entry','Five full sheets and five front pieces establish placement. Obtain the floor-protection, joint/restraint, perimeter and entrance-transition details.'],
-    ['Post bases and ballast','Fourteen proposed posts occupy the plan. Their base shoes, supporting sill or base, retained ballast, ties and clear footprints need a released design and quantities.'],
-    ['Light wall fields to heavy posts','There are 27 light-field ends alongside posts, including the small H nose. A contact count does not select a structural clip, number of screws, or field-to-post fitting.'],
-    ['Head connections','Four continuous Y rails meet ten side-to-side crossbars in the proposal. Post heads, multiway connections, interference and allowable overall height depend on the released fitting schedule.'],
-    ['Diagonal end fittings','Seven proposed plan braces have fourteen ends. The review calls for fourteen gussets and 56 fastener positions. A particular make, part and rated connection are still open.'],
+    ['Floor sheets and entry','Five full sheets and one continuous front-right strip cover 176 sq ft. The front-left seating bay has 24 sq ft of exposed venue floor. Resolve the floor protection, joints, exposed edges and entrance transitions.'],
+    ['Walkway X and wall restraint','The current overhead concept crosses light studs above a walkway. Confirm the selected design, spans, clear height, receiving structure, end and crossing connections, base restraint and installation sequence.'],
+    ['Earlier post bases and ballast','The archived reference locates fourteen heavy posts. It leaves their base shoes, supporting base, retained ballast and ties open.'],
+    ['Earlier light wall fields to heavy posts','The archived reference counts 27 field ends beside posts, including the H nose. It leaves the structural attachments open.'],
+    ['Earlier head connections','The archived scheme has four continuous Y rails, ten crossbars and seven short diagonal braces. These counts belong to the heavy-channel scheme.'],
     ['Temporary support and removal','Obtain the staged brace locations, retention, installation order and strike sequence before raising or removing frames.'],
     ['Open wall tips and cladding','A-right, C-left, G-right, H-left and J-left need end closure and backing. Verify the short H nose, actual layers and supporting steel before fixing the board or the return.']
   ];
@@ -2117,7 +2190,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const data=window.TrackData;
     if(!data?.stockPlans) return '<p>The track schedule could not load.</p>';
     const group=data.stockPlans[scenario],split=scenario==='transport', floor=group.pieces.filter(p=>p.layer==='floor').length,head=group.pieces.length-floor;
-    return '<h2>Floor and head track schedule</h2><p>Each labeled field has a U-shaped light track at the floor and another at the head. Adjacent fields can meet the same heavy post. A 10-ft stick is purchase stock.</p>'+
+    return '<h2>Floor and head track schedule</h2><p>This example assumes the earlier post-bounded wall design. Each field has one floor track and one head track. Purchase sticks are 10 ft long.</p>'+
       '<fieldset class="om-selectors"><legend>Field plan</legend>'+
       ['standard','transport'].map(v=>'<label><input type="radio" name="om-track-plan" value="'+v+'" '+(v===scenario?'checked':'')+'> '+(v==='standard'?'Full fields':'96-in transport option')+'</label>').join('')+'</fieldset>'+
       '<dl class="om-stats"><div><dt>Floor track</dt><dd>'+floor+' pieces</dd></div><div><dt>Head track</dt><dd>'+head+' pieces</dd></div><div><dt>10-ft sticks in this layout</dt><dd>'+group.stockCount+'</dd></div><div><dt>Whole sticks left from 18</dt><dd>'+group.reserve+'</dd></div></dl>'+
@@ -2130,7 +2203,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       estimatorMarkup()+sourceLine();
   }
   function interfaceView(){
-    return '<h2>Connection and support items awaiting details</h2><p>These interfaces have locations in the drawings. Their final components and quantities depend on a coordinated installation detail.</p><dl class="om-interfaces">'+
+    return '<h2>Connection and support items awaiting details</h2><p>Final components and quantities depend on the selected installation detail. The earlier post-and-rail counts describe the archived drawing.</p><dl class="om-interfaces">'+
       unresolved.map(([label,note])=>'<div><dt>'+safe(label)+'</dt><dd>'+safe(note)+'</dd></div>').join('')+'</dl><p class="om-source">Sources · Booth 494 Wall, Rail and Base Fit Review, pp. 3–11, and Plywood Floor Blueprint, p. 1.</p>';
   }
   function mount(element){
@@ -2143,6 +2216,8 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       const entered=materials.filter(r=>accepted(effective(r.id,counts)));
       const low=entered.filter(r=>Number(effective(r.id,counts))<r.planned).length;
       el.textContent=entered.length+' of '+materials.length+' material quantities known · '+low+' below allowance';
+      const plywood=effective('plywood',counts);
+      panel.querySelector('[data-order-floor]').textContent='Plywood · '+(accepted(plywood)?plywood+' recorded / 6 planned':'6 planned / quantity unknown');
       const status=panel.querySelector('[data-order-storage]');
       if(status)status.textContent=storageAvailable?'Edits stay in this browser. Original ordered quantities are shown beside each entry.':'Edits are available in this session. Browser storage is unavailable.';
       if(panel.querySelector('[data-om-restore]'))panel.querySelector('[data-om-restore]').disabled=!Object.keys(counts).length;
@@ -2150,8 +2225,8 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     function paint(){
       element.querySelectorAll('[data-order-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.orderTab===tab)));
       if(tab==='receipt'){
-        panel.innerHTML='<h2>Compare the order with R1</h2><div class="om-shortage"><strong>Plywood · 1 more 4 × 8 ft sheet for the R1 floor</strong><p>The pasted order lists six sheets (192 sq ft). The 200 sq ft layout uses seven stock sheets for five full panels and five short panels.</p></div>'+
-          '<p>Ordered quantities come from the supplied item lines. The #8 floor screws appear without a visible pack count. Heavy structural channel, bases, ballast and connection hardware are unlisted. Verify separate purchases, existing tools and deliveries against these entries.</p>'+
+        panel.innerHTML='<h2>Compare the order with the crew plan</h2><div class="om-tally"><strong data-order-floor></strong><p>Five full sheets and one 96 × 24 in strip cover 176 of the 200 sq ft footprint. S7a and S7b label the same strip. The six-sheet calculation keeps S1–S3 full length.</p></div>'+
+          '<p>Ordered quantities come from the supplied item lines. The #8 floor screws appear without a visible pack count. Base restraint and walkway X connections are unresolved. The heavy-channel purchase group describes the earlier proposal.</p>'+
           '<p>Edit a quantity in the selling unit shown. Zero means confirmed absent. A blank means unknown.</p><div class="om-tally"><b data-order-summary></b><small data-order-storage></small><div class="om-reset"><button type="button" data-om-restore>Restore receipt values</button>'+(previousEdits?'<button type="button" data-om-undo>Undo restore</button>':'')+'</div></div>'+
           groups.map((g,i)=>groupTable(g,counts,i)).join('');
         summary();
@@ -2198,10 +2273,887 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   window.OrderMatrix={mount};
 })();
 </script>
+<script>/* Current purchase-based floor layout. All dimensions refer to finished nominal
+   extents in inches, measured from the rear-left booth corner. */
+(() => {
+  'use strict';
+  const ink='#173942', muted='#455f65', edge='#81949a', pale='#f0f5f4';
+  const teal='#08766e', sea='#9ad8cc', grey='#bcccd0', light='#e1ebec';
+  const orange='#a44d24', wood='#e6d4ac';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const point=a=>a.map(n=>+n.toFixed(2)).join(',');
+  const points=a=>a.map(point).join(' ');
+  const ln=(a,b,c=edge,w=1,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  const polygon=(a,fill,stroke=edge,w=1)=>'<polygon points="'+points(a)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+  const label=(x,y,msg,size=14,color=ink,anchor='middle',weight=600)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+esc(msg)+'</text>';
+  const dot=(a,r=3,col=teal)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+col+'" stroke="white" stroke-width="1"/>';
+  const ax=(x,y,z=0)=>[35+1.44*x+.40*y,75-.15*x+1.02*y-z];
+  const top=(x,y)=>[40+1.63*x,34+1.42*y];
+  const quad=(project,x,y,w,h,z=0)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(p=>project(...p,z));
+  const table=(headers,rows)=>'<table class="plate-table"><thead><tr>'+headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th>'+row.slice(1).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const svg=(title,desc,body)=>'<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 470 254" role="img" aria-label="'+esc(title)+ '" style="display:block;height:auto;background:white;font-family:system-ui,sans-serif"><title>'+esc(title)+'</title><desc>'+esc(desc)+'</desc>'+body+'</svg>';
+  const layer=(project,x,y,w,h,color,selected=false)=>{
+    const face=quad(project,x,y,w,h);
+    const thick=3;
+    const under=face.map(p=>[p[0],p[1]+thick]);
+    return polygon([face[1],under[1],under[2],face[2]],'#b4b8ac')+
+      polygon([face[2],under[2],under[3],face[3]],'#a6ac9b')+
+      polygon(face,color,selected?teal:edge,selected?1.8:1);
+  };
+  const mainSheets=Array.from({length:5},(_,i)=>({id:'S'+(i+1),x:48*i,y:0,w:48,h:96}));
+  const strip={id:'S7a + S7b',x:144,y:96,w:96,h:24};
+  const fullList=mainSheets.map(p=>[p.id,p.x+'–'+(p.x+p.w),'0–96','48 × 96']);
+  const key=s=>typeof s==='string'?s:s?.id;
+  function surface(project) {
+    return polygon(quad(project,0,0,240,120),pale,edge,1.35);
+  }
+  function mark(a,b,c,w=2,dash='') {return ln(ax(...a),ax(...b),c,w,dash);}
+  function panels(mode,selection){
+    let out=surface(ax);
+    const target=(typeof selection==='string'?selection:selection?.id||'').replace('floor-','');
+    for (const p of [...mainSheets,strip]) {
+      const short=p===strip;
+      const active=target?short?target==='S7a'||target==='S7b':target===p.id:mode==='rear'?!short:mode==='strip'?short:false;
+      const fill=active?sea:short?'#dfe7d6':light;
+      out+=layer(ax,p.x,p.y,p.w,p.h,fill,active);
+      if(mode!=='seams'){
+        const pos=ax(p.x+p.w/2,p.y+p.h/2);
+        out+=label(pos[0],pos[1]+5,p.id,short?12:15,active?teal:ink);
+      }
+    }
+    return out;
+  }
+  function woodStock() {
+    // A 48 × 96 parent in oblique view, one face per purchased sheet.
+    let out='';
+    const stack=(x,y,i)=>[x+8*i,y-6*i];
+    for(let i=0;i<5;i++){
+      const face=[[30,103],[122,78],[173,111],[81,136]].map(p=>stack(...p,i));
+      const lower=face.map(([x,y])=>[x,y+5]);
+      out+=polygon([face[3],face[2],lower[2],lower[3]],'#b1aaa0',edge)+polygon([face[0],face[3],lower[3],lower[0]],'#c0baaf',edge)+polygon(face,light,grey);
+    }
+    out+=label(113,174,'S1–S5',18,ink)+label(113,196,'5 sheets, 48 × 96 in each',14,muted);
+    // Use a 2:1 rectangle to distinguish the long unbroken rip from two crosscuts.
+    const project=(x,y,z=0)=>[251+1.64*x+.79*y,87-.24*x+1.11*y-z];
+    out+=layer(project,0,0,96,24,sea,true)+layer(project,0,24,96,24,wood);
+    const a=project(0,24), b=project(96,24);
+    out+=ln(a,b,ink,1.4,'5 3')+label(354,174,'Stock sheet 6',18,ink)+label(354,196,'1 strip + 1 offcut',14,muted);
+    return out+label(235,235,'One continuous 96 × 24 in strip covers S7a and S7b.',14,teal);
+  }
+  function origin() {
+    const coords=[[0,0],[240,0],[240,120],[0,120]], corners=coords.map(p=>ax(...p));
+    let out=surface(ax)+ln(corners[0],corners[2],teal,1.6,'5 4')+ln(corners[1],corners[3],teal,1.6,'5 4');
+    for (const c of corners) out+=dot(c);
+    out+=label(corners[0][0]-2,corners[0][1]-11,'(0, 0)',14,ink,'start')+
+      label(corners[1][0]+7,corners[1][1]-10,'(240, 0)',14,ink)+
+      label(corners[2][0]+1,corners[2][1]+22,'(240, 120)',14,ink)+
+      label(corners[3][0],corners[3][1]+22,'(0, 120)',14,ink)+
+      label(211,47,'X · 240 in',14,ink)+label(416,93,'Y',14,ink)+label(426,110,'120 in',13,ink)+
+      label(240,244,'Front / expo aisle',14,muted);
+    return out;
+  }
+  const wallBands=plan=>plan.items.filter(i=>i.type==='wall').map(w=>{
+    const alongX=w.y1===w.y2,half=w.thickness/2;
+    const x=Math.min(w.x1,w.x2)-(alongX?0:half);
+    const y=Math.min(w.y1,w.y2)-(alongX?half:0);
+    return {id:w.id.slice(5),x,y,w:alongX?Math.abs(w.x2-w.x1):w.thickness,
+      h:alongX?w.thickness:Math.abs(w.y2-w.y1)};
+  });
+  function bands(plan,open){
+    let out=surface(top);
+    for (const p of wallBands(plan)) {
+      out+=polygon(quad(top,p.x,p.y,p.w,p.h),open?grey:teal,open?edge:teal,1);
+      if(!open) {
+        const pos=top(p.x+p.w/2,p.y+p.h/2);
+        const offset={A:[0,-9],B:[-10,5],C:[0,-8],D:[-11,5],E:[-8,-6],F:[-11,5],G:[0,-8],H:[0,-8],I:[12,5],J:[0,-8]}[p.id];
+        if(offset) out+=label(pos[0]+offset[0],pos[1]+offset[1],p.id,14,ink);
+      }
+    }
+    if(open){
+      for (const [x1,x2,y,msg] of [[3,54,40.5,'51'],[102,144,40.5,'42'],[150,192,79.5,'42']]){
+        const a=top(x1,y),b=top(x2,y);
+        out+=ln(a,b,orange,2)+ln([a[0],a[1]-4],[a[0],a[1]+4],orange,1.5)+ln([b[0],b[1]-4],[b[0],b[1]+4],orange,1.5)+label((a[0]+b[0])/2,a[1]-8,msg+' in',13,orange);
+      }
+      const a=top(0,101),b=top(147,101);
+      out+=ln(a,b,teal,2)+ln([a[0],a[1]-4],[a[0],a[1]+4],teal,1.5)+ln([b[0],b[1]-4],[b[0],b[1]+4],teal,1.5)+label((a[0]+b[0])/2,a[1]-8,'147 in table bay',14,teal);
+    }
+    return out+label(40,25,'Rear-left origin',12,muted,'start')+label(235,238,'Front / expo aisle',14,muted);
+  }
+  function rear(selection) {
+    let out=panels('rear',selection);
+    for(let i=0;i<6;i++){
+      const coord=i*48, pos=ax(coord,0);
+      out+=ln(pos,[pos[0],pos[1]-6],teal)+label(pos[0],pos[1]-11,String(coord),12,teal);
+    }
+    const a=ax(0,90),b=ax(144,90);
+    return out+ln(a,b,orange,1.3,'4 3')+label(35,218,'Dashed line marks the proposed trim at Y = 90 in on S1–S3.',14,orange,'start')+
+      label(35,240,'Current layout keeps the full 96 in depth.',14,ink,'start');
+  }
+  function front(selection){
+    let out=panels('strip',selection);
+    const a=ax(144,120),b=ax(240,120);
+    out+=ln(a,b,teal,2.3);
+    const edgePoint=ax(144,109);
+    out+=ln(edgePoint,[edgePoint[0]-36,edgePoint[1]+22],teal,1.3)+label(edgePoint[0]-40,edgePoint[1]+29,'X = 144',13,teal,'end');
+    return out+label(24,228,'Front-left open seating',14,muted,'start')+label(448,228,'Front-right strip · 96 × 24 in',14,teal,'end');
+  }
+  function seams(){
+    let out=panels('seams');
+    for (const x of [48,96,144,192]) out+=mark([x,0],[x,96],teal,2.6);
+    out+=mark([144,96],[240,96],teal,2.6);
+    out+=mark([0,96],[144,96],orange,2.4,'6 3')+
+      mark([144,96],[144,120],orange,2.4,'6 3')+mark([144,120],[240,120],orange,2.4,'6 3');
+    return out+ln([32,225],[69,225],teal,3)+label(78,230,'Panel seam',14,ink,'start')+
+      ln([232,225],[269,225],orange,3,'6 3')+label(278,230,'Exposed floor edge',14,ink,'start');
+  }
+  function render(plan,step,selection='') {
+    const id=key(step);
+    let title, desc, diagram, detail;
+    switch(id) {
+      case 'count-floor':
+        title='Six stock sheets';desc='Five whole sheets and a sixth parent cut lengthwise for one aisle-side strip.';
+        diagram=woodStock();
+        detail=table(['Stock','Installed part','Nominal size (in)'],[['1–5','Five main panels, S1–S5','48 × 96 each'],['6','One strip, S7a + S7b','96 × 24'],['6 remainder','Keep offcut separate','About 96 × 24, less saw kerf']]);
+        break;
+      case 'origin':
+        title='Footprint and diagonal checks';desc='Dimensioned oblique footprint with rear-left origin and both diagonal checks.';
+        diagram=origin();
+        detail=table(['Measure','From','To','Target (in)'],[['Rear and front','X 0','X 240','240 each'],['Left and right','Y 0','Y 120','120 each'],['Diagonals','Opposite corners','Both directions','268.33 each (approx.)']]);
+        break;
+      case 'rows':
+        title='Wall faces and band limits';desc='Ten lettered walls in plan. Row-face and end coordinates measured from the rear left.';
+        diagram=bands(plan,false);
+        detail=table(['Wall','X start–end (in)','Y start–end (in)'],wallBands(plan).map(p=>[p.id,p.x+'–'+(p.x+p.w),p.y+'–'+(p.y+p.h)]));
+        break;
+      case 'openings':
+        title='Measure between finished faces';desc='Three passage gaps and a table bay shown between the edges of the wall bands.';
+        diagram=bands(plan,true);
+        detail=table(['Clear interval','Station range (in)','Width (in)'],[['B to C','X 3–54','51'],['D to H','X 102–144','42'],['F to J','X 150–192','42'],['Table bay','X 0–147','147'],['Rear lane','Y 3–39','36'],['Middle lane','Y 42–78','36'],['Front lane','Y 81–117','36']]);
+        break;
+      case 'rear-panels':
+        title='Five main panels, rear to aisle';desc='Five panels progress left to right in 48-inch widths. A dashed proposed trim line appears only on the first three.';
+        diagram=rear(selection);
+        detail=table(['Panel','X range (in)','Y range (in)','Current size (in)'],fullList);
+        break;
+      case 'front-pieces':
+        title='One strip across the front right';desc='The full 96-inch piece bridges former S7a and S7b zones without a joint between them.';
+        diagram=front(selection);
+        detail=table(['Feature','X range (in)','Y range (in)'],[['Single S7a + S7b strip','144–240','96–120'],['Uncovered front left','0–144','96–120'],['Plywood inside table-bay edge','144–147','96–120']]);
+        break;
+      case 'seams':
+        title='Panel joints and exposed floor edges';desc='Solid lines trace the panel joints. Dashed lines mark exposed edges along the seating cutout and aisle.';
+        diagram=seams();
+        detail=table(['Inspect','Stations (in)','Extent (in)'],[['4 lengthwise joints','X 48, 96, 144, 192','Y 0–96'],['1 strip-to-main joint','Y 96','X 144–240'],['Seating edges','Y 96 then X 144','X 0–144 then Y 96–120'],['Plywood at aisle','Y 120','X 144–240']]);
+        break;
+      default:return '';
+    }
+    const datum=id==='count-floor'?'Nominal stock sizes in inches. Verify each sheet against its stamp and the delivery ticket.':
+      'Coordinates in inches from the rear-left booth corner. X runs right along the rear edge. Y runs toward the aisle.';
+    return '<section class="floor-plate"><h3>'+esc(title)+'</h3><p>'+datum+'</p>'+svg(title,desc,diagram)+detail+'</section>';
+  }
+  window.FloorPlates={render};
+})();
+</script>
+<script>/* Measured wall plates. Stud web references and post faces come from TrackData. */
+(() => {
+  'use strict';
+  const T = () => window.TrackData;
+  const inch = n => T().inches(n);
+  const number = n => inch(n).replace(/ in$/, '');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const groupIds = new Set(['rear-fields','inner-fields','right-fields']);
+  const jointNodes = {AB:'N11',BE:'N31',CD:'N22',DE:'N32',EF:'N33',FG:'N43',HI:'N24',IJ:'N34'};
+  const sampleNames = {flange:'Stud inside track',board:'Drywall to stud',plywood:'Track on plywood'};
+  const axisIndex = w => w.axis === 'x' ? 0 : 1;
+  const station = (s, w) => s[w.axis];
+  const at = (v, w) => v[axisIndex(w)];
+  const selectWall = id => T().walls.find(w=>w.id===id);
+  const itemFor = (plan,id) => plan.items.find(i=>i.id===id);
+  const coord = (x,y)=>'X '+number(x)+', Y '+inch(y);
+  const css = `<style>
+    .wall-plate{color:#183942;max-width:100%;text-align:left}
+    .wall-plate figure{margin:.35rem 0 .75rem}
+    .wall-plate figure svg{display:block;width:100%;height:auto;max-height:27rem;background:#fff}
+    .wall-plate figcaption,.wall-plate .plate-note{font-size:.93rem;color:#415b66;line-height:1.45;margin:.4rem 0 .7rem}
+    .wall-plate h3{font-size:1.13rem;margin:1rem 0 .3rem}.wall-plate p{line-height:1.48}
+    .wall-plate .plate-datum{margin:.65rem 0}
+    .wall-plate .field-index{display:flex;gap:.45rem;flex-wrap:wrap;margin:.75rem 0}
+    .wall-plate .field-index span{padding:.25rem .5rem;background:#e1efec;color:#124e49;font-size:.92rem}
+    .wall-plate .station-field{margin:1rem 0}.wall-plate .station-field h4{font-size:1.02rem;margin:.6rem 0 .3rem}
+    .wall-plate .table-scroll{overflow:auto}.wall-plate table{width:100%;border-collapse:collapse;font-size:.91rem;line-height:1.35}
+    .wall-plate th,.wall-plate td{padding:.38rem .45rem;border-bottom:1px solid #cddcdb;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+    .wall-plate thead th{background:#e8f0ef;color:#234a50;font-weight:650}
+    .wall-plate .station-field p{margin:.25rem 0 .65rem;font-size:.94rem}
+    .wall-plate .design-status{border-left:4px solid #936820;background:#faf2df;color:#51401d;padding:.55rem .75rem;margin:.5rem 0 1rem}
+    .wall-plate svg.field-rule{display:block;width:100%;max-width:40rem;height:auto;margin:0 0 .4rem;background:#f5f9f8}
+    .wall-plate .wp-key{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:#34535a}.wall-plate .wp-key i{display:inline-block;width:.9em;height:.8em;vertical-align:baseline;border:1px solid #496367;margin-right:.32em}
+    @media(max-width:500px){.wall-plate th,.wall-plate td{padding:.34rem .25rem}.wall-plate table{font-size:.85rem}.wall-plate .station-field th:nth-child(3){min-width:4.4rem}}
+    @media print{.wall-plate .station-field tr,.wall-plate figure{break-inside:avoid}.wall-plate .table-scroll{overflow:visible}}
+  </style>`;
+  const wallColors = {edge:'#527079',front:'#a8bfc4',end:'#839fa7',top:'#e1ebed'};
+  const focusColors = {edge:'#126861',front:'#7abeb1',end:'#44998e',top:'#d3ede5'};
+  const postColors = {edge:'#324f5c',front:'#62818e',end:'#465f6d',top:'#c5d3d8'};
+  const noseColors = {edge:'#986b30',front:'#dec39a',end:'#cba46b',top:'#f3e4cc'};
+  const stroke='#486a72', ink='#1c3e48';
+  const text = (x,y,v,size=15,anchor='start',color=ink) => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="650">${esc(v)}</text>`;
+  const line = (a,b,color=stroke,width=1,dash='') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="'+dash+'"':''}/>`;
+  const poly = (points,fill,edge='none',width=.58) => `<polygon points="${points.map(p=>p.map(v=>Number(v.toFixed(2))).join(',')).join(' ')}" fill="${fill}" stroke="${edge}" stroke-width="${width}" stroke-linejoin="round"/>`;
+  const svg = (height,desc,body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 ${height}" role="img" aria-label="${esc(desc)}" style="font-family:system-ui,sans-serif"><title>${esc(desc)}</title>${body}</svg>`;
+  const key = (color, label) => `<span><i style="background:${color}"></i>${esc(label)}</span>`;
+  const headZ = 94.375; // Underside of the legacy full-depth overhead channel in the fit review.
+
+  function applies(s) {
+    return groupIds.has(s?.id) || ['corners','light-frame-sample'].includes(s?.id);
+  }
+  function options(plan, s) {
+    if (!applies(s)) return [];
+    if (s.id==='corners') return Object.keys(jointNodes).map(id=>({id:'junction-'+id,label:id.split('').join(' / ')+' · '+jointNodes[id]}));
+    if (s.id==='light-frame-sample') return Object.entries(sampleNames).map(([id,label])=>({id:'sample-'+id,label}));
+    const order = T().walls.map(w=>'wall-'+w.id);
+    return s.items.filter(id=>order.includes(id)).map(id=>({id,label:id.slice(5)+' · '+selectWall(id.slice(5)).label}));
+  }
+
+  // An axonometric view with three visible surfaces per steel element. The
+  // absolute positions of post faces and stud webs stay in plan coordinates.
+  function makeScene() {
+    const faces=[];
+    const project = ([x,y,z]) => [x+.52*y,-.20*x+.49*y-.98*z];
+    function box(a,b,pal) {
+      const [x,y,z]=a,[u,v,h]=b;
+      const parts=[
+        [[[x,y,z],[x,v,z],[x,v,h],[x,y,h]],pal.end],
+        [[[x,v,z],[u,v,z],[u,v,h],[x,v,h]],pal.front],
+        [[[x,y,h],[u,y,h],[u,v,h],[x,v,h]],pal.top]
+      ];
+      for(const [world,fill] of parts){
+        faces.push({points:world.map(project),fill,edge:pal.edge,depth:world.reduce((sum,[px,py,pz])=>sum-.52*px+py+.606*pz,0)/4});
+      }
+    }
+    function draw(annotation) {
+      const points=faces.flatMap(f=>f.points),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+      const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+      const scale=Math.min(437/Math.max(maxX-minX,1),194/Math.max(maxY-minY,1));
+      const offsetX=(510-(maxX-minX)*scale)/2,offsetY=32+(194-(maxY-minY)*scale)/2;
+      const page=([x,y])=>[offsetX+(x-minX)*scale,offsetY+(y-minY)*scale];
+      const pos=p=>page(project(p));
+      return faces.sort((a,b)=>a.depth-b.depth).map(f=>poly(f.points.map(page),f.fill,f.edge)).join('')+annotation(pos);
+    }
+    return {box,draw};
+  }
+  function makeWall(plan,scene,w,local,pal,seen) {
+    const cross=w.fields[0].a[1-axisIndex(w)];
+    function xyz(along,across,z) {
+      if(local)return [along-w.gridOrigin,across,z];
+      return w.axis==='x'?[along,cross+across,z]:[cross+across,along,z];
+    }
+    function part(u0,v0,z0,u1,v1,z1,p) {
+      scene.box(xyz(u0,v0,z0),xyz(u1,v1,z1),p);
+    }
+    const profile=T().profile, half=profile.web/2, metal=profile.steel;
+    for (const f of w.fields) {
+      const a=at(f.a,w),b=at(f.b,w),p=f.nose?noseColors:pal;
+      for (const stud of f.studs) {
+        const u=station(stud,w),dir=(u===b?-1:1);
+        const edge=u+dir*profile.studFlange;
+        part(Math.min(u,u+dir*metal),-half,metal,Math.max(u,u+dir*metal),half,headZ-metal,p);
+        for(const [v0,v1] of [[-half,-half+metal],[half-metal,half]]){
+          part(Math.min(edge,u),v0,metal,Math.max(edge,u),v1,headZ-metal,p);
+        }
+      }
+      for(const isTop of [false,true]){
+        const z0=isTop?headZ-metal:0,z1=isTop?headZ:metal;
+        part(a,-half,z0,b,half,z1,p);
+        for(const [v0,v1] of [[-half,-half+metal],[half-metal,half]]){
+          part(a,v0,isTop?headZ-profile.leg:0,b,v1,isTop?headZ:profile.leg,p);
+        }
+      }
+    }
+    const names = new Set(w.fields.flatMap(f=>[f.from,f.to]));
+    for (const node of T().posts.filter(n=>names.has(n.id)&&!seen.has(n.id))) {
+      seen.add(node.id);
+      const post=itemFor(plan,'post-'+node.id),u=node[w.axis],hp=T().postWidth/2;
+      part(u-hp,-hp,post?.z1??0,u+hp,hp,post?.z2??headZ,postColors);
+    }
+    return xyz;
+  }
+  function dimension(a,b,label,drop=16) {
+    const p=[a[0],a[1]+drop],q=[b[0],b[1]+drop],cx=(p[0]+q[0])/2,cy=(p[1]+q[1])/2;
+    const angle=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;
+    return line(a,[p[0],p[1]+4],'#91a6a8',.8)+line(b,[q[0],q[1]+4],'#91a6a8',.8)+line(p,q)+
+      '<g transform="translate('+cx+' '+cy+') rotate('+angle+')"><text text-anchor="middle" y="-3" font-size="15" font-weight="650" fill="'+ink+'" stroke="white" stroke-width="3" paint-order="stroke">'+esc(label)+'</text></g>';
+  }
+
+  function ruler(w,f) {
+    const start=at(f.a,w),end=at(f.b,w),axis=w.axis.toUpperCase();
+    const left=40,right=470,base=62;
+    const toPage=v=>left+(v-start)/(end-start)*(right-left);
+    let marks=line([left,base],[right,base],'#7a989c',5);
+    for (const [i,s] of f.studs.entries()) {
+      const x=toPage(station(s,w)),lane=i%2?40:15;
+      const endWeb=s.kind==='end', color=endWeb?postColors.edge:focusColors.edge;
+      marks+=line([x,base+5],[x,lane+10],color,endWeb?2:1.5)+
+        '<circle cx="'+x+'" cy="'+lane+'" r="12" fill="'+color+'"/>'+text(x,lane+6,i+1,17,'middle','white');
+    }
+    if(f.nose) {
+      marks+=line([left,base-5],[left,base+6],noseColors.edge,3)+
+        line([right,base-5],[right,base+6],postColors.edge,3)+text(left,36,'Free tip',17)+text(right,36,'N23 face',17,'end');
+    }
+    const title=f.id+' web locations from '+axis+' '+inch(start)+' to '+inch(end);
+    marks+=text(left,88,axis+' '+inch(start),16)+text(right,88,axis+' '+inch(end),16,'end');
+    return '<svg class="field-rule" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 100" role="img" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+marks+'</svg>';
+  }
+
+  function fieldTable(w,f) {
+    const axis=w.axis.toUpperCase(),start=at(f.a,w);
+    const title=f.id+' · '+f.from+' to '+f.to;
+    const envelope='Reference envelope '+inch(f.length)+' · '+f.studs.length+' light stud'+(f.studs.length===1?'':'s');
+    if(f.nose) return `<section class="station-field" data-field="${f.id}"><h4>${title}</h4><p>${envelope}. The free tip reaches ${axis} ${inch(start)}. The R1 fit review reserves this nose for backing and a closure detail.</p>${ruler(w,f)}</section>`;
+    const rows=f.studs.map((s,i)=>{
+      const v=station(s,w),prev=i?inch(v-station(f.studs[i-1],w)):'—';
+      const kind=s.kind==='intermediate'?'Grid web':(s.at==='post face'?'End · post face':'End · free tip');
+      return `<tr data-station="${v}" data-kind="${s.kind}"><th scope="row">${i+1}</th><td>${kind}</td><td>${number(v)}</td><td>${number(v-start)}</td><td>${prev.replace(/ in$/,'')}</td></tr>`;
+    }).join('');
+    return `<section class="station-field" data-field="${f.id}"><h4>${title}</h4><p>${envelope}.</p>${ruler(w,f)}<div class="table-scroll"><table aria-label="${title} stud web stations in inches"><thead><tr><th>Stud</th><th>Reference</th><th>Booth ${axis} (in)</th><th>From field start (in)</th><th>Gap to prior web (in)</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }
+
+  function wallPlate(plan,w) {
+    const scene=makeScene(),to3d=makeWall(plan,scene,w,true,focusColors,new Set());
+    const wall=itemFor(plan,'wall-'+w.id);
+    const length=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1);
+    const axis=w.axis.toUpperCase(),fixed=w.axis==='x'?'Y':'X';
+    const fixedCoord=w.fields[0].a[1-axisIndex(w)];
+    const direction=w.axis==='x'?'left to right':'rear to aisle';
+    const name='Wall '+w.id+' · '+w.label;
+    const image=svg(263,name+' at the R1 stud web stations',scene.draw(project=>{
+      // Label a field at mid-span above the track. H1 is too short for an
+      // overhead label; its separate closure entry is directly below the figure.
+      const labs=w.fields.filter(f=>!f.nose).map(f=>{
+        const u=(at(f.a,w)+at(f.b,w))/2,[x,y]=project(to3d(u,0,headZ));
+        return text(x,y-8,f.id,16,'middle','#18665e');
+      }).join('');
+      const a=project(to3d(w.gridOrigin,0,0)),b=project(to3d(w.gridOrigin+length,0,0));
+      return labs+dimension(a,b,inch(length)+' band',21);
+    }));
+    const nEnd=w.fields.flatMap(f=>f.studs).filter(s=>s.kind==='end').length;
+    const nGrid=w.studCount-nEnd;
+    const transport=['A','E'].includes(w.id)?`<p class="plate-note">The transport option splits field ${w.id}1 at X 80 in. Pairing two end studs there adds one light stud and brings wall ${w.id} to ${w.studCount+1}. <a href="#/assembly/joint/splice-${w.id}">Inspect the optional splice</a>.</p>`:'';
+    return `<section class="wall-plate" data-wall-id="${w.id}"><h3>${esc(name)}</h3><p class="design-status"><b>Fit-review proposal.</b> These dimensions and counts assume the earlier heavy-post design. The freestanding frame for the current purchase still needs a confirmed support design and matching stud schedule.</p><figure>${image}<figcaption>Drywall hidden. Dark uprights mark proposed post positions. The tables use the standard, unsplit R1 fields.</figcaption></figure>
+      <div class="field-index"><span><b>${w.studCount}</b> light studs</span><span>${nEnd} end + ${nGrid} intermediate</span><span>${w.floorCount} bottom + ${w.headCount} head track pieces${w.id==='H'?' incl. nose allowances':''}</span></div>
+      <p class="plate-datum">Measure from the booth’s rear-left corner. Read ${direction} along ${axis}, at ${fixed} ${inch(fixedCoord)}. The 16 in grid begins at ${axis} ${inch(w.gridOrigin)}. The end webs follow the post faces or free tips, so the first and last gaps vary.</p>
+      <p class="plate-note">Each numbered mark locates a stud web, the broad back of the C-shaped stud. Numbers restart at 1 in each field. The gap column measures between consecutive webs within that field.</p>
+      ${w.fields.map(f=>fieldTable(w,f)).join('')}${transport}</section>`;
+  }
+
+  function junctionPlate(plan,code) {
+    const node=jointNodes[code],point=T().posts.find(n=>n.id===node);
+    const jointWalls=code.split('').map(selectWall);
+    // The branch is the perpendicular arm for the tee; A and B match the
+    // grey long run and teal return in the crew's reference illustration.
+    const highlight=code==='DE'?'D':code[1];
+    const scene=makeScene(),seen=new Set();
+    for (const w of jointWalls) makeWall(plan,scene,w,false,w.id===highlight?focusColors:wallColors,seen);
+    const lengthOf = w => {
+      const band=itemFor(plan,'wall-'+w.id);
+      return Math.hypot(band.x2-band.x1,band.y2-band.y1);
+    };
+    const crossZ=(itemFor(plan,'post-'+node)?.z2??headZ);
+    const img=svg(258,'Wall '+code[0]+' meeting wall '+code[1]+' at '+node,scene.draw(toPage=>{
+      const near=toPage([point.x,point.y,crossZ]);
+      const dir=near[0]>255?-1:1;
+      const end=[near[0]+27*dir,Math.max(14,near[1]-29)];
+      const wallLabels=jointWalls.map(w=>{
+        const band=itemFor(plan,'wall-'+w.id);
+        const heightFraction=w.id===highlight ? .28 : .6;
+        const pt=toPage([band.x1*.38+band.x2*.62,band.y1*.38+band.y2*.62,headZ*heightFraction]);
+        const color=w.id===highlight?focusColors.edge:wallColors.edge;
+        return '<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="10" fill="'+color+'" stroke="white"/>'+text(pt[0],pt[1]+5,w.id,14,'middle','white');
+      }).join('');
+      return wallLabels+line(near,end,stroke,1.4)+text(end[0]+5*dir,end[1]+3,node,15,dir>0?'start':'end');
+    }));
+    const shape=code==='DE'?'T':'L';
+    const linked=jointWalls.flatMap(w=>w.fields.filter(f=>f.from===node||f.to===node).map(f=>({w,f})));
+    const arms=linked.map(({w,f})=>{
+      const towards=f.from===node?1:-1;
+      return {d:w.axis==='x'?[towards,0]:[0,towards],name:f.id};
+    });
+    const mini=arms.map(({d:[dx,dy],name})=>{
+      const offset=dx?42:24,x=62+dx*offset,y=41+dy*offset;
+      return line([62,41],[x,y],name[0]===highlight?focusColors.edge:wallColors.edge,5)+text(x+(dx?0:13),y+(dy<0?-5:dy>0?13:-6),name,11,'middle');
+    }).join('');
+    const planThumb='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 84" width="160" height="105" role="img" aria-label="Plan arms at '+node+' with rear at the top">'+mini+'</svg>';
+    const rows=linked.map(({w,f})=>{
+      const from=f.from===node, ordered=from?f.studs:[...f.studs].reverse();
+      const direction=w.axis==='x'?(from?'right':'left'):(from?'toward aisle':'toward rear');
+      const sub=ordered.slice(0,2).map(s=>number(station(s,w))).join(' → ');
+      return `<tr data-field="${f.id}"><th scope="row">${f.id}</th><td>${direction}</td><td>${w.axis.toUpperCase()} ${sub}</td><td>${f.studs.length}</td></tr>`;
+    }).join('');
+    return `<section class="wall-plate" data-junction-id="${code}"><h3>${code.split('').join(' / ')} · ${shape}-junction at ${node}</h3><figure>${img}<figcaption>Wall lengths and stud web locations follow the proposed heavy-post design. Drywall is hidden.</figcaption></figure>
+      <div class="wp-key">${jointWalls.map(w=>key(w.id===highlight?focusColors.front:wallColors.front,'Wall '+w.id+' · '+w.label+' · '+inch(lengthOf(w)))).join('')}${key(postColors.front,'Proposed post')}</div>
+      <h4>Looking down · rear of booth at top</h4>${planThumb}
+      <p class="plate-datum">Crossing center at ${coord(point.x,point.y)} from the rear-left booth corner. ${linked.length} light-frame fields meet the proposed post.</p>
+      <div class="table-scroll"><table aria-label="Fields meeting at ${node}"><thead><tr><th>Field</th><th>Leaves post</th><th>Nearest → next web (in)</th><th>Studs in field</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="plate-note">R1 fit-review geometry. The connection to ${node}, board backing, temporary support and base restraint still need an issued detail.</p></section>`;
+  }
+
+  const samples = {
+    flange:{screw:'#7 × 7/16 in pan head',first:'Track side flange',second:'Stud side flange',receiver:'Light steel into light steel',caption:'The stud fits inside the U-track. On the coupon the track side flange covers the stud side flange.'},
+    board:{screw:'#6 × 1¼ in bugle head',first:'½ in gypsum board',second:'Stud side flange',receiver:'Drywall into light steel',caption:'The board face rests against the stud flange. The gypsum screw passes through the face into the receiving steel.'},
+    plywood:{screw:'#8 × ½ in pan head',first:'Track bottom web',second:'¾ in nominal FRT plywood',receiver:'Light track onto plywood',caption:'The flat web of the floor track lies against the upper face of the plywood. Check the sample underside for projection.'}
+  };
+  function samplePlate(id) {
+    const s=samples[id],wood=id==='plywood',board=id==='board';
+    const firstDepth=board?18:4,secondDepth=wood?26:4;
+    function slab(x,y,h,p) {
+      return poly([[x,y],[x+138,y],[x+158,y-12],[x+20,y-12]],p.top,p.edge)+
+        poly([[x,y],[x+138,y],[x+138,y+h],[x,y+h]],p.front,p.edge)+
+        poly([[x+138,y],[x+158,y-12],[x+158,y+h-12],[x+138,y+h]],p.end,p.edge);
+    }
+    const gypsum={front:'#e1ded5',top:'#f5f3e9',edge:'#948e7d',end:'#cdc7b8'};
+    let layers=slab(54,152,firstDepth,board?gypsum:focusColors)+slab(54,207,secondDepth,wood?noseColors:wallColors);
+    const screw=board?'<path d="M121 35 H151 Q147 43 139 47 L138 93 L135 100 L132 92 L132 47 Q125 42 121 35Z" fill="#667a81" stroke="#304d55"/>':
+      '<path d="M121 44 Q121 32 136 32 Q151 32 151 44Z M132 44H140V92L136 100L132 92Z" fill="#667a81" stroke="#304d55"/>';
+    for(let i=49;i<90;i+=5)layers+=line([131,i+2],[141,i-2],'#a3afb1',1.5);
+    const body=screw+layers+line([136,104],[136,130],stroke,1.3,'3 3')+
+      line([153,37],[244,37],stroke)+text(255,42,s.screw,17)+
+      line([184,149],[244,141],stroke)+text(255,146,s.first,17)+
+      line([183,208],[245,201],stroke)+text(255,206,s.second,17);
+    return `<section class="wall-plate" data-sample-id="${id}"><h3>${esc(s.receiver)}</h3><figure>${svg(252,'Exploded scrap sample: '+s.receiver,body)}<figcaption>Layers separated to show their order. Sample rotated to show the screw path.</figcaption></figure>
+      <p>${esc(s.caption)}</p><p class="plate-note">One scrap-sample joint is illustrated. Installation spacing, structural attachments and anchor quantities require their own detail.</p></section>`;
+  }
+
+  function render(plan,s,selection) {
+    if (!applies(s)) return '';
+    const choices=options(plan,s);
+    const id=choices.some(o=>o.id===selection)?selection:choices[0].id;
+    if(id.startsWith('wall-')) return css+wallPlate(plan,selectWall(id.slice(5)));
+    if(id.startsWith('junction-')) return css+junctionPlate(plan,id.slice(9));
+    return css+samplePlate(id.slice(7));
+  }
+  window.WallPlates={applies,options,render};
+})();
+</script>
+<script>/* Handover and strike plates. R1 dimensions are nominal, in inches. */
+(() => {
+  'use strict';
+  window.makeCloseoutPlates = function makeCloseoutPlates(plan,H) {
+    const {C,plate,line,rect,text,poly,circle,planMap}=H;
+    const dim=(x1,x2,y,value,size=12)=>line(x1,y,x2,y,C.muted)
+      +line(x1,y-4,x1,y+4,C.muted)+line(x2,y-4,x2,y+4,C.muted)
+      +text((x1+x2)/2,y-6,value,size,C.ink,'middle',true);
+    const marker=(x,y,n)=>circle(x,y,10,C.paper,C.tealDark,1.7)+text(x,y+4,n,12,C.tealDark,'middle',true);
+    function chip(x,y,w,id){
+      return rect(x,y,w,24,C.paper,C.gray)+text(x+w/2,y+16,id,12,C.ink,'middle',true);
+    }
+    // Angled view of an already-released, freestanding table. Heights illustrative.
+    function tableAt(x,y,w,depth){
+      const dx=depth*.78,dy=depth*.38;
+      const top=[[x,y],[x+w,y-10],[x+w+dx,y-10+dy],[x+dx,y+dy]];
+      let draw='';
+      for (const [lx,ly] of [[x+8,y+2],[x+w-7,y-7],[x+w-7+dx,y-8+dy],[x+8+dx,y+dy]]){
+        draw+=line(lx,ly+1,lx,ly+27,C.gray,2.4);
+      }
+      draw+=poly(top,C.light,C.tealDark,1.4);
+      draw+=poly([top[3],top[2],[top[2][0],top[2][1]+4],[top[3][0],top[3][1]+4]],C.teal,C.tealDark);
+      return draw;
+    }
+    function tables(){
+      // Expanded top view without a scale break. Y grows toward the aisle.
+      const k=2.83,x=61,y=66;
+      let fig=text(25,24,'Front table bay · view from above',16,C.ink,'start',true);
+      fig+=dim(x,x+147*k,y-14,'147 in clear bay',13);
+      fig+=rect(x,y,150*k,3*k,C.gray)+text(22,y+8,'E',15,C.ink,'start',true);
+      fig+=rect(x+147*k,y,3*k,42*k,C.gray)+text(x+151*k,y+57,'F',15,C.ink,'start',true);
+      const yBack=y+12*k,yEdge=y+18*k,yAisle=y+42*k;
+      fig+=rect(x,y+3*k,147*k,15*k,C.pale)
+        +rect(x+144*k,yEdge,3*k,24*k,C.pale);
+      [[1.5,'Table 1'],[73.5,'Table 2']].forEach(([start,name])=>{
+        fig+=rect(x+start*k,yBack,72*k,30*k,'none',C.tealDark,1.5);
+        fig+=text(x+(start+36)*k,yBack+42,name,16,C.ink,'middle',true)
+          +text(x+(start+36)*k,yBack+63,'72 × 30 in',14,C.tealDark,'middle',false);
+      });
+      fig+=line(x,yEdge,x+144*k,yEdge,C.ochre,2,'5 3')
+        +line(x+144*k,yEdge,x+144*k,yAisle,C.ochre,2,'5 3')
+        +text(x-5,yEdge+4,'Y = 96',12,C.ochre,'end',true);
+      fig+=text(x+70*k,y+8.9*k,'9 in from E to table backs',12,C.muted,'middle',false)
+        +line(x-4,yAisle+2,x+150*k,yAisle+2,C.tealDark,2)
+        +text(x+73.5*k,yAisle+28,'FRONT / EXPO AISLE  ·  Y = 120 in',13,C.tealDark,'middle',true);
+      fig+=line(27,239,65,239,C.ochre,2,'5 3')+text(74,244,'Floor edge under tops. Table 2 overlaps the right strip by 1½ in.',13,C.ink);
+      return plate('Center the tables and check each foot','Both tops span Y = 90–120 in and cross the planned plywood edge at Y = 96 in. Table 2 also extends 1½ in onto the strip at X = 144–145½ in. Leg locations are unmeasured. Verify where each foot lands after any floor trims, confirm level bearing at every foot, and check the leg locks before use.',fig,
+        [['Bay width','147 in'],['Tops combined','144 in'],['Clear at each end','1½ in']],
+        [['Table 1','1½ → 73½','90 → 120','37½, 105'],['Table 2','73½ → 145½','90 → 120','109½, 105']],
+        ['Table','X range (in)','Y range (in)','Center X, Y (in)']);
+    }
+    function walkthrough(){
+      const scale=1.63,x=42,y=31,p=(sx,sy)=>[x+scale*sx,y+scale*sy];
+      let fig=planMap(plan,{x,y,scale,labels:false,table:true,highlight:['B','C','D','H','F','J']});
+      const h=(x1,x2,yy,value)=>{
+        const a=p(x1,yy),b=p(x2,yy);
+        return line(...a,...b,C.tealDark,2)+line(a[0],a[1]-4,a[0],a[1]+4,C.tealDark,2)
+          +line(b[0],b[1]-4,b[0],b[1]+4,C.tealDark,2)
+          +text((a[0]+b[0])/2,a[1]-7,value,13,C.tealDark,'middle',true);
+      };
+      fig+=h(3,54,40.5,'51 in')+h(102,144,40.5,'42 in')+h(150,192,79.5,'42 in');
+      [ [3,39],[42,78],[81,117] ].forEach(([a,b])=>{
+        const ya=p(0,a)[1],yb=p(0,b)[1],xx=460;
+        fig+=line(xx,ya,xx,yb,C.tealDark)+line(xx-5,ya,xx+5,ya,C.tealDark)+line(xx-5,yb,xx+5,yb,C.tealDark)
+          +text(xx+12,(ya+yb)/2+5,'36 in',13,C.tealDark,'start',true);
+      });
+      fig+=text(42,254,'Front / expo aisle',13,C.muted);
+      return plate('Measure the six finished clear intervals','Use the nearest projecting face, trim, base or other fitting. Record the narrowest field reading and compare it with the acceptance criteria for this booth.',fig,
+        [['Horizontal gaps','3'],['Rear-to-front intervals','3'],['Actual field readings','Record 6']],
+        [['B to C','X 3 → 54','51 in'],['D to H','X 102 → 144','42 in'],['F to J','X 150 → 192','42 in'],['Rear → middle','Y 3 → 39','36 in'],['Middle → table-back','Y 42 → 78','36 in'],['Table-back → front','Y 81 → 117','36 in']],
+        ['Clear interval','Finished-face stations (in)','Map target']);
+    }
+    function handover(){
+      const x=23,y=42,scale=1.30,p=(a,b)=>[x+a*scale,y+b*scale];
+      let fig=planMap(plan,{x,y,scale,labels:false,table:true,highlight:['A','B','E','F']});
+      fig+=marker(...p(4,5),'1')+marker(...p(174,118),'2')+marker(...p(124,40.5),'3')+marker(...p(175,24),'4');
+      const picks=[['1','Frame + base'],['2','Floor edges'],['3','Clear openings'],['4','Overhead, if used']];
+      picks.forEach(([n,t],i)=>{fig+=marker(370,58+i*38,n)+text(390,63+i*38,t,14,C.ink,'start',true);});
+      fig+=text(23,238,'Attach a dated inspection record to each applicable group.',14,C.ink);
+      return plate('Match the installed booth to its acceptance records','Markers identify example inspection locations. Inspect the entire installed scope and record the actual release for public use.',fig,
+        [['Booth','494'],['Wall IDs','A–J'],['Acceptance','Lead + venue records']],
+        [['Frame and base','Installed drawing revision, restraint and signer'],['Floor and openings','Actual surface, transitions and narrowest clear dimensions'],['Overhead if installed','Its issued joint and release records'],['Public opening','Deviation dispositions, time and accepting person']],
+        ['Record group','Evidence to retain']);
+    }
+    function close(){
+      let fig=text(24,28,'Loose contents',17,C.ink,'start',true);
+      fig+=tableAt(35,83,87,36)+tableAt(154,83,87,36);
+      fig+=chip(56,145,80,'Table 1')+chip(174,145,80,'Table 2');
+      fig+=line(302,30,302,204,C.gray,1.2,'4 5');
+      fig+=text(324,28,'Installed components',17,C.ink,'start',true);
+      const q=(a,b,c)=>[362+a*1.02+b*.63,168-a*.20+b*.32-c*1.02];
+      const path=(p1,p2,col,w)=>line(...q(...p1),...q(...p2),col,w);
+      for(const a of [0,48,96])fig+=path([a,0,0],[a,0,96],C.gray,3);
+      for(const z of [0,96])fig+=path([0,0,z],[96,0,z],C.gray,4);
+      for(const z of [0,96])fig+=path([0,0,z],[0,36,z],C.tealDark,4);
+      fig+=path([0,36,0],[0,36,96],C.tealDark,3);
+      fig+=text(323,196,'Keep frame restraints in place.',13,C.tealDark,'start',true);
+      fig+=text(24,238,'Lead confirms closure, freight route and the first permitted task.',14,C.ink);
+      return plate('Close the exhibit and identify loose contents','Match each item to its packing label. Clear a table or device only after the lead confirms it is independent of the installed structure.',fig,
+        [['Loose tables on plan','2'],['Each tabletop','72 × 30 in'],['Wall designations','A–J']],
+        [['Table 1 / Table 2','Photograph and tag loose items after public closure.'],['Walls, ties and bases','Leave connected pending the issued dismantling stage.'],['Work boundary','Confirm venue move-out access before starting removal.']],
+        ['Group','Check']);
+    }
+    function supportRelease(){
+      const q=(a,b,c)=>[62+a*1.75+b*.7,203-a*.25+b*.45-c*1.5];
+      const beam=(pa,pb,color,width=5)=>line(...q(...pa),...q(...pb),color,width);
+      let fig=poly([q(-4,-6,0),q(94,-6,0),q(94,44,0),q(-4,44,0)],C.pale,C.gray);
+      for(const a of [0,32,64,88])fig+=beam([a,0,0],[a,0,90],C.gray,3);
+      for(const z of [0,90]){fig+=beam([0,0,z],[88,0,z],C.gray,4)+beam([0,0,z],[0,33,z],C.tealDark,4);}
+      fig+=beam([0,33,0],[0,33,90],C.tealDark,3)+beam([0,0,0],[0,0,90],C.tealDark,4);
+      fig+=marker(...q(88,0,90),'1')+marker(...q(0,0,0),'2');
+      fig+=text(291,52,'1 · Named member',16,C.ink,'start',true)+text(291,76,'Match its ID to the removal drawing.',13,C.muted);
+      fig+=text(291,115,'2 · Remaining support',16,C.ink,'start',true)+text(291,139,'Check the documented stable state.',13,C.muted);
+      fig+=text(291,178,'Release for this stage',16,C.ink,'start',true)+text(291,202,'Record the lead and release time.',13,C.muted);
+      fig+=text(22,250,'Reference silhouette. The designer supplies the strike order and supports.',13,C.muted);
+      return plate('Identify the member and the support that remains','Before loosening any structural joint, match the actual structure and the intended removal to the issued dismantling drawing.',fig,
+        [['Removal sequence','Release required'],['Ballast disposition','By stage']],
+        [['Next removal','Record the member ID and drawing stage.'],['Support at this stage','Record the installed temporary or permanent support ID.'],['After removal','Lead verifies the documented stable condition before the next release.']],
+        ['Stage record','Field entry']);
+    }
+    function pack(){
+      // S7a and S7b name plan zones on one continuous strip.
+      const sheet=(x,y,w,h,fill)=>poly([[x,y],[x+w,y-10],[x+w+h*.55,y-10+h*.29],[x+h*.55,y+h*.29]],fill,C.gray,1.2);
+      let fig=text(22,26,'Five rear panels',16,C.ink,'start',true)+text(297,26,'One front-right strip',16,C.ink,'start',true);
+      for(let i=4;i>=0;i--)fig+=sheet(27,75+i*4,153,118,i===0?C.light:C.pale);
+      fig+=sheet(285,99,208,65,C.light);
+      fig+=dim(285,493,67,'96 in');
+      fig+=chip(35,151,166,'S1 · S2 · S3 · S4 · S5')+text(350,109,'S7a',13,C.tealDark,'middle',true)+text(450,105,'S7b',13,C.tealDark,'middle',true);
+      fig+=text(297,151,'24 in deep · continuous at X = 192',13,C.muted);
+      fig+=line(23,191,531,191,C.gray)+text(24,217,'Hardware by assembly',14,C.ink,'start',true)
+        +text(24,244,'Packed  +  discarded  +  missing  =  reconciled count',15,C.tealDark,'start',true);
+      return plate('Reconcile the six physical floor pieces','Count five rear panels and one continuous front-right strip. Record any field changes, offcuts, damage and missing items separately, then inspect the exposed venue floor.',fig,
+        [['Plywood stock','6 sheets'],['Floor pieces','6'],['Map labels','7']],
+        [['S1–S5','5 rear panels, nominal 48 × 96 in each. Record any field trims.'],['S7a + S7b','1 strip, 96 × 24 in, spanning X = 144–240. Both labels identify zones on this piece.'],['A–J and hardware','Tag actual pieces and fasteners by wall and condition.'],['Floor return','Record returned condition and approval for any remaining issues.']],
+        ['Packing group','Reconciliation']);
+    }
+    return {tables,walkthrough,'open-release':handover,close,'support-release':supportRelease,pack};
+  };
+})();
+</script>
+<script>/* Measured illustrations for non-wall work cards. Model distances are inches. */
+(() => {
+  'use strict';
+  const C = {ink:'#173743',muted:'#45616a',gray:'#627984',light:'#cbd8db',teal:'#71c8ba',
+    tealDark:'#096d65',amber:'#a44525',ochre:'#966e3d',pale:'#e8f1f0',paper:'#fff',blue:'#325c83'};
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const xy = pt => pt.map(n=>Number(n.toFixed(2))).join(',');
+  const line = (x1,y1,x2,y2,stroke=C.gray,width=1.4,dash='') =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+  const rect = (x,y,w,h,fill,stroke='none',sw=1) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const text = (x,y,s,size=15,fill=C.ink,anchor='start',bold=false) =>
+    `<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-weight="${bold?700:500}">${esc(s)}</text>`;
+  const poly = (points,fill,stroke='none',sw=1) =>
+    `<polygon points="${points.map(xy).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  const circle = (cx,cy,r,fill,stroke='none',sw=1) =>
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const segment = (a,b,color,width=2,dash='') => line(...a,...b,color,width,dash);
+  function dim(a,b,label,offset=-8) {
+    const v=[b[0]-a[0],b[1]-a[1]], len=Math.hypot(...v)||1;
+    const n=[-v[1]/len*4,v[0]/len*4];
+    const tick=p=>line(p[0]-n[0],p[1]-n[1],p[0]+n[0],p[1]+n[1],C.gray);
+    return segment(a,b,C.gray,1)+tick(a)+tick(b)+text((a[0]+b[0])/2,(a[1]+b[1])/2+offset,label,14,C.ink,'middle',true);
+  }
+  function fmt(n) {
+    return TrackData.inches(n).replace(/ in$/,'');
+  }
+  function plate(title,caption,svgContent,metrics=[],rows=[],headers=[]) {
+    const facts=metrics.length?`<dl class="tp-facts">${metrics.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
+    const tab=rows.length?`<div class="tp-table"><table><thead><tr>${headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+esc(cell)+'</td>':'<th scope="row">'+esc(cell)+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`:'';
+    return `<figure class="task-plate"><style>
+      .task-plate{margin:0;color:#173743;min-width:0}.task-plate h3{font-size:1.16rem;margin:.35rem 0 .65rem;color:#173743}
+      .task-plate svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif;background:#fff}
+      .task-plate figcaption{font-size:.96rem;line-height:1.5;margin:.7rem 0;color:#35515a}
+      .task-plate .tp-facts{display:flex;flex-wrap:wrap;gap:.75rem 1.6rem;margin:.8rem 0}
+      .task-plate .tp-facts dt{font-size:.84rem;color:#48636b}.task-plate .tp-facts dd{font-weight:700;margin:.12rem 0;color:#173743}
+      .task-plate .tp-table{max-width:100%;overflow-x:auto;margin-top:.65rem}
+      .task-plate table{width:100%;border-collapse:collapse;color:#173743;font-size:.9rem}
+      .task-plate td,.task-plate th{text-align:left;vertical-align:top;padding:.5rem .55rem;border-bottom:1px solid #cbd8db;white-space:normal}
+      .task-plate thead th{background:#ecf3f2;color:#244e53}.task-plate tbody th{min-width:3rem}
+      </style><h3>${esc(title)}</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><desc>${esc(caption)}</desc>${svgContent}</svg><figcaption>${esc(caption)}</figcaption>${facts}${tab}</figure>`;
+  }
+  function planMap(plan, opts={}) {
+    const {x=36,y=27,scale=1.65,labels=false,table=false,highlight=[],showFloor=false}=opts;
+    const at=(u,v)=>[x+scale*u,y+scale*v];
+    let out=rect(x,y,scale*240,scale*120,'#f9fbfb','#9caeb1',1.25);
+    if(showFloor) {
+      for(const p of window.CrewModel.physicalSheets(plan)){
+        out+=rect(...at(p.x-p.width/2,p.y-p.depth/2),scale*p.width,scale*p.depth,'#e3efeb','#9cb6ae',.9);
+      }
+    }
+    for(const w of plan.items.filter(p=>p.type==='wall')){
+      const letter=w.id.slice(5);
+      out+=segment(at(w.x1,w.y1),at(w.x2,w.y2),highlight.includes(letter)?C.tealDark:'#91a3a8',Math.max(2,3*scale));
+      if(labels){
+        const m=at((w.x1+w.x2)/2,(w.y1+w.y2)/2);
+        out+=text(m[0]+(w.x1===w.x2?7:0),m[1]+(w.x1===w.x2?2:-5),letter,12,C.ink,w.x1===w.x2?'start':'middle',true);
+      }
+    }
+    if(table){
+      for(const p of plan.items.filter(v=>v.type==='table')){
+        out+=rect(...at(p.x-p.width/2,p.y-p.depth/2),p.width*scale,p.depth*scale,'#eedcb6','#8f794f',1.25);
+      }
+    }
+    return out;
+  }
+  const H={plate,line,rect,text,poly,circle,planMap,C};
+  const rgb={top:'#c0dfda',end:'#4d968f',side:'#80bfb6',edge:'#296a64'};
+  function slab(P,x,y,z,w,depth,height,fill=rgb) {
+    const face=pts=>pts.map(p=>P(...p));
+    return poly(face([[x,y,z+height],[x+w,y,z+height],[x+w,y+depth,z+height],[x,y+depth,z+height]]),fill.top,fill.edge,.9)+
+      poly(face([[x,y+depth,z],[x+w,y+depth,z],[x+w,y+depth,z+height],[x,y+depth,z+height]]),fill.side,fill.edge,.9)+
+      poly(face([[x,y,z],[x,y+depth,z],[x,y+depth,z+height],[x,y,z+height]]),fill.end,fill.edge,.9);
+  }
+  const steel={top:'#dde6e7',end:'#899fa8',side:'#b9cad0',edge:'#526e79'};
+  function sortMetal() {
+    function channel(x,y,l,lipped) {
+      const P=(a,b,c)=>[x+a*.76+b*.78,y-a*.24+b*.46-c*.93];
+      let profile=slab(P,0,0,0,l,42,3,steel)+slab(P,0,0,3,l,3,28,steel)+slab(P,0,39,3,l,3,28,steel);
+      if(lipped) profile+=slab(P,0,3,28,l,6,3,rgb)+slab(P,0,33,28,l,6,3,rgb);
+      return profile;
+    }
+    const svg=channel(30,116,141,true)+channel(307,116,141,false)+
+      text(30,174,'C-stud',22,C.tealDark,'start',true)+text(307,174,'U-track',22,C.gray,'start',true)+
+      text(30,200,'1⅝ in web · return lips',16)+text(307,200,'1⅝ in web · straight legs',16)+
+      text(30,230,'90 ordered × 96 in',16,C.muted)+text(307,230,'21 ordered × 120 in',16,C.muted);
+    return plate('Identify the two light-steel profiles','The teal edges are the inward lips of the C-stud. The U-track receives the stud. Confirm the model numbers on the actual bundle labels.',svg,[],
+      [['C-stud','162PDS125-18','90 pieces'],['U-track','162PDT125-18','21 sticks'],['Stud to track','#7 × 7/16 in pan head','2 × 1 lb boxes ordered'],['Board to stud','#6 × 1¼ in fine-thread bugle head','1 × 5 lb box ordered'],['Track positioning on plywood','#8 × ½ in stainless pan head','50 per pack; order quantity unconfirmed']],
+      ['Part or sample joint','Label to read','Order record']);
+  }
+  function matchPapers(plan){
+    const svg=planMap(plan,{x:27,y:53,scale:1.15,highlight:['A','B'],table:true})+
+      dim([27,30],[303,30],'240 in')+text(165,219,'Front / expo aisle',15,C.muted,'middle')+
+      line(331,33,331,239,'#cbd8db')+text(351,57,'R1 layout',18,C.tealDark,'start',true)+
+      text(351,84,'10 labeled wall runs',15)+text(351,113,'6 plywood sheets ordered',14)+
+      text(351,152,'Field documents',17,C.ink,'start',true)+text(351,180,'Revision and issuer',15)+
+      text(351,207,'Approval and crew lead',15);
+    return plate('Match the plan to the actual booth','Find the rear-left A/B corner on the floor and the drawing. Keep the set-out dimensions, procurement record and issued support drawings separately identified.',svg,
+      [['Allocation','20 × 10 ft'],['Requested wall height','8 ft'],['Erection detail','Release pending']]);
+  }
+  function frameGrid(plan,role,markLabels=true){
+    const P=(x,y,z=0)=>[48+x*1.72+y*.36,113-x*.18+y*.92-z*.48];
+    const posts=plan.items.filter(v=>v.role==='post');
+    let out=poly([[0,0],[240,0],[240,120],[0,120]].map(([x,y])=>P(x,y)),C.pale,'#bdcacc');
+    for(const p of posts){
+      out+=segment(P(p.x1,p.y1),P(p.x2,p.y2,p.z2),role==='post'?C.tealDark:'#aababe',role==='post'?4:1.4);
+    }
+    const beams=plan.items.filter(v=>v.role===role && role!=='post');
+    for(const p of beams){
+      const a=P(p.x1,p.y1,p.z1),b=P(p.x2,p.y2,p.z2);
+      out+=segment(a,b,C.tealDark,5);
+      if(markLabels) out+=text((a[0]+b[0])/2+(role==='rail'?7:0),(a[1]+b[1])/2+(role==='rail'?3:-7),p.label,13,C.ink,role==='rail'?'start':'middle',true);
+    }
+    if(role==='post'){
+      for(const p of posts){const [x,y]=P(p.x2,p.y2,p.z2);out+=circle(x,y,3,C.tealDark)+text(x+5,y-5,p.label,13,C.ink,'start',true);}
+    }
+    return out;
+  }
+  const proposed='Earlier heavy-channel proposal. Quantities and coordinates below identify the drawing for comparison; the order does not establish this system.';
+  function postGrid(plan){
+    const posts=plan.items.filter(v=>v.role==='post'),ys=[...new Set(posts.map(p=>p.y1))].sort((a,b)=>a-b);
+    const rows=ys.map(y=>{const group=posts.filter(p=>p.y1===y).sort((a,b)=>a.x1-b.x1);return [fmt(y)+' in',group.map(p=>p.label).join(', '),group.map(p=>fmt(p.x1)).join(' / ')+' in',group.length];});
+    return plate('Four reference rows of upright centers',proposed+' X increases to the right; Y increases toward the aisle. Both start at the booth’s rear-left corner.',
+      frameGrid(plan,'post')+text(47,244,'Read row first, column second: N23 = row 2, column 3.',15,C.muted),[['Total reference stations',posts.length],['Section in model','1⅝ in square']],rows,['Y from rear','Post IDs','X from left edge','Count']);
+  }
+  function baseFit(){
+    const x=220,y=75,k=22,at=(u,v)=>[x+k*u,y+k*v];
+    const svg=rect(...at(0,0),180,150,'#eff4f3')+rect(...at(0,0),180,3*k,'#c4d0d3')+rect(...at(0,0),3*k,150,'#a4cfc7')+
+      rect(...at(-1.5,-1.5),6*k,6*k,'none',C.amber,2.2)+line(x,y,x+178,y,C.gray,2)+line(x,y,x,y+150,C.gray,2)+
+      circle(...at(1.5,1.5),4,C.ink)+text(x+3.6*k,y+1.35*k,'N11',16,C.ink,'start',true)+
+      dim(at(-1.5,-2.2),at(4.5,-2.2),'6 in',-5)+
+      line(187,85,148,85,C.amber)+text(23,83,'1½ in outside',17,C.amber,'start',true)+text(24,107,'both boundaries',15,C.muted)+
+      text(25,241,'A/B corner · plan view',16,C.ink,'start',true)+text(270,241,'6 × 6 in trial footprint',15,C.amber);
+    return plate('Check a base against the booth boundary','Example from the earlier base review: a 6 × 6 in square centered at N11 (X 1½, Y 1½) reaches X −1½ and Y −1½. The square illustrates a rejected fit.',svg,
+      [['Booth-side band','3 in'],['Base for actual build','Unspecified'],['Required on base drawing','Footprint and retained ballast']]);
+  }
+  function raiseRelease(){
+    const P=(x,y,z)=>[110+1.55*x+.60*y,182-.24*x+.46*y-z*.9];
+    let g=slab(P,0,0,0,150,55,2,{...steel,top:'#edf2f1'});
+    for(const u of [0,43]){g+=slab(P,0,u,3,116,2,2,steel);}
+    for(const u of [0,38,77,114]){g+=slab(P,u,0,3,2,45,2,rgb);}
+    const svg=g+text(29,41,'Wall field staged flat',21,C.ink,'start',true)+text(29,73,'Erection sequence awaits release.',16,C.amber)+
+      line(282,169,367,146,C.gray)+text(372,145,'Bench / staging',15)+
+      text(38,243,'Drawing IDs needed before the first lift',16,C.ink,'start',true);
+    return plate('Read the stable condition for the first lift','The flat frame illustrates staging only. The issued drawing must state when the first assembly may stand and when the crew may release it.',svg,[],
+      [['First field','Erection drawing and member ID'],['Foot and temporary support','Base detail, restraint ID and when each must be in place'],['Release','Named installer, checker and authorized lead']],[ 'Identify on site','Read back before lifting' ]);
+  }
+  function throughRails(plan){
+    const rails=plan.items.filter(v=>v.role==='rail');
+    const rows=rails.map(r=>[r.label,fmt(r.x1),fmt(Math.abs(r.y2-r.y1)),Number(r.label.slice(-1))<=2?'Rows 1–3':'Rows 1–4']);
+    return plate('Read the four continuous Y rails',proposed+' The highlighted rails run toward the aisle. The two longer rails continue beyond E to the front-right wall.',frameGrid(plan,'rail')+
+      text(45,243,'4 rails in two lengths  ·  centerline drawing',16,C.tealDark,'start',true),[],rows,['Rail','X from left (in)','Model length (in)','Extent']);
+  }
+  function crossbars(plan){
+    const bars=plan.items.filter(v=>v.role==='crosspiece');
+    const groups=[1,2,3].map(k=>bars.filter(b=>b.label.endsWith(String(k))));
+    const rows=groups.map((g,i)=>[g.map(b=>b.label).join(', '),'Y'+(i+1)+' to Y'+(i+2),g.length,g.length?fmt(Math.abs(g[0].x2-g[0].x1)):'—']);
+    return plate('Find both ends of each reference crossbar',proposed+' X11–X33 occupy the first three rows. X43 is the only crossbar at the aisle row; its hosts are Y3 and Y4.',frameGrid(plan,'crosspiece')+
+      text(45,243,'Reference count  ·  3 left + 3 middle + 4 right = 10',16,C.tealDark,'start',true),[],rows,['Bar labels','Between rails','Count','Model span (in)']);
+  }
+  function diagonals(){
+    // Intentionally unlocated. There is no current X station or attachment schedule in R1.
+    const svg=text(27,30,'Walkway X concept  ·  view from above',18,C.ink,'start',true)+
+      rect(52,66,296,9,'#a8b9bd',C.gray)+rect(52,184,296,9,'#a8b9bd',C.gray)+
+      line(93,75,307,183,C.tealDark,7)+line(93,183,307,75,'#578c9b',7)+
+      text(363,76,'Wall top A',15)+text(363,193,'Wall top B',15)+
+      circle(200,129,9,'white',C.amber,2)+text(199.5,133,'?',12,C.amber,'middle',true)+
+      line(210,132,358,132,C.amber,1)+text(363,137,'Intersection',15,C.amber)+
+      text(27,235,'One pair of stock pieces per proposed X.',17,C.tealDark,'start',true);
+    return plate('Read the proposed walkway X','The two light studs would lie horizontally overhead. The sketch has no assigned bay, elevation or scale. The center circle marks an unresolved intersection.',svg,
+      [['Members shown','2 C-studs'],['Ordered stock length','96 in each'],['Required X count','Unspecified']],
+      [['Current X','Confirm member section, stations, finished lengths, orientation and clear headroom.'],['Four ends and crossover','Obtain the drawing for each bearing, attachment and the treatment at the center.'],['Earlier heavy option','Seven 24 in corner diagonals at N11, N12, N13, N21, N22, N23 and N33. Those seven locations belong to the older option.']],
+      ['Element','Information to read on the drawing']);
+  }
+  function headAccess(){
+    const svg=rect(67,68,51,85,'#a7b9be',C.ink)+rect(62,48,134,20,'#c7dfdc',C.tealDark,1.5)+
+      line(64,193,220,193,C.ochre,7)+line(51,204,225,204,C.gray,2)+
+      line(89,158,97,151,'white',3)+line(89,165,97,158,'white',3)+
+      line(200,48,253,48,C.tealDark)+text(266,53,'96 in  ·  rail top',17,C.tealDark,'start',true)+
+      line(195,59,253,79,C.gray)+text(266,83,'95 3/16 in  ·  rail center',15)+
+      line(123,69,249,112,C.gray)+text(266,115,'94⅜ in  ·  post top',15)+
+      line(224,191,252,177,C.ochre)+text(266,181,'0 in  ·  plywood top',16,C.ochre,'start',true)+
+      line(228,205,252,211,C.gray)+text(266,216,'Venue floor below',15)+
+      text(27,253,'Reference elevation  ·  vertical scale broken',15,C.muted);
+    return plate('Check the height datum and the head connection','The earlier model measures the rail top from the top of the plywood. At a nominal ¾ in of floor buildup the same top is 96¾ in above the venue floor. Measure the actual buildup and check the permitted height from its specified datum.',svg,
+      [['Earlier conflict nodes','N11, N31, N32, N43'],['Current X headroom','Unspecified']],
+      [['At each named head','Identify the sleeve orientation, adjacent wall flange and tool access on the resolved detail.'],['At each proposed X','Read the lowest projection over the walkway from the finished walking surface. Record the applicable clearance and actual measurement.']],
+      ['Detail','Record before overhead installation']);
+  }
+  const faceDirs={A:['front'],B:['right'],C:['rear','front'],D:['left','right'],E:['rear','front'],F:['left','right'],G:['rear'],H:['rear','front'],I:['left'],J:['rear','front']};
+  function faceMap(plan){
+    const k=1.61,x=49,y=40,at=(u,v)=>[x+k*u,y+k*v];
+    let svg=planMap(plan,{x,y,scale:k});
+    const walls=plan.items.filter(v=>v.type==='wall');
+    for(const w of walls){
+      const id=w.id.slice(5),cx=(w.x1+w.x2)/2,cy=(w.y1+w.y2)/2;
+      for(const dir of faceDirs[id]){
+        const dx=dir==='right'?3:dir==='left'?-3:0,dy=dir==='front'?3:dir==='rear'?-3:0;
+        svg+=segment(at(w.x1+dx,w.y1+dy),at(w.x2+dx,w.y2+dy),C.tealDark,2.5);
+      }
+      const vertical=w.x1===w.x2;
+      const [tx,ty]=at(cx,cy);
+      svg+=text(tx+(vertical?10:0),ty+(vertical?0:-9),id,14,C.ink,vertical?'start':'middle',true);
+    }
+    svg+=text(49,256,'Teal line = face scheduled for ½ in board',16,C.tealDark,'start',true);
+    const cards=window.CrewParts.build(plan).filter(c=>c.id.startsWith('wall-'));
+    const value=(c,name)=>c.measurements.find(m=>m.label===name).value;
+    const rows=cards.map(c=>[c.id.slice(5),value(c,'Scheduled board faces'),value(c,'Candidate board widths')]);
+    return plate('Match the planned faces and board widths','Read the map with the aisle at the bottom. Front faces look toward the aisle; left and right follow the map. E has two separate rear fields at D. Measure actual backed edges before cutting.',svg,
+      [['Broad faces','16 across 10 walls'],['½ in gypsum','28 planned + 2 spare'],['Free-end closures','5 measured separately']],rows,['Wall','Scheduled face extent','Candidate piece widths']);
+  }
+  function edgeBacking(plan){
+    const x=42,y=38,k=1.73;
+    const tips=[['A','right',240,1.5],['C','left',54,40.5],['G','right',240,118.5],['H','left',144,40.5],['J','left',192,79.5]];
+    let svg=planMap(plan,{x,y,scale:k});
+    for(const [id,side,u,v] of tips){
+      const px=x+k*u,py=y+k*v;
+      svg+=circle(px,py,6,C.paper,C.amber,2.3)+text(px+(side==='right'?-10:-9),py-10,id+' tip',14,C.amber,'end',true);
+    }
+    svg+=text(55,264,'5 exposed ends  ·  view from above',16,C.ink,'start',true);
+    return plate('Identify each exposed end before measuring a closure','Measure between the finished broad faces at the backed end. The 3 in planning band sets the floorplan; the installed layers and corner treatment determine each cap cut.',svg,[],
+      tips.map(([id,side,u,v])=>[id+' '+side,'('+fmt(u)+', '+fmt(v)+')',id==='H'?'Short nose. In the earlier frame, only 3 11/16 in extends past the post face.':side==='right'?'At the right boundary. Check the actual receiving member.':'Verify terminal backing and both board edges.']),
+      ['End','Plan (X, Y) in','Close-up check']);
+  }
+  function cutTicket(){
+    const x=38,k=8.7;
+    function nesting(y,pieces){
+      let offset=0,draw='';
+      pieces.forEach(([width,label,fill])=>{
+        draw+=rect(x+offset*k,y,width*k,40,fill,C.gray,1);
+        if(width>4)draw+=text(x+(offset+width/2)*k,y+25,label,16,C.ink,'middle',true);
+        offset+=width;
+      });
+      return draw;
+    }
+    const svg=dim([x,36],[x+48*k,36],'48 in stock width')+
+      nesting(54,[[27,'B inner · 27','#c2dbd7'],[19,'E front · 19','#d5e3ec'],[2,'','#eedfc6']])+
+      text(456,117,'2 in left',14,C.ochre,'end',true)+
+      nesting(142,[[16,'H front · 16','#c2dbd7'],[29,'H front · 29','#d5e3ec'],[3,'','#eedfc6']])+
+      text(456,205,'3 in left',14,C.ochre,'end',true)+text(38,248,'Widths in inches  ·  two separate stock sheets',16,C.muted);
+    return plate('Pair measured pieces on a 48 in sheet','These two layouts illustrate the planning allowance. The nominal remainder precedes actual trim and cutting loss. Pair pieces only if the measured height and edge orientation also fit.',svg,
+      [['Stock','48 × 96 × ½ in'],['Ticket for each piece','Wall, face and position']],
+      [['Record before marking','Measured width × height, orientation and adjoining backed edges.'],['Mark each finished piece','Copy its ticket ID onto the back and read the two dimensions back to the measurer.']],['Cut ticket','Field entry']);
+  }
+  function fitBoard(){
+    const bd='#e4dbc7',paper='#faf8ef';
+    function tile(x,y,n,caption){
+      return circle(x+6,y,10,C.tealDark)+text(x+6,y+4,n,13,C.paper,'middle',true)+text(x+24,y+5,caption,16,C.ink,'start',true);
+    }
+    const svg=tile(29,29,1,'Mark the face')+tile(292,29,2,'Score along the square')+
+      tile(29,157,3,'Support and snap')+tile(292,157,4,'Cut the back paper')+
+      rect(45,50,165,71,paper,C.gray)+line(45,62,210,62,C.gray,3)+line(112,51,112,120,C.gray,5)+
+      line(119,73,132,58,C.ochre,4)+line(117,76,120,71,C.ink)+
+      rect(312,50,162,71,paper,C.gray)+line(367,51,367,120,C.gray,5)+
+      line(371,56,371,114,C.ochre,1.5,'4 2')+poly([[372,90],[382,75],[388,77]],'#dce6e8',C.gray)+
+      poly([[381,75],[393,58],[403,62],[389,79]],C.teal,C.gray)+
+      poly([[45,202],[126,202],[126,208],[45,208]],bd,C.gray)+poly([[126,202],[196,181],[199,186],[126,208]],bd,C.gray)+
+      line(45,209,126,209,C.ochre,2)+line(126,209,199,187,C.ochre,2)+
+      poly([[319,196],[381,196],[381,203],[319,203]],bd,C.gray)+poly([[382,198],[447,219],[447,225],[382,205]],bd,C.gray)+
+      line(318,195,381,195,C.ochre,2)+line(381,195,447,218,C.ochre,2)+
+      poly([[383,194],[390,177],[397,178]],'#dce6e8',C.gray)+poly([[390,177],[395,162],[405,164],[397,179]],C.teal,C.gray)+
+      text(36,250,'Keep both pieces supported. Rasp and dry-fit the cut edge.',16,C.muted);
+    return plate('Cut the checked ticket in four actions','Start with the finished face up and the sheet supported. Score the face paper, snap the core along the score, cut the paper on the back and smooth the edge. Keep hands clear of the blade.',svg,
+      [['Board ordered','½ in UltraLight'],['Board screw ordered','#6 × 1¼ in fine thread']],
+      [['Dry fit','Read the piece label. Verify opening, edge backing, floor clearance and the issued fastening schedule.'],['Check the finish','At a released joint, the head sits just below the face with the paper intact. Check edge and field spacing against the specific detail.']],['Inspection','Check at the piece']);
+  }
+  const plates={'sort-metal':sortMetal,'match-papers':matchPapers,'post-grid':postGrid,'base-fit':baseFit,
+    'raise-release':raiseRelease,'through-rails':throughRails,crossbars,diagonals,'head-access':headAccess,
+    'face-map':faceMap,'edge-backing':edgeBacking,'cut-ticket':cutTicket,'fit-board':fitBoard};
+  const closeout=['tables','walkthrough','open-release','close','support-release','pack'];
+  function render(plan,step){
+    if(plates[step.id])return plates[step.id](plan);
+    if(closeout.includes(step.id))return window.makeCloseoutPlates(plan,H)[step.id]();
+    return '';
+  }
+  window.TaskPlates={render,stepIds:[...Object.keys(plates),...closeout]};
+})();
+</script>
 <script>/* Page routing, illustrated work cards and a device-local checklist. */
 (() => {
   'use strict';
-  const plan = PlanModel.initial();
+  const plan = CrewModel.initial();
   const phases = window.CREW_PHASES;
   const cards = CrewParts.build(plan);
   const allSteps = phases.flatMap(p => p.steps);
@@ -2214,7 +3166,8 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   const sUrl = (p,s) => pUrl(p)+'/'+encodeURIComponent(s.id);
   const cUrl = c => '#/piece/'+encodeURIComponent(c.id);
   const btn = (label,link,primary=false) => `<a class="btn${primary?' primary':''}" href="${esc(link)}">${esc(label)}</a>`;
-  const key = (p,s) => p.id+'/'+s.id;
+  const revisedChecks=new Set(['count-floor','rear-panels','front-pieces','post-grid','tables','pack']);
+  const key = (p,s) => p.id+'/'+s.id+(revisedChecks.has(s.id)?'/revised':'');
   const checkable = phases.flatMap(p=>p.steps.filter(s=>!s.hold).map(s=>key(p,s)));
   const storageKey = 'orama.booth494.guide.R1.checks.1';
   let saved = true, done = new Set();
@@ -2234,7 +3187,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function parseRoute(){
     let a;
-    try { a=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent); }
+    const [path,search='']=location.hash.slice(1).split('?');
+    const view=new URLSearchParams(search).get('view');
+    try { a=path.replace(/^\/?/,'').split('/').filter(Boolean).map(decodeURIComponent); }
     catch { return {name:'missing'}; }
     if(!a.length||a[0]==='overview'&&a.length===1)return {name:'overview'};
     if(['parts','studio','references','materials'].includes(a[0])&&a.length===1)return {name:a[0]};
@@ -2247,7 +3202,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     }
     if(a[0]==='phase' && (a.length===2 || a.length===3)){
       const p=phases.find(p=>p.id===a[1]); if(p&&a.length===2)return {name:'phase',p};
-      const s=p?.steps.find(s=>s.id===a[2]);if(s)return {name:'step',p,s};
+      const s=p?.steps.find(s=>s.id===a[2]);if(s)return {name:'step',p,s,view};
     }
     if(a[0]==='piece'&&a.length===2){
       const c=byId.get(a[1]);if(c){const p=phases.find(x=>x.id===c.phase),s=p?.steps.find(x=>x.id===c.step);return {name:'piece',c,p,s};}
@@ -2272,11 +3227,11 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     return `<section class="panel"><header class="pane-head"><h2>${esc(title)}</h2><div class="pane-controls">${switches}<button type="button" data-enlarge>Enlarge map</button></div></header>
       <div class="plan-stage" id="planStage">${FieldVisual.map(plan,mapOptions)}</div>
       <p class="plan-caption"><span class="legend"><i></i>Wall band</span><span class="legend"><i class="floor"></i>Plywood</span>${!opts.onOverview?'<span class="legend"><i class="focus"></i>Current work</span>':''}<span>Tap a piece for its card.</span></p>
-      ${stats?'<div class="facts"><div><b>20 × 10 ft</b><span>Booth footprint</span></div><div><b>10 runs</b><span>Walls A–J</span></div><div><b>7 stock sheets</b><span>10 floor pieces</span></div><div><b>8 junctions</b><span>7 corners and 1 tee</span></div></div>':''}</section>`;
+      ${stats?'<div class="facts"><div><b>20 × 10 ft</b><span>Booth footprint</span></div><div><b>10 runs</b><span>Walls A–J</span></div><div><b>6 stock sheets</b><span>5 main panels + 1 front strip</span></div><div><b>8 junctions</b><span>7 corners and 1 tee</span></div></div>':''}</section>`;
   }
   function overview(){
     const layers={plan:[],floor:cards.filter(c=>c.category==='Plywood'),frame:cards.filter(c=>['Vertical posts','Through rails','Crossbars','Diagonal braces'].includes(c.category)),corners:cards.filter(c=>c.category==='Wall junctions')};
-    return header('I/ITSEC 2026   /   Orlando','Booth 494','Crew construction guide for the 20 × 10 ft mixed-reality exhibit.',btn('Start field guide',pUrl(phases[0]),true),false)+
+    return header('I/ITSEC 2026   /   Orlando','Booth 494','Crew construction guide for the 20 × 10 ft mixed-reality exhibit.',btn('Start field guide',pUrl(phases[0]),true)+btn('Wall stud layouts','#/phase/walls/rear-fields?view=wall-A'),false)+
     planPane('R1 floor plan',{ids:layers[overviewView].map(c=>c.id),onOverview:overviewView==='plan'}, {tabs:true,stats:true})+
     `<section class="section"><div class="between"><h2>Construction phases</h2><span class="small-text">${phases.length} phases · ${allSteps.length} illustrated steps</span></div><div class="phase-grid">${phases.map((p,i)=>`<a class="phase-tile" href="${pUrl(p)}"><span class="phase-no">${num(i+1)}</span><div><b>${esc(p.title)}</b><small>${p.steps.length} steps</small></div></a>`).join('')}</div></section>
     <section class="section"><h2>Installation details</h2><p>Use the R1 dimensions for layout and identification. The base restraints, retained ballast, overhead connections and erection sequence still need released details before the crew can use them for installation.</p><a class="inline-link" href="#/references">View sources and open details</a></section>`;
@@ -2290,7 +3245,16 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     return crumb([[p.short]])+header('Phase '+num(i+1)+' of '+num(phases.length),p.title,p.summary,btn('Open step 1',sUrl(p,first),true))+
       '<div class="phase-work">'+planPane('Phase map',{ids,phase:p.id})+
       `<section class="section"><div class="between"><h2>Steps</h2><span class="small-text">${p.steps.length} in this phase</span></div><div class="step-list">${p.steps.map((s,j)=>stepRow(p,s,j)).join('')}</div></section></div>`+
-      related(ids,'Pieces and junctions in this phase')+phaseWorkspaceLink(p)+nextPhase(i);
+      (p.id==='walls'?wallDirectory():'')+related(ids,'Pieces and junctions in this phase')+phaseWorkspaceLink(p)+nextPhase(i);
+  }
+  function wallDirectory() {
+    const entries=TrackData.walls.map(w=>{
+      const card=byId.get('wall-'+w.id);
+      const href='#/phase/walls/'+card.step+'?view='+encodeURIComponent(card.id);
+      return `<a class="wall-entry" href="${href}"><strong>${esc(w.id)}</strong><span>${esc(w.label)}<small>${w.studCount} light studs in reference layout</small></span></a>`;
+    }).join('');
+    const total=TrackData.walls.reduce((n,w)=>n+w.studCount,0);
+    return `<section class="wall-directory section"><h2>Stud layouts by wall</h2><p>The earlier layout with separate steel posts has ${total} light studs across A–J. Choose a wall to see each stud position and the distance to the next one. The revised freestanding frame needs its own stud schedule.</p><div class="wall-directory-grid">${entries}</div></section>`;
   }
   function phaseWorkspaceLink(p){
     if(p.id==='receive')return btn('Check order quantities','#/materials');
@@ -2310,14 +3274,40 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function illustration(opts){
     drawingOptions=scope(opts);
+    if (active.name==='step' || active.c && ['Plywood','Walls','Wall junctions'].includes(active.c.category)){
+      const step=opts.step;
+      const options=WallPlates.applies(step)?WallPlates.options(plan,step):[];
+      const requested=active.c?.id||active.view;
+      const selected=options.length?((options.find(o=>o.id===requested)||options[0]).id):active.c?.id;
+      const body=plateBody(step,selected);
+      if (body){
+        drawingOptions.plate=true;
+        drawingOptions.selected=selected;
+        const choose=options.length>1&&active.name==='step'?`<label class="plate-choice">Drawing <select data-plate-select>${options.map(o=>`<option value="${esc(o.id)}"${o.id===selected?' selected':''}>${esc(o.label)}</option>`).join('')}</select></label>`:'';
+        return `<section class="work-plate" data-step-plate="${esc(step.id)}" aria-label="Illustrated step detail"><div class="plate-bar">${choose}<button type="button" data-detail-large>Enlarge drawing</button></div><div data-plate-body>${body}</div></section>`;
+      }
+    }
     return '<div class="detail-drawing">'+FieldVisual.detail(plan,drawingOptions)+'<div class="diagram-tools"><button type="button" data-detail-large>Enlarge diagram</button></div></div>';
+  }
+  function plateBody(step,subject) {
+    if (WallPlates.applies(step)) return WallPlates.render(plan,step,subject);
+    return FloorPlates.render(plan,step,subject) || TaskPlates.render(plan,step,active.p);
   }
   function nextSteps(p,s){
     const i=p.steps.indexOf(s), j=phases.indexOf(p);
     return '<nav class="subnav" aria-label="Step navigation">'+(i?btn('Previous step',sUrl(p,p.steps[i-1])):btn('Phase map',pUrl(p)))+
       (i<p.steps.length-1?btn('Next step',sUrl(p,p.steps[i+1]),true):j<phases.length-1?btn('Next phase',pUrl(phases[j+1]),true):btn('Plan overview','#/overview'))+'</nav>';
   }
-  function mapDisclosure(opts){return '<details class="disclosure"><summary>Locate on the full plan</summary>'+planPane('Work location',opts)+'</details>';}
+  function mapDisclosure(opts){
+    const selected=drawingOptions?.selected;
+    if(!opts.ids?.length)return '<details class="disclosure"><summary>Locate on the full plan</summary><div class="body">The proposed walkway X has no assigned endpoints on the floorplan. Its step drawing shows the concept.</div>'+planPane('Booth layout',{onOverview:true})+'</details>';
+    return '<details class="disclosure"><summary>Locate on the full plan</summary>'+planPane('Work location',locatedSubject(opts,selected))+'</details>';
+  }
+  function locatedSubject(opts,id){
+    if(!byId.has(id))return opts;
+    const ids=id.startsWith('junction-')?[id,...id.slice(9).split('').map(letter=>'wall-'+letter)]:[id];
+    return {...opts,selected:id,ids};
+  }
   function utilityButtons(){return '<div class="actions"><button data-share type="button">Copy link</button><button data-print type="button">Print card</button></div>';}
   function stepPage(p,s){
     const opts={ids:s.items,step:s,phase:p.id},marked=done.has(key(p,s));
@@ -2333,9 +3323,10 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function piecePage(p,s,c){
     const opts={ids:[c.id],selected:c.id,step:s,phase:p.id};
+    const stepLink=sUrl(p,s)+(WallPlates.applies(s)?'?view='+encodeURIComponent(c.id):'');
     const assembly=c.id.startsWith('wall-')?'#/assembly/'+c.id.slice(5):'#/assembly/piece/'+encodeURIComponent(c.id);
     const inspect=c.category==='Tables'?'':btn('Inspect in 3D',assembly);
-    return crumb([['Parts index','#/parts'],[c.category]])+header(c.category,c.label,c.detail,btn('Open installation step',sUrl(p,s),true)+inspect)+
+    return crumb([['Parts index','#/parts'],[c.category]])+header(c.category,c.label,c.detail,btn('Open installation step',stepLink,true)+inspect)+
       `<article class="piece-meta">${illustration(opts)}<dl class="measure-list">${c.measurements.map(m=>`<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join('')}</dl><div class="pad"><h2>Identify and position</h2>${manual(c.instructions)}${checkBox(c.check)}${holdBox(c.hold)}<p class="ref">Source · ${esc(s.source)}</p></div><footer class="stepfoot">${btn('Phase map',pUrl(p))}${utilityButtons()}</footer></article>`+mapDisclosure(opts)+related(s.items.filter(x=>x!==c.id),'Other pieces in this step');
   }
   function searchResults(){
@@ -2351,12 +3342,12 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   }
   function partsPage(){
     return header('R1 inventory','Parts index','Find a sheet, wall, corner or frame member by the label used on the plan.')+
-      `<div class="filters"><label>Find a piece<input id="partSearch" type="search" placeholder="Try S6b, N32 or D–E" value="${esc(query)}"></label><label>Category<select id="partCategory"><option value="">All categories</option>${categoryOrder.map(c=>`<option ${category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div><p id="matchCount" role="status" class="small-text"></p><div id="results"></div>`;
+      `<div class="filters"><label>Find a piece<input id="partSearch" type="search" placeholder="Try S7a, N32 or D–E" value="${esc(query)}"></label><label>Category<select id="partCategory"><option value="">All categories</option>${categoryOrder.map(c=>`<option ${category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div><p id="matchCount" role="status" class="small-text"></p><div id="results"></div>`;
   }
   function references(){
     const holds=phases.flatMap(p=>p.steps.filter(s=>s.hold).map(s=>({p,s})));
     return crumb([['Sources and open details']])+header('Booth 494  /  R1','Sources and open details','Use the crew steps for measured layout and preparation. Physical installation follows the released detail and assembly order for this booth.')+
-      `<article class="instruction"><div class="pad"><h2>Project drawings used in this guide</h2><ul class="source-list"><li><b>Metal-Optimized-Booth-Dimensions, R1.</b> Finished wall bands A–J, face lengths and clear openings.</li><li><b>Booth-494-Plywood-Floor-Blueprint.</b> Seven-sheet floor schedule, orientation and stock identities.</li><li><b>Booth-494-Wall-Rail-and-Base-Fit-Review.</b> Post locations, wall field allowances and proposed overhead geometry.</li><li><b>Booth-494-Wall-Materials-Shopping-List.</b> Light framing, board faces and fastener uses.</li></ul><p>Coordinates are inches from the rear-left booth corner. X runs right, Y runs toward the expo aisle and Z starts at the top of the plywood. The 96 in model height is a planning assumption.</p><h3>External references</h3><ul class="source-list"><li><a href="https://www.clarkdietrich.com/products/prostud-drywall-framing-system" target="_blank" rel="noopener">ClarkDietrich ProSTUD limitations and product information</a></li><li><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.250" target="_blank" rel="noopener">OSHA material handling and storage</a></li><li><a href="https://www.occc.net/Portals/0/Library/docs/Orange%20County%20Convention%20Center%20-%20Event%20Planning%20Guide.pdf" target="_blank" rel="noopener">OCCC Event Planning Guide</a></li></ul></div></article>
+      `<article class="instruction"><div class="pad"><h2>Project drawings used in this guide</h2><ul class="source-list"><li><b>Metal-Optimized-Booth-Dimensions, R1.</b> Finished wall bands A–J, face lengths and clear openings.</li><li><b>Booth-494-Plywood-Floor-Blueprint.</b> Original full-coverage drawing. For this build, use sheets 1–5 and cut a single 96 × 24 in front-right strip from sheet 6. The S7a and S7b map labels share that strip. The front-left strip is omitted.</li><li><b>Booth-494-Wall-Rail-and-Base-Fit-Review.</b> Earlier post-bounded scheme. The measured stud tables and heavy overhead grid use this reference. The current freestanding proposal still needs its own support and connection details.</li><li><b>Booth-494-Wall-Materials-Shopping-List.</b> Light framing, board faces and fastener uses.</li></ul><p>Coordinates are inches from the rear-left booth corner. X runs right, Y runs toward the expo aisle and Z starts at the top of the plywood. The 96 in model height is a planning assumption.</p><h3>External references</h3><ul class="source-list"><li><a href="https://www.usg.com/content/dam/USG/pdpmovedocuments/sheetrock-gypsum-panels-installation-guide-en-J371.pdf" target="_blank" rel="noopener">USG Sheetrock installation guide J371, marking and cutting panels</a></li><li><a href="https://www.clarkdietrich.com/products/prostud-drywall-framing-system" target="_blank" rel="noopener">ClarkDietrich ProSTUD limitations and product information</a></li><li><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.250" target="_blank" rel="noopener">OSHA material handling and storage</a></li><li><a href="https://www.occc.net/Portals/0/Library/docs/Orange%20County%20Convention%20Center%20-%20Event%20Planning%20Guide.pdf" target="_blank" rel="noopener">OCCC Event Planning Guide</a></li></ul></div></article>
       <section class="section"><h2>Steps awaiting a released detail</h2><div class="list-release">${holds.map(({p,s})=>`<details class="disclosure"><summary>${esc(p.short+' · '+s.title)}</summary><div class="body"><p>${esc(s.hold)}</p>${btn('View step',sUrl(p,s))}</div></details>`).join('')}</div></section>`;
   }
   function loadStudio(){
@@ -2379,8 +3370,8 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       case 'parts':markup=partsPage();break;
       case 'references':markup=references();break;
       case 'materials':markup=header('R1 procurement','Order check','Compare your order with the wall-material allowance, then see how the track pieces fit into stock lengths.',btn('View pieces in 3D','#/assembly'))+'<section id="materialsWorkspace" aria-label="Order quantities and stock layout"></section>';break;
-      case 'assembly':markup=header('R1 component model','3D assembly','Inspect the light-steel track, studs, heavy channel and connection interfaces.',btn('Order and stock counts','#/materials')+btn('Edit floor plan','#/studio'))+'<section id="assemblyWorkspace" aria-label="Explorable assembly model"></section>';break;
-      case 'studio':markup=header('Editable project','Floorplan Studio','Studio edits save as a separate project. The crew instructions and component takeoff follow the R1 reference map.',btn('View physical assembly','#/assembly'));break;
+      case 'assembly':markup=header('R1 component model','3D assembly','Inspect the stud and track profiles, the floor panels and the earlier post-and-rail layout. Select a wall to inspect its measured reference layout.',btn('Order and stock counts','#/materials')+btn('Edit floor plan','#/studio'))+'<section id="assemblyWorkspace" aria-label="Explorable assembly model"></section>';break;
+      case 'studio':markup=header('Editable project','Floorplan Studio','The editor opens the original R1 plan with its full floor and earlier overhead grid. The crew guide shows the revised six-sheet floor. Studio edits save as a separate project.',btn('View physical assembly','#/assembly'));break;
       default:markup=header('Page unavailable','Guide link not found','Choose a phase or search the parts index.',btn('Open overview','#/overview',true));
     }
     $('screen').innerHTML=markup;
@@ -2399,7 +3390,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const title=detail?(active.c?.label||active.s?.title||'Step diagram'):'Booth 494 · Plan detail';
     dialog.setAttribute('aria-label',title);dialog.querySelector('header strong').textContent=title;
     dialog.querySelector('p').textContent=detail?'Zoom to read the diagram. Scroll to see its edges.':'Zoom to read dimensions. Tap a piece to open its instructions.';
-    zoom=1;$('bigMap').innerHTML=detail?FieldVisual.detail(plan,drawingOptions):FieldVisual.map(plan,mapOptions);
+    const rich=Boolean(detail&&drawingOptions.plate);
+    $('bigMap').classList.toggle('plate-large',rich);
+    zoom=1;$('bigMap').innerHTML=rich?plateBody(drawingOptions.step,drawingOptions.selected):detail?FieldVisual.detail(plan,drawingOptions):FieldVisual.map(plan,mapOptions);
     setZoom(0);dialog.showModal();dialog.querySelector('.mapScroll').scrollTo(0,0);
   }
   async function share(){
@@ -2407,6 +3400,17 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     try {await navigator.clipboard.writeText(location.href);notice('Link copied.');}
     catch {window.prompt('Copy this guide link',location.href);}
   }
+  document.addEventListener('change',e=>{
+    if(!e.target.matches('select[data-plate-select]') || active.name!=='step') return;
+    const selected=e.target.value;
+    if(!WallPlates.options(plan,active.s).some(o=>o.id===selected))return;
+    const next=sUrl(active.p,active.s)+'?view='+encodeURIComponent(selected);
+    try {history.replaceState(history.state,'',next);} catch {location.hash=next;return;}
+    active.view=selected;
+    drawingOptions.selected=selected;
+    document.querySelector('[data-plate-body]').innerHTML=plateBody(active.s,selected);
+    if(mapOptions){mapOptions=locatedSubject({...mapOptions,selected:null,ids:active.s.items},selected);$('planStage').innerHTML=FieldVisual.map(plan,mapOptions);}
+  });
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('[data-piece],[data-view],[data-done],[data-share],[data-enlarge],[data-detail-large],[data-print]');
     if(!t)return;
