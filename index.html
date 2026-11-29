@@ -10,6 +10,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
 #studioShell{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden}#studio{border:0;width:100%;height:78dvh;min-height:550px;display:block}body.studio-mode .shell{grid-template-columns:minmax(0,1fr)}body.studio-mode .rail{display:none}body.studio-mode main{padding:15px}body.studio-mode .hero h1{font-size:1.8rem}body.studio-mode .hero{margin:0 0 12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#143b3a;color:#fff;border-radius:6px;z-index:30;max-width:95vw}.toast[hidden],[hidden]{display:none!important}dialog{width:min(1450px,97vw);max-width:97vw;border:1px solid #a8b9ae;border-radius:9px;padding:0;color:var(--ink);overflow:hidden}dialog::backdrop{background:#132b32a8}dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 15px;border-bottom:1px solid var(--line)}dialog header div{display:flex;gap:5px}dialog p{margin:0;padding:8px 15px;font-size:.86rem;color:var(--mut)}.mapScroll{overflow:auto;max-height:73dvh}.mapScroll svg{width:100%;display:block}.mapScroll #bigMap{min-width:100%}.empty{padding:15px;color:var(--mut)}
 @media(min-width:1500px){main{padding-inline:60px}.plan-stage svg{max-height:510px}}
 .diagram-tools{display:flex;justify-content:flex-end;margin-top:7px}.diagram-tools button{font-size:.83rem;min-height:38px}.list-release .disclosure{margin:0}
+.assembly-mode .shell{grid-template-columns:minmax(0,1fr)}.assembly-mode .rail{display:none}.assembly-mode main{padding:clamp(12px,2vw,28px) clamp(12px,3vw,42px) 36px}.assembly-mode .hero{margin-bottom:14px}.assembly-mode .hero h1{font-size:clamp(1.9rem,3vw,3rem)}
+.assembly-mode .mobile-nav{display:none}
+@media(max-width:550px){header.mast{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between}.mast .global{flex-wrap:wrap;justify-content:flex-start}.mast .global a{min-height:39px;align-items:center}.assembly-mode .hero-row{gap:4px}.assembly-mode .hero p{margin-top:4px}}
 @media print{.diagram-tools{display:none}}
 @media(min-width:1250px){.phase-work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.85fr);align-items:start;gap:18px}.phase-work>.section{margin-top:15px}.phase-work .step-link{flex-wrap:wrap;gap:6px 10px}.phase-work .step-link div{flex:1;min-width:120px}.phase-work .step-link .right{margin-left:39px}}
 @media(max-width:1050px){.shell{grid-template-columns:205px minmax(0,1fr)}main{padding-inline:22px}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -17,13 +20,36 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
 @media(max-width:480px){.hero h1{font-size:2.35rem}.phase-grid{grid-template-columns:1fr}.phase-tile{min-height:0}.phase-tile>div:last-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.phase-tile small{margin:0}.part-list{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.step-link .right{font-size:.68rem}.pane-controls{gap:4px}.tabs button{font-size:.76rem;padding:4px 6px}.plan-caption{gap:3px 9px}.detail-drawing{padding:4px}.measure-list{grid-template-columns:1fr 1fr}.mast .global a{padding:8px 6px}.pane-head{align-items:flex-start}.section{margin-top:21px}}
 @media(max-width:370px){.mast{flex-wrap:wrap;gap:2px 8px;padding-block:5px}.global{flex-wrap:wrap;justify-content:flex-end}.brand{font-size:.85rem}.brand svg{width:23px;height:23px}.global a{font-size:.77rem}.global svg{display:none}.filters select{width:100%}.measure-list{grid-template-columns:1fr}}
 @media print{.mast,.rail,.mobile-nav,.crumb,.actions,.pane-controls,.subnav,.filters,.stepfoot,.phase-grid,.toast,.skip,dialog,.btn,.section.shareable{display:none!important}.shell,main{display:block;margin:0;padding:0;background:white}.panel,.piece-meta,.instruction{break-inside:auto}.detail-drawing,.plan-stage,.check,.hold-box{break-inside:avoid}body{background:white}body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.section{margin-top:10px}.plan-stage svg,.detail-drawing svg{max-height:240px}.hero h1{font-size:24pt}.chips a{color:#15353b}.phase-tile{min-height:0}}
+
+.av-root{color:#193e44;background:#fff;border:1px solid #c9d8d0;border-radius:10px;min-width:0;overflow:hidden}
+.av-filters{display:flex;flex-wrap:wrap;gap:12px;padding:14px 18px;border-bottom:1px solid #d4e0d8;background:#f8faf7}.av-filters label,.av-inspector label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:#405952}
+.av-root select{max-width:100%;min-height:39px;font:inherit;font-weight:500;color:#183e42;padding:7px 9px;border-radius:5px;border:1px solid #b5c9c0;background:white}.av-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 18px;background:white}.av-title h2,.av-inspector h3{margin:0;letter-spacing:-.025em}.av-eyebrow{color:#57736c;font:600 .72rem/1.4 var(--mono,monospace);text-transform:uppercase;letter-spacing:.09em}.av-badge{font-size:.84rem;color:#45635b;white-space:nowrap}.av-stage{height:clamp(280px,56vh,610px);min-width:0;position:relative;overflow:hidden;background:#f5f6f2;border-block:1px solid #dae4de}.av-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.av-stage canvas:active{cursor:grabbing}.av-touch{position:absolute;pointer-events:none;right:10px;bottom:8px;font-size:.76rem;color:#4d6863;background:#f4f7f3e8;padding:3px 5px;border-radius:4px}
+.av-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:9px 16px;background:#fff}.av-toolbar>div{display:flex;gap:4px}.av-toolbar button{min-width:38px;min-height:37px;font:600 .91rem/1.1 system-ui;padding:6px 10px}.av-toolbar>label,.av-layers>label{display:inline-flex;align-items:center;gap:5px;font-size:.9rem}.av-root input[type=checkbox]{min-height:0;width:16px;height:16px;accent-color:#166658;cursor:pointer}.av-root summary{cursor:pointer;font-weight:600;font-size:.93rem;padding:10px 16px}.av-layer-box,.av-source{border-top:1px solid #d7e0d9;background:#f7f9f7}.av-layers{display:flex;flex-wrap:wrap;gap:10px 20px;padding:3px 16px 14px}.av-swatch{width:10px;height:10px;border-radius:2px}.av-inspector{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid #d7e0d9}.av-inspector>div{min-width:0;padding:16px 18px}.av-inspector>div+div{border-left:1px solid #d7e0d9;background:#fafbf8}.av-inspector article h3{margin:12px 0 5px}.av-inspector dl{margin:9px 0}.av-inspector dl div{display:grid;grid-template-columns:minmax(98px,.85fr) minmax(0,1.2fr);gap:6px;padding:5px 0;border-top:1px solid #e0e7e1;font-size:.87rem}.av-inspector dt{color:#506962}.av-inspector dd{font-weight:650;margin:0;overflow-wrap:anywhere}.av-inspector p,.av-source p{line-height:1.45;font-size:.91rem;color:#465f59}.av-inspector p{margin:9px 0 0}.av-source p{margin:0;padding:0 16px 11px}.av-root [hidden]{display:none!important}
+@media(max-width:760px){.av-filters{gap:7px 8px;padding:9px}.av-filters label{flex:1 1 125px;min-width:0}.av-title{padding:10px}.av-title h2{font-size:1.17rem}.av-title .av-badge{font-size:.75rem}.av-stage{height:clamp(260px,44vh,380px)}.av-toolbar{padding:6px;gap:4px 8px}.av-toolbar button{padding:5px;min-width:31px}.av-toolbar select{font-size:.82rem;max-width:110px}.av-toolbar>label{font-size:.83rem}.av-inspector{grid-template-columns:minmax(0,1fr)}.av-inspector>div{padding:12px}.av-inspector>div+div{border-left:0;border-top:1px solid #d7e0d9}.av-touch{font-size:.7rem;right:3px;bottom:3px}.av-inspector dl div{grid-template-columns:minmax(88px,.85fr) minmax(0,1.2fr)}}
+@media print{.av-filters,.av-toolbar,.av-layer-box,.av-touch{display:none!important}.av-stage{height:250px}}
+
+.om-root{--om-line:#cbdad4;--om-sub:#435f5a;color:#173d37}
+.om-shortage{border-left:4px solid #b44d26;background:#fff1e3;padding:.65rem .85rem;margin:1rem 0}.om-shortage strong{display:block}.om-shortage p{margin:.25rem 0}.om-prov{display:block;line-height:1.25;margin-top:.3rem}.om-reset{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}.om-reset button{font-size:.8rem;min-height:34px;padding:.25rem .55rem;width:auto}.om-order-table .om-entry{min-width:8rem}
+.om-root *{box-sizing:border-box}.om-root h2,.om-root h3{margin:0 0 .45rem}.om-root h2{font-size:clamp(1.35rem,3vw,1.85rem)}.om-root p{margin:.65rem 0;line-height:1.5;max-width:86ch}.om-root small{color:var(--om-sub);font-size:.83rem;line-height:1.4}.om-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.om-tabs button,.om-selectors label{cursor:pointer;font:inherit;padding:.55rem .78rem;min-height:42px;border:1px solid var(--om-line);border-radius:6px;color:#254e44;background:#fff}.om-tabs button[aria-pressed=true]{background:#184f43;color:#fff;border-color:#184f43}
+.om-panel{background:#fff;border:1px solid var(--om-line);border-radius:10px;padding:clamp(.85rem,2.5vw,1.55rem);min-width:0}
+.om-tally{display:flex;flex-direction:column;gap:.18rem;background:#ebf4ee;border-left:3px solid #5d8b71;padding:.63rem .75rem;margin:1rem 0}.om-tally b{font-size:.95rem}
+.om-group{border:1px solid var(--om-line);border-radius:7px;margin:1rem 0;background:#fff;overflow:hidden}.om-group summary{display:list-item;font-weight:650;cursor:pointer;padding:.8rem .85rem;background:#f6f8f4}.om-group summary small{float:right;font-weight:500}.om-group[open]>summary{border-bottom:1px solid var(--om-line)}.om-root .om-source{font-size:.85rem;color:var(--om-sub);line-height:1.5}.om-group>.om-source{padding:0 .8rem}.om-pad{padding:0 .8rem .8rem}
+.om-root table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.4;text-align:left}.om-root td,.om-root th{vertical-align:top;border-top:1px solid var(--om-line);padding:.55rem .65rem}.om-root th{font-weight:650}.om-root thead{color:#466760;font-size:.82rem;background:#f7f9f7}.om-order-table th small,.om-qty small{display:block;font-weight:400;margin:.2rem 0}.om-order-table th a{font-size:.8rem;font-weight:500;white-space:nowrap}.om-order-table th:first-child{width:62%}.om-order-table .om-entry{width:7rem}.om-input-label{display:none}.om-entry label{display:block}.om-qty b{font-size:1rem}
+.om-entry input,.om-est-fields input,.om-est-fields select{font:inherit;color:inherit;border:1px solid #91a69f;border-radius:4px;padding:.38rem .45rem;background:white;min-height:41px}.om-entry input{width:5.1rem}.om-entry input[aria-invalid=true]{border-color:#aa492e}.om-balance{display:block;font-size:.8rem;font-weight:600;line-height:1.25;margin-top:.3rem;color:#56675f}.om-balance[data-state=short],.om-balance[data-state=invalid]{color:#9b3f23}.om-balance[data-state=match]{color:#23653f}
+.om-selectors{display:flex;gap:.55rem;flex-wrap:wrap;border:0;padding:0;margin:1rem 0}.om-selectors legend{font-weight:600;margin-bottom:.3rem}.om-selectors label{display:flex;gap:.45rem;align-items:center}.om-selectors input{min-height:unset;margin:0;width:auto;accent-color:#1d604c}.om-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:.8rem 0;border:1px solid var(--om-line);border-radius:5px;overflow:hidden}.om-stats div{padding:.55rem .65rem;border-right:1px solid var(--om-line);background:#f4f8f4}.om-stats div:last-child{border:0}.om-stats dt{line-height:1.25;font-size:.79rem;color:var(--om-sub)}.om-stats dd{margin:.18rem 0 0;font-weight:650}.om-stock ul{padding:0;margin:0;list-style:none}.om-stock li{margin:0}.om-wrap{overflow-x:auto}.om-schedule small{display:block}
+.om-estimator{margin:1.1rem 0;background:#f4f8f5;border:1px solid var(--om-line);border-radius:7px;padding:.85rem}.om-est-fields{display:flex;flex-wrap:wrap;gap:.65rem}.om-est-fields label{display:grid;gap:.15rem;font-size:.88rem;font-weight:600;min-width:6rem}.om-est-fields input,.om-est-fields select{font-size:1rem;min-width:0;max-width:12rem}.om-est-fields input{width:8rem}.om-estimator output{display:block;font-weight:650;margin:.8rem 0 .35rem}.om-interfaces{display:grid;gap:.7rem}.om-interfaces div{border-left:3px solid #b99765;padding:.35rem .75rem}.om-interfaces dt{font-weight:650}.om-interfaces dd{margin:.1rem 0}
+@media(max-width:710px){.om-order-table .om-entry{width:5.5rem}.om-entry input{width:4.45rem}.om-root td,.om-root th{padding:.5rem .4rem}.om-order-table th:first-child{width:auto}.om-stats{grid-template-columns:repeat(2,1fr)}.om-stats div:nth-child(even){border-right:0}.om-stats div:nth-child(n+3){border-top:1px solid var(--om-line)}}
+@media(max-width:540px){.om-root small{font-size:.8rem}.om-order-table,.om-order-table tbody{display:block}.om-order-table thead{display:none}.om-order-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem .55rem;border-top:1px solid var(--om-line);padding:.65rem}.om-order-table tbody td,.om-order-table tbody th{border:0;padding:0;width:auto}.om-order-table th:first-child{grid-column:1/-1}.om-input-label,.om-qty::before{display:block;color:var(--om-sub);font-size:.77rem;font-weight:600}.om-qty::before{content:"Plan allowance"}.om-order-table .om-entry{width:auto}.om-entry input{width:100%;max-width:8rem}.om-root .om-schedule,.om-root .om-stock{font-size:.84rem}.om-root .om-schedule thead,.om-root .om-stock thead{font-size:.74rem}.om-est-fields input{max-width:7rem}.om-tabs{gap:.25rem}.om-tabs button{font-size:.88rem;padding:.4rem .52rem}.om-group summary small{float:none;margin-left:.5rem}.om-panel{padding:.7rem}.om-selectors label{min-height:38px;padding:.4rem .52rem}}
+@media print{.om-tabs,.om-selectors,.om-entry input{display:none}.om-root .om-panel{border:0;padding:0}.om-group{break-inside:auto}.om-root tr,.om-interfaces div{break-inside:avoid}}
+@media(max-width:540px){.om-order-table .om-entry{min-width:0}.om-prov{overflow-wrap:anywhere}}
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">Skip to guide</a>
 <header class="mast">
   <a class="brand" href="#/overview" aria-label="Orama field guide overview"><svg viewBox="0 0 39 39" aria-hidden="true"><rect x="1" y="1" width="37" height="37" rx="5" fill="#d5ece0"/><path d="M9 28V10h21m-18 9h11v9m-2-13h8v7" fill="none" stroke="#193b3e" stroke-width="3.3"/></svg><span>ORAMA</span></a>
   <span class="mast-name">Field guide</span>
-  <nav class="global" aria-label="Site"><a href="#/overview" data-top="guide">Guide</a><a href="#/parts" data-top="parts">Parts index</a><a href="#/studio" data-top="studio" id="openStudio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6zM3 6l7 4 7-4m-7 4v8"/></svg><span>3D studio</span></a></nav>
+  <nav class="global" aria-label="Site"><a href="#/overview" data-top="guide">Guide</a><a href="#/parts" data-top="parts">Parts index</a><a href="#/materials" data-top="materials">Order check</a><a href="#/assembly" data-top="assembly" id="openAssembly"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6zM3 6l7 4 7-4m-7 4v8"/></svg><span>3D assembly</span></a></nav>
 </header>
 <div class="shell">
 <aside class="rail" aria-label="Guide navigation"><div class="rail-inner">
@@ -1302,6 +1328,871 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   window.FieldVisual={map,detail,junctions};
 })();
 </script>
+<script>/* R1 light partition framing. Inches measured from the booth's rear-left corner.
+   These are available envelopes and reference stations, not fabrication lengths. */
+(() => {
+  'use strict';
+  const stockLength = 120;
+  const plannedStockAllowance = 18;
+  // Inventory nesting assumption only. Field dimensions and tool loss are both job-specific.
+  const lossPerPiece = 1 / 8;
+  const postWidth = 1 + 5 / 8;
+  const halfPost = postWidth / 2;
+  const postXs = [1.5, 100.5, 148.5, 238.5];
+  const postYs = [1.5, 40.5, 79.5, 118.5];
+  const posts = [];
+  postYs.forEach((y, row) => postXs.forEach((x, col) => {
+    if (row !== 3 || col >= 2) posts.push({id:'N'+(row+1)+(col+1), x, y});
+  }));
+  const nodes = Object.fromEntries(posts.map(post => [post.id, [post.x,post.y]]));
+  const stations = {
+    ...nodes,
+    'C-tip':[54,40.5], 'H-tip':[144,40.5], 'J-tip':[192,79.5]
+  };
+
+  // In the fit review's page 5 table, each wall's local 16-inch layout uses
+  // a distinct grid origin. The solid post interrupts that grid at nodes.
+  const schedule = [
+    ['A','Rear wall','x',0,['N11','N12','N13','N14'],20],
+    ['B','Left return','y',0,['N11','N21','N31'],8],
+    ['C','Middle-left wall','x',54,['C-tip','N22'],4],
+    ['D','Inner return','y',39,['N22','N32'],4],
+    ['E','Wall behind tables','x',0,['N31','N32','N33'],13],
+    ['F','Table-side return','y',78,['N33','N43'],4],
+    ['G','Front-right wall','x',147,['N43','N44'],7],
+    ['H','Middle-right wall','x',144,['H-tip','N23','N24'],7],
+    ['I','Right return','y',39,['N24','N34'],4],
+    ['J','Lower-right wall','x',192,['J-tip','N34'],4]
+  ];
+  const fields = [];
+  function makeField(wall, axis, zero, from, to, index) {
+    const dim = axis === 'x' ? 0 : 1;
+    const a = stations[from].slice(), b = stations[to].slice();
+    if (nodes[from]) a[dim] += halfPost;
+    if (nodes[to]) b[dim] -= halfPost;
+    const nose = wall === 'H' && index === 0;
+    const freeTip = !nodes[from] || !nodes[to];
+    const stud = (point,kind,at) => ({x:point[0],y:point[1],kind,at});
+    const studs = [];
+    if (!nose) {
+      // End webs at a free tip are shown on the envelope for reference only.
+      // The tip cap and actual steel termination require a finished detail.
+      studs.push(stud(a,'end',nodes[from]?'post face':'free-tip envelope'));
+      for (let v=zero+16; v<b[dim]; v+=16) {
+        if (v<=a[dim]) continue;
+        const point=a.slice(); point[dim]=v;
+        studs.push(stud(point,'intermediate','16 in layout'));
+      }
+      studs.push(stud(b,'end',nodes[to]?'post face':'free-tip envelope'));
+    }
+    return {id:wall+(index+1),wall,axis,from,to,a,b,length:b[dim]-a[dim],
+      freeTip,nose,studs,postContacts:Number(Boolean(nodes[from]))+Number(Boolean(nodes[to]))};
+  }
+  const walls=schedule.map(([id,label,axis,zero,limits,studCount])=>{
+    const members=limits.slice(1).map((end,index)=>makeField(id,axis,zero,limits[index],end,index));
+    fields.push(...members);
+    return {id,label,axis,gridOrigin:zero,fields:members,studCount,
+      floorCount:members.length,headCount:members.length,ordinaryCount:members.filter(f=>!f.nose).length,
+      envelope:members.reduce((sum,f)=>sum+f.length,0)};
+  });
+  function piecesForLayer(layer, split) {
+    const pieces=[];
+    for (const f of fields) {
+      const divided = split && (f.id==='A1' || f.id==='E1');
+      const points = divided ? [f.a, [80,f.a[1]], f.b] : [f.a,f.b];
+      for(let i=0;i+1<points.length;i++) {
+        const a=points[i], b=points[i+1];
+        const part=divided?(i===0?'a':'b'):'';
+        pieces.push({id:f.id+part+'-'+layer,field:f.id,wall:f.wall,layer,part,
+          label:f.id+part,from:divided&&i===1?'X80':f.from,to:divided&&i===0?'X80':f.to,
+          a:a.slice(),b:b.slice(),length:Math.hypot(b[0]-a[0],b[1]-a[1]),nose:f.nose,
+          provisional:f.freeTip,freeTip:f.freeTip,split:divided});
+      }
+    }
+    return pieces;
+  }
+  // Keep lower and upper stock separate so both cutting lists can use the same
+  // pattern. Order by length; preserve the A–J ordering within equal lengths.
+  function pack(pieces,layer,offset) {
+    const sticks=[];
+    const sorted=pieces.slice().sort((a,b)=>b.length-a.length);
+    for(const p of sorted) {
+      const allowance = p.length+lossPerPiece;
+      let stick=sticks.find(row=>row.remainder>=allowance);
+      if(!stick) {
+        const n=sticks.length+1;
+        stick={id:offset+n,label:(layer==='floor'?'F':'H')+String(n).padStart(2,'0'),
+          layer,pieces:[],used:0,pieceLength:0,loss:0,remainder:stockLength};
+        sticks.push(stick);
+      }
+      p.stick=stick.id;p.stickLabel=stick.label;
+      p.stockStart=stick.used;p.stockEnd=stick.used+p.length;
+      stick.pieces.push(p);stick.pieceLength+=p.length;stick.loss+=lossPerPiece;
+      stick.used+=allowance;stick.remainder-=allowance;
+    }
+    return sticks;
+  }
+  function stockPlan(transport) {
+    const floors=piecesForLayer('floor',transport), heads=piecesForLayer('head',transport);
+    const floorOnlySticks=pack(floors,'floor',0),headOnlySticks=pack(heads,'head',floorOnlySticks.length);
+    const sticks=floorOnlySticks.concat(headOnlySticks),pieces=floors.concat(heads);
+    return {id:transport?'transport':'standard',sticks,pieces,stockCount:sticks.length,pieceCount:pieces.length,
+      floorOnlySticks,headOnlySticks,floorOnlyCount:floorOnlySticks.length,headOnlyCount:headOnlySticks.length,
+      stockLength,kerf:lossPerPiece,reserve:plannedStockAllowance-sticks.length,studCount:transport?77:75,
+      frameSplices:transport?2:0,trackSplices:transport?4:0,
+      layerEnvelope:floors.reduce((sum,p)=>sum+p.length,0)};
+  }
+  function inches(value) {
+    if (!Number.isFinite(value)) return '';
+    let units=Math.round(Math.abs(value)*16);
+    const whole=Math.floor(units/16);let numerator=units%16,denominator=16;
+    while(numerator>0&&numerator%2===0){numerator/=2;denominator/=2;}
+    const digits=numerator?(whole?whole+' ':'')+numerator+'/'+denominator:String(whole);
+    return (value<0?'-':'')+digits+' in';
+  }
+  const stockPlans={standard:stockPlan(false),transport:stockPlan(true)};
+  window.TrackData={fields,walls,posts,stockPlans,inches,postWidth,stockLength,
+    kerf:lossPerPiece,stockAllowance:plannedStockAllowance,
+    profile:{family:'162PDT125-18',web:1.625,leg:1.25,steel:0.019,studFlange:1.25},
+    sources:{
+      geometry:'Booth-494-Wall-Rail-and-Base-Fit-Review, pp. 2–5: wall stations, 14 ordinary fields, H nose and transport option.',
+      purchasing:'Booth-494-Wall-Materials-Shopping-List, pp. 1–2: 18 ten-foot ProTRAK sticks for both levels, 85 light studs, later half-inch board plan.',
+      profile:'https://images.thdstatic.com/catalog/pdfImages/7c/7cb86a5e-d860-43c5-9c78-08d14f2c0a43.pdf'
+    }};
+})();
+</script>
+<script>/* Offline component viewer. Model in inches; orthographic depth-buffered picking. */
+(() => {
+  'use strict';
+  const UP=[0,0,1], X=[1,0,0], Y=[0,1,0], HALF=.8125;
+  const LAYERS={floor:'Plywood',bottom:'Floor tracks',head:'Head tracks',stud:'Light studs',post:'Heavy posts',overhead:'Overhead frame',fastener:'Sample screws'};
+  const COLORS={floor:'#c2aa82',bottom:'#168479',head:'#5b9ca9',stud:'#9aabb6',post:'#344e62',rail:'#456c7c',crosspiece:'#678b9b',diagonal:'#b07d4d',fastener:'#bc5c26',nose:'#bd8c46'};
+  const add=(a,b)=>a.map((v,i)=>v+b[i]);
+  const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+  const scale=(a,k)=>a.map(v=>v*k);
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit=a=>scale(a,1/(Math.hypot(...a)||1));
+  const xyz=(a,z)=>[a[0],a[1],z];
+  const fmt=n=>Number(n.toFixed(4)).toString();
+  const labelZ=(a,b)=>fmt(a)+'–'+fmt(b)+' in';
+  const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const vector=(a,b)=>unit(sub(b,a));
+  const profileNote='Open profiles show the web, flanges and return lips. Post openings follow the proposed face schedule. Unspecified member roll, slot starts, bend radii and shop tolerances are schematic.';
+  const holdPost='The source allocates this interface. The post shoe, restraint, field-end clip and temporary support detail still need release.';
+  const holdHead='The through-rail seat, crossbar fitting, multiway clearances and bolt access require the released head-joint drawing.';
+  const layerForRole=role=>role==='post'?'post':'overhead';
+  const rot=[['0','Isometric'],['front','Elevation'],['top','Plan']];
+  const jointNodes={AB:'N11',BE:'N31',CD:'N22',DE:'N32',EF:'N33',FG:'N43',HI:'N24',IJ:'N34'};
+  function createPiece(id,label,layer,color,info,move=[0,0,0]){
+    return {id,label,layer,color,info,move,faces:[]};
+  }
+  function quad(piece,...vertices){piece.faces.push(vertices);}
+  function box(piece,center,axisA,axisB,axisC,halfA,halfB,halfC){
+    const axes=[scale(axisA,halfA),scale(axisB,halfB),scale(axisC,halfC)];
+    const corners=Array.from({length:8},(_,i)=>axes.reduce((p,axis,j)=>add(p,scale(axis,(i&(1<<j))?1:-1)),center));
+    for(const order of [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]])quad(piece,...order.map(i=>corners[i]));
+  }
+  // Folded constant cross-section. Each strip is one planar sheet with a real open throat.
+  function channel(piece,start,end,widthAxis,openAxis,width,depth,lip,thickness,slots=false){
+    const w=width/2;
+    const outline=[[-w,depth],[-w,0],[w,0],[w,depth]];
+    if(lip){outline.unshift([-w+lip,depth]);outline.push([w-lip,depth]);}
+    const length=Math.hypot(...sub(end,start)),along=vector(start,end),mid=scale(add(start,end),.5);
+    for(let i=1;i<outline.length;i++){
+      const [u,v]=outline[i-1],[a,b]=outline[i],across=unit(add(scale(widthAxis,a-u),scale(openAxis,b-v)));
+      const c=add(mid,add(scale(widthAxis,(u+a)/2),scale(openAxis,(v+b)/2)));
+      if(slots && v===0 && b===0){
+        // Window width is schematic; source specifies slot length and pitch.
+        const halfSlot=.27, halfLength=1.125/2;
+        for(const sign of [-1,1]){
+          const widthSide=width/2-halfSlot;
+          box(piece,add(c,scale(widthAxis,sign*(halfSlot+widthSide/2))),along,widthAxis,openAxis,length/2,widthSide/2,thickness/2);
+        }
+        let cursor=start[2];
+        for(let center=1+2*Math.floor((start[2]-1-halfLength)/2);center-halfLength<end[2];center+=2){
+          const from=Math.max(start[2],center-halfLength),to=Math.min(end[2],center+halfLength);
+          if(to<=cursor||from>=end[2])continue;
+          if(from>cursor)box(piece,[c[0],c[1],(cursor+from)/2],UP,widthAxis,openAxis,(from-cursor)/2,halfSlot,thickness/2);
+          cursor=Math.max(cursor,to);
+        }
+        if(cursor<end[2])box(piece,[c[0],c[1],(cursor+end[2])/2],UP,widthAxis,openAxis,(end[2]-cursor)/2,halfSlot,thickness/2);
+      }else box(piece,c,along,across,unit(cross(along,across)),length/2,Math.hypot(a-u,b-v)/2,thickness/2);
+    }
+  }
+  function trackMesh(piece,a,b,z,top=false){
+    const along=unit(sub(xyz(b,0),xyz(a,0))),perp=unit(cross(UP,along));
+    channel(piece,xyz(a,z),xyz(b,z),perp,top?[0,0,-1]:UP,1.625,1.25,0,.019);
+  }
+  function studMesh(piece,x,y,along,z1,z2){
+    const width=unit(cross(UP,along));
+    // Web is centered across the track width. Flanges return along the wall.
+    channel(piece,[x,y,z1],[x,y,z2],width,along,1.60,1.24,.18,.019);
+  }
+  function mouth(node){
+    if(['N11','N22','N24','N33'].includes(node))return {open:[0,-1,0],label:'rear (−Y)'};
+    if(['N31','N32','N34','N43'].includes(node))return {open:Y,label:'front (+Y)'};
+    if(node==='N21')return {open:X,label:'right (+X)'};
+    return {open:Y,label:'±Y to resolve; +Y shown'};
+  }
+  function heavyMesh(piece,a,b,node,slots){
+    const along=vector(a,b);
+    const upright=Math.abs(along[2])>.98;
+    const open=upright?mouth(node).open:UP, width=upright?unit(cross(open,UP)):unit(cross(UP,along));
+    channel(piece,sub(a,scale(open,HALF)),sub(b,scale(open,HALF)),width,open,1.625,1.625,.28,.105,slots&&upright);
+  }
+  function screwMesh(piece,p,axis,length){
+    const dir=unit(axis),side=unit(cross(dir,Math.abs(dir[2])>.9?Y:UP)),other=unit(cross(dir,side));
+    function ring(depth,r){
+      return Array.from({length:12},(_,i)=>add(add(p,scale(dir,depth)),add(scale(side,r*Math.cos(i*Math.PI/6)),scale(other,r*Math.sin(i*Math.PI/6)))));
+    }
+    const shaft=.072;
+    const stations=[[-.065,.11],[-.045,.145],[0,.145],[.008,shaft],[length-.1,shaft],[length,.001]];
+    for(let k=1;k<stations.length;k++){
+      const a=ring(...stations[k-1]),b=ring(...stations[k]);
+      for(let i=0;i<a.length;i++){const n=(i+1)%a.length;quad(piece,a[i],a[n],b[n],b[i]);}
+    }
+    const head=ring(...stations[0]);
+    for(let i=1;i<head.length-1;i++)quad(piece,head[0],head[i],head[i+1]);
+  }
+  // Clip a member axis to a detail box before meshing. Open cut ends identify a section view.
+  function clip(a,b,lo,hi){
+    let enter=0,leave=1;const d=sub(b,a);
+    for(let i=0;i<3;i++){
+      if(Math.abs(d[i])<1e-8){if(a[i]<lo[i]||a[i]>hi[i])return null;continue;}
+      const t0=(lo[i]-a[i])/d[i],t1=(hi[i]-a[i])/d[i];
+      enter=Math.max(enter,Math.min(t0,t1));leave=Math.min(leave,Math.max(t0,t1));if(enter>=leave)return null;
+    }
+    return [add(a,scale(d,enter)),add(a,scale(d,leave))];
+  }
+  function station(s){return 'X '+fmt(s[0])+', Y '+fmt(s[1])+' in';}
+  function fieldEndpoints(field){return field.from+' to '+field.to;}
+  function boxForSheet(sheet){
+    return [[sheet.x-sheet.width/2,sheet.y-sheet.depth/2,-sheet.height],[sheet.x+sheet.width/2,sheet.y+sheet.depth/2,0]];
+  }
+  function intersectBox(a,b,lo,hi){
+    const l=a.map((v,i)=>Math.max(v,lo[i])),h=b.map((v,i)=>Math.min(v,hi[i]));
+    return h.every((v,i)=>v-l[i]>.001)?[l,h]:null;
+  }
+  function board(piece,lo,hi){
+    const d=scale(sub(hi,lo),.5);box(piece,scale(add(lo,hi),.5),X,Y,UP,...d);
+  }
+  function buildAssembly(plan,T,state){
+    const pieces=[],regionLo=[-1,-1,-1],regionHi=[241,121,98];
+    const isJoint=state.mode==='joint',isWall=state.mode==='wall',inside=state.level==='head';
+    if(state.mode==='bench')return buildBench(state.scope);
+    const transportJoint=state.scope==='splice-A'||state.scope==='splice-E';
+    const node=transportJoint?{x:80,y:state.scope==='splice-A'?1.5:79.5}:T.posts.find(p=>p.id===state.scope),wall=T.walls.find(w=>w.id===state.scope);
+    const runFields=isWall?wall.fields:T.fields;
+    if(isWall){
+      const x=runFields.flatMap(f=>[f.a[0],f.b[0]]),y=runFields.flatMap(f=>[f.a[1],f.b[1]]);
+      regionLo[0]=Math.min(...x)-2;regionHi[0]=Math.max(...x)+2;
+      regionLo[1]=Math.min(...y)-2;regionHi[1]=Math.max(...y)+2;
+    }
+    if(isJoint){
+      const radius=12;
+      regionLo.splice(0,3,node.x-radius,node.y-radius,inside?85:-1);
+      regionHi.splice(0,3,node.x+radius,node.y+radius,inside?97:11);
+    }
+    for(const f of runFields){
+      const along=unit(sub(xyz(f.b,0),xyz(f.a,0)));
+      const starts=[f.a[0],f.a[1],0],ends=[f.b[0],f.b[1],0];
+      const outward=isJoint?unit([((f.a[0]+f.b[0])/2-node.x)*Math.abs(along[0]),((f.a[1]+f.b[1])/2-node.y)*Math.abs(along[1]),0]):[0,0,0];
+      const cutPieces=T.stockPlans[state.pattern].pieces.filter(p=>p.field===f.id);
+      for(const cut of cutPieces){
+        const top=cut.layer==='head',layer=top?'head':'bottom',z=top?94.375-.019/2:.019/2;
+        const span=clip(xyz(cut.a,z),xyz(cut.b,z),regionLo,regionHi);if(!span)continue;
+        const candidate=Boolean(f.nose);
+        const pp=createPiece(cut.label+'-'+layer,cut.label+' · '+(top?'Head':'Floor')+' track'+(candidate?' allowance':''),layer,candidate?COLORS.nose:cut.part==='b'?'#577785':COLORS[layer],{
+          shape:'U-track · '+(top?'opening down':'opening up')+' · stock '+cut.stickLabel,length:T.inches(cut.length)+' field allowance',ends:cut.from+' to '+cut.to,
+          text:candidate?'The short nose reaches a finished tip. End backing, clip and cap determine its actual component.':cut.split?'Optional transport division at X 80. The straight butt and backing require an issued splice detail. Select Fastener sample → Inline track ends for a close-up.':'Field lies between the named limits. The butt to a post is a field termination. End clearance and released details determine the cut length.'},
+          add(scale(cut.split && (!isJoint||transportJoint)?scale(along,cut.part==='a'?-1:1):outward,2.7),[0,0,top?3:.7]));
+        trackMesh(pp,span[0],span[1],z,top);pieces.push(pp);
+      }
+      const transportField=state.pattern==='transport'&&['A1','E1'].includes(f.id);
+      const studs=transportField?[...f.studs,{x:80,y:f.a[1],kind:'paired'}]:f.studs;
+      for(const [i,s] of studs.entries()){
+        const isPair=transportField && s.x===80;
+        const x=s.x+(isPair?(s.kind==='paired'?-.0095:.0095):0);
+        const v1=xyz([x,s.y],.019),v2=xyz([x,s.y],94.375-.019);
+        const span=clip(v1,v2,regionLo,regionHi);if(!span)continue;
+        const id=f.id+'-stud-'+(i+1);
+        // End stud open side turns inward so a preview flange stays in its wall field.
+        const dir=s.kind==='paired'||dot(sub(v1,starts),along)>f.length-1.5?scale(along,-1):along;
+        const studRole=isPair?(s.kind==='paired'?'Added end':'Existing end'):s.kind==='end'?'End':'Field';
+        const pp=createPiece(id,f.id+' · '+studRole+' stud '+(i+1),'stud',COLORS.stud,{
+          shape:'C-stud · web, flanges and return lips',ends:station([s.x,s.y]),text:isPair?'One existing station becomes a panel end. A second stud ends the adjoining panel. Back-to-back webs show the transport interface; joining fasteners and connection order await a released detail.':'Stud station is a layout preview. Verify board-edge backing, orientation, actual track fit and cut height against the released field diagram.'},
+          add(scale(transportField && (!isJoint||transportJoint)?scale(along,s.x<80||s.kind==='paired'?-1:1):outward,2.7),[0,0,4.5]));
+        studMesh(pp,x,s.y,dir,span[0][2],span[1][2]);pieces.push(pp);
+      }
+    }
+    for(const bar of plan.items.filter(p=>p.type==='frameBar')){
+      const a=[bar.x1,bar.y1,bar.z1],b=[bar.x2,bar.y2,bar.z2],span=clip(a,b,regionLo,regionHi);
+      if(!span)continue;
+      if(isWall && bar.role!=='post')continue;
+      const pp=createPiece(bar.id,bar.label+' · '+({post:'Heavy post',rail:'Through rail',crosspiece:'Crossbar',diagonal:'Diagonal brace'}[bar.role]),layerForRole(bar.role),COLORS[bar.role],{
+        shape:'Open-lipped 1⅝ in channel · proposed',length:fmt(Math.hypot(...sub(b,a)))+' in modeled length',
+        ends:bar.role==='post'?station(a)+' · proposed mouth '+mouth(bar.label).label:'Z '+fmt(a[2])+' in centerline',text:bar.role==='post'?holdPost+(['N11','N31','N32','N43'].includes(bar.label)?' This node has a documented face, base or finish conflict.':''):holdHead},
+        bar.role==='post'?[0,0,7]:[0,0,9]);
+      heavyMesh(pp,span[0],span[1],bar.label,isJoint);pieces.push(pp);
+    }
+    for(const sheet of plan.items.filter(i=>i.type==='plywood')){
+      const box=intersectBox(...boxForSheet(sheet),regionLo,regionHi);if(!box)continue;
+      const pp=createPiece(sheet.id,sheet.label+' · Plywood','floor',sheet.stock==='Sheet 6'?'#c9b689':sheet.stock==='Sheet 7'?'#bac4aa':Math.floor(sheet.x/48)%2?'#cfb78e':'#dbc8a5',{
+        shape:'Single nominal ¾ in plywood',length:sheet.width+' × '+sheet.depth+' in',ends:sheet.stock,text:'Upper face is Z = 0. The seam, floor protection, entry transition and positive restraint require separate details.'},[0,0,-2.4]);
+      board(pp,...box);pieces.push(pp);
+    }
+    return pieces;
+  }
+  function buildBench(kind){
+    const parts=[];
+    if(kind==='splice'){
+      for(const [side,a,b] of [['a',-4,0],['b',0,4]]){
+        const pp=createPiece('splice-'+side,'X 80 · '+(side==='a'?'Left track end':'Right track end'),'bottom',side==='a'?COLORS.bottom:'#568e9a',{
+          shape:'U-track · cropped at X 80',text:'A1 and E1 can each be divided for transport. This second track end meets its mate at X 80. Connector, backing, clearances and screws for this butt are outstanding. The standard field layout uses one track here.'},[side==='a'?-1.2:1.2,0,0]);
+        trackMesh(pp,[a,0],[b,0],.016);parts.push(pp);
+      }
+      return parts;
+    }
+    const track=createPiece('bench-track','U-track sample','bottom',COLORS.bottom,{shape:'Light U-track section',text:'Open side faces up. The flange is the upright side of the U. The web is its flat bottom.'},[0,0,.55]);
+    trackMesh(track,[-2,0],[2,0],.012);parts.push(track);
+    if(kind==='flange'){
+      const stud=createPiece('bench-stud','C-stud sample','stud',COLORS.stud,{shape:'Light C-stud section',text:'The side flange nests inside the track flange. The facing outside flange is nearest the viewer.'},[0,0,1.25]);
+      studMesh(stud,-.55,0,X,.035,3.45);parts.push(stud);
+      const screw=createPiece('bench-framing-screw','#7 × 7/16 in framing screw','fastener',COLORS.fastener,{shape:'Sharp-point pan-head framing screw',text:'Sample screw passes through a track flange into a stud flange. One illustrated location identifies the two receiving layers; the issued fastening schedule governs actual placement.'},[0,1.6,.55]);
+      screwMesh(screw,[0,.831,.65],[0,-1,0],.4375);parts.push(screw);
+    }else{
+      const ply=createPiece('bench-ply','¾ in plywood coupon','floor',COLORS.floor,{shape:'Nominal ¾ in plywood',text:'Use an offcut to verify actual thickness and inspect the underside before considering a floor-positioning fastener.'},[0,0,-.7]);
+      board(ply,[-2.5,-1.8,-.75],[2.5,1.8,0]);parts.push(ply);
+      const screw=createPiece('bench-floor-screw','#8 × ½ in positioning screw','fastener',COLORS.fastener,{shape:'Pan-head screw to plywood',text:'The proposed positioning screw passes through the U-track web into the sheet. Measure the complete sample. Structural restraint and floor protection require separate details.'},[0,0,1.65]);
+      screwMesh(screw,[0,0,.038],[0,0,-1],.5);parts.push(screw);
+    }
+    return parts;
+  }
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  function colorInt(color,level){
+    const [r,g,b]=color.map(c=>Math.min(255,Math.round(c*level)));
+    return (255<<24)|(b<<16)|(g<<8)|r;
+  }
+  function renderer(canvas){
+    const ctx=canvas.getContext('2d',{alpha:false});
+    let image, pixels, depth, hits, width=0,height=0, ratio=1;
+    let framePieces=[];
+    function size(){
+      const box=canvas.getBoundingClientRect();
+      ratio=Math.min(1.65,window.devicePixelRatio||1);
+      const w=Math.max(1,Math.round(box.width*ratio)),h=Math.max(1,Math.round(box.height*ratio));
+      if(w===width&&h===height)return;
+      width=canvas.width=w;height=canvas.height=h;
+      image=ctx.createImageData(w,h);pixels=new Uint32Array(image.data.buffer);
+      depth=new Float32Array(w*h);hits=new Int16Array(w*h);
+    }
+    function triangle(a,b,c,color,id){
+      const ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1];
+      const xmin=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),xmax=Math.min(width-1,Math.floor(Math.max(ax,bx,cx)-.5));
+      const ymin=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),ymax=Math.min(height-1,Math.floor(Math.max(ay,by,cy)-.5));
+      if(xmin>xmax||ymin>ymax)return;
+      const abx=bx-ax,aby=by-ay,acx=cx-ax,acy=cy-ay,det=abx*acy-aby*acx;
+      if(Math.abs(det)<.00005)return;
+      const d=1/det,ux=acy*d,vx=-aby*d,uy=-acx*d,vy=abx*d;
+      const bz=b[2]-a[2],cz=c[2]-a[2],z0=a[2];
+      let u0=((xmin+.5-ax)*acy-(ymin+.5-ay)*acx)*d;
+      let v0=((ymin+.5-ay)*abx-(xmin+.5-ax)*aby)*d;
+      for(let y=ymin;y<=ymax;y++,u0+=uy,v0+=vy){
+        let u=u0,v=v0,p=y*width+xmin;
+        for(let x=xmin;x<=xmax;x++,p++,u+=ux,v+=vx){
+          if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+          const z=z0+u*bz+v*cz;
+          if(z>=depth[p]){depth[p]=z;hits[p]=id;pixels[p]=color;}
+        }
+      }
+    }
+    function draw(pieces,state){
+      size();if(!image)return;
+      framePieces=pieces;pixels.fill(0xfff2f6f5);depth.fill(-Infinity);hits.fill(-1);
+      const c=Math.cos(state.yaw),s=Math.sin(state.yaw),co=Math.cos(state.pitch),si=Math.sin(state.pitch);
+      const right=[c,-s,0],up=[-s*si,-c*si,co],forward=[s*co,c*co,si];
+      const offsets=pieces.map(p=>state.explode?p.move:[0,0,0]);
+      const vertices=pieces.map((p,i)=>p.faces.map(face=>face.map(v=>{
+        const q=add(v,offsets[i]);return [dot(q,right),dot(q,up),dot(q,forward)];
+      })));
+      const bounds=[Infinity,-Infinity,Infinity,-Infinity];
+      for(const faces of vertices)for(const face of faces)for(const v of face){bounds[0]=Math.min(bounds[0],v[0]);bounds[1]=Math.max(bounds[1],v[0]);bounds[2]=Math.min(bounds[2],v[1]);bounds[3]=Math.max(bounds[3],v[1]);}
+      if(!pieces.length){ctx.putImageData(image,0,0);return;}
+      const padding=Math.min(width,height)*.10;
+      const factor=state.zoom*Math.min((width-2*padding)/Math.max(.1,bounds[1]-bounds[0]),(height-2*padding)/Math.max(.1,bounds[3]-bounds[2]));
+      const x0=width/2-factor*(bounds[1]+bounds[0])/2+state.panX*ratio;
+      const y0=height/2+factor*(bounds[2]+bounds[3])/2+state.panY*ratio;
+      const light=unit([-.3,.35,.9]);
+      for(let i=0;i<pieces.length;i++){
+        const piece=pieces[i],tint=rgb(piece.id===state.piece?'#ed893d':piece.color);
+        vertices[i].forEach((poly,j)=>{
+          const world=piece.faces[j];
+          const norm=unit(cross(sub(world[1],world[0]),sub(world[2],world[0])));
+          const shade=.73+.29*Math.abs(dot(norm,light))+.08*Math.abs(dot(norm,forward));
+          const color=colorInt(tint,shade);
+          const screen=poly.map(v=>[x0+factor*v[0],y0-factor*v[1],v[2]]);
+          for(let k=1;k<screen.length-1;k++)triangle(screen[0],screen[k],screen[k+1],color,i);
+        });
+      }
+      ctx.putImageData(image,0,0);
+      // Axes follow the same camera basis as the assembly.
+      ctx.save();ctx.scale(ratio,ratio);const base=[32,height/ratio-29];
+      ctx.lineWidth=1.8;ctx.font='bold 10px system-ui,sans-serif';
+      for(const [axis,name,color] of [[X,'X','#537d85'],[Y,'Y','#957445'],[UP,'Z','#40576a']]){
+        const dx=dot(axis,right)*17,dy=-dot(axis,up)*17;
+        ctx.strokeStyle=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(...base);ctx.lineTo(base[0]+dx,base[1]+dy);ctx.stroke();
+        ctx.fillText(name,base[0]+dx*1.2-2,base[1]+dy*1.2+3);
+      }
+      ctx.restore();
+    }
+    function pick(clientX,clientY){
+      if(!hits)return null;
+      const r=canvas.getBoundingClientRect(),x=Math.floor((clientX-r.left)*width/r.width),y=Math.floor((clientY-r.top)*height/r.height);
+      if(x<0||x>=width||y<0||y>=height)return null;
+      let best=hits[x+y*width],dist=Infinity;const radius=Math.ceil(4*ratio);
+      if(best>=0&&framePieces[best].layer!=='floor')return framePieces[best];
+      for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+        const d=dx*dx+dy*dy,xp=x+dx,yp=y+dy;
+        if(d>=dist||d>radius*radius||xp<0||yp<0||xp>=width||yp>=height)continue;
+        const id=hits[yp*width+xp];if(id>=0&&framePieces[id].layer!=='floor'){best=id;dist=d;}
+      }
+      return best>=0?framePieces[best]:null;
+    }
+    return {draw,pick};
+  }
+  const wallNames={A:'Rear wall',B:'Left return',C:'Middle-left wall',D:'Inner return',E:'Behind tables',F:'Table-side return',G:'Front-right wall',H:'Middle-right wall',I:'Right return',J:'Lower-right wall'};
+  const getNodeName=id=>{const c=Object.keys(jointNodes).find(j=>jointNodes[j]===id);return c?(c==='DE'?'D–E tee':c[0]+'–'+c[1]+' corner'):id==='N12'||id==='N13'?'A field ends':id==='N21'?'B field ends':'Post interface';};
+  function panelHTML(){
+    const layers=Object.entries(LAYERS).map(([k,n])=>'<label><input type="checkbox" data-av-layer="'+k+'" checked><span class="av-swatch" style="background:'+(COLORS[k]||COLORS.rail)+'"></span>'+n+'</label>').join('');
+    return '<section class="av-root" aria-label="3D component inspector">'+
+      '<div class="av-filters"><label>View<select data-av="mode"><option value="wall">Wall by wall</option><option value="booth">Whole assembly</option><option value="joint">Post and track junction</option><option value="bench">Fastener sample</option></select></label><label data-av="scope-label"><span>Wall</span><select data-av="scope"></select></label><label data-av="level-label" hidden>Height<select data-av="level"><option value="base">Floor section</option><option value="head">Head section</option></select></label></div>'+
+      '<div class="av-title"><div><span class="av-eyebrow">Assembly drawing</span><h2 data-av="title"></h2></div><span class="av-badge" data-av="count"></span></div>'+
+      '<div class="av-stage"><canvas data-av="canvas" tabindex="0" aria-label="Interactive orthographic 3D assembly. Drag to orbit. Arrow keys orbit. Tab to the piece selector to inspect any visible part."></canvas><div class="av-touch">Drag to orbit · Shift-drag to pan</div></div>'+
+      '<div class="av-toolbar" aria-label="3D controls"><div><button data-av="left" type="button" aria-label="Orbit left">↶</button><button data-av="right" type="button" aria-label="Orbit right">↷</button><button data-av="zoom-out" type="button" aria-label="Zoom out">−</button><button data-av="zoom-in" type="button" aria-label="Zoom in">+</button><button data-av="fit" type="button">Fit</button></div><select data-av="angle" aria-label="Camera angle">'+rot.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select><label><input type="checkbox" data-av="explode"> Explode</label></div>'+
+      '<details class="av-layer-box"><summary>Visible components</summary><div class="av-layers">'+layers+'</div></details>'+
+      '<div class="av-inspector"><div><label>Inspect a piece<select data-av="piece"></select></label><article data-av="info" aria-live="polite"></article></div><div data-av="summary"></div></div>'+
+      '<details class="av-source"><summary>Drawing basis and dimensions</summary><p>Wall fields and post interfaces follow the Booth 494 Wall, Rail and Base Fit Review, pp. 3–5. The floor follows the R1 plywood placement drawing. The fastener samples use the Wall Materials Shopping List. Elevations use the proposed 96 in rail top and the top of plywood as zero.</p><p>'+profileNote+' Stud-end positions and clearances are planning references. The head track is drawn beneath the proposed rail datum. Confirm head/end gaps, fitting orientation, hole patterns and usable heights on the released details.</p><p><a href="https://www.clarkdietrich.com/products/prostud-drywall-framing-system" target="_blank" rel="noopener">ClarkDietrich ProSTUD / ProTRAK product information</a></p></details></section>';
+  }
+  function faceContacts(T,node){
+    const dir=mouth(node.id).open;
+    return T.fields.filter(f=>f.from===node.id||f.to===node.id).map(f=>{
+      const end=f.from===node.id?f.b:f.a, toward=unit([end[0]-node.x,end[1]-node.y,0]), alignment=dot(dir,toward);
+      return f.id+' · '+(alignment<-.9?'slotted back':alignment>.9?'open mouth':'solid side');
+    });
+  }
+  function summary(T,state){
+    const data=T.stockPlans[state.pattern],mode=state.mode,scope=state.scope;
+    if(mode==='wall'){
+      const wall=T.walls.find(w=>w.id===scope);
+      const floors=data.pieces.filter(p=>p.wall===scope && p.layer==='floor'),heads=data.pieces.filter(p=>p.wall===scope && p.layer==='head');
+      const studs=wall.studCount+(state.pattern==='transport'&&['A','E'].includes(scope)?1:0);
+      return ['Wall '+scope+' quantities',
+        [['Floor-track pieces',floors.length+(scope==='H'?' incl. H1 allowance':'')],['Head-track pieces',heads.length+(scope==='H'?' incl. H1 allowance':'')],['Light studs',studs],['Floor stock references',[...new Set(floors.map(p=>p.stickLabel))].join(', ')]],
+        wall.fields.map(f=>f.id+' · '+fieldEndpoints(f)+' · '+T.inches(f.length)).join(' / ')];
+    }
+    if(mode==='joint'){
+      if(scope.startsWith('splice-')){
+        const w=scope.slice(-1),left=w+'1a',right=w+'1b';
+        return ['Optional transport splice',[['Station','X 80 in · wall '+w],['Left track '+left,'77 11/16 in'],['Right track '+right,'19 11/16 in'],['At this joint','Two end studs; one floor and one head butt']],
+          'Select Floor or Head to inspect the matching track ends. Explode opens the joint for inspection. Panel-to-panel connector and screw schedule require a released detail.'];
+      }
+      const node=T.posts.find(p=>p.id===scope),contacts=faceContacts(T,node);
+      return [scope+' contact faces',[['Proposed mouth',mouth(scope).label],['Field ends',contacts.length],['Post station',station([node.x,node.y])]],
+        contacts.join(' / ')+(contacts.length?'. ':'')+(state.level==='head'?holdHead:holdPost)+' Slotted-back windows have a nominal 1⅛ in length on 2 in centers; slot width, end phase and corner radii are schematic.'];
+    }
+    if(mode==='bench'){
+      if(scope==='splice')return ['Transport track ends',[['Locations','A1 and E1 · X 80'],['Track envelopes','77 11/16 + 19 11/16 in'],['View','Cropped U-track ends']], 'Switch to Post and track junction and select A or E transport joint to inspect the paired end studs and the corresponding head tracks.'];
+      return scope==='flange'?['Sample joint',[['Outside layer','Track flange'],['Receiving layer','Stud flange'],['Sample fastener','#7 × 7/16 in sharp-point pan head']], 'One example screw is shown at enlarged scale with representative head and shank. Confirm the receiver, screw and procedure using the project sample.']:
+        ['Sample joint',[['Upper layer','Track web'],['Receiver','Nominal ¾ in plywood'],['Sample fastener','#8 × ½ in pan head']], 'A positioning screw is shown on a cutaway coupon. It does not provide the missing overturning restraint.'];
+    }
+    return ['Whole-booth quantities',[['Floor / head pieces',data.pieceCount/2+' / '+data.pieceCount/2],['10 ft track sticks · example nesting',data.stockCount],['Light studs · working allowance',data.studCount],['Heavy posts','14'],['Physical track butts',data.trackSplices]],'The track total includes one H1 floor allowance and one H1 head allowance pending the short-nose detail. Select a wall for individual stock assignments.'];
+  }
+  function mount(host, options={}){
+    const T=window.TrackData,plan=window.PlanModel.initial();
+    host.innerHTML=panelHTML();
+    const root=host.querySelector('.av-root'),el=name=>root.querySelector('[data-av="'+name+'"]');
+    const pattern=options.variant==='transport'?'transport':'standard';
+    const state={mode:'wall',scope:T.walls.some(w=>w.id===options.wall)?options.wall:'A',pattern, level:'base',yaw:.46,pitch:.34,zoom:1,panX:0,panY:0,explode:false,piece:options.piece||'',
+      enabled:new Set(Object.keys(LAYERS))};
+    const requested=plan.items.find(p=>p.id===state.piece);
+    if(['flange','plywood','splice'].includes(options.sample)){
+      state.mode='bench';state.scope=options.sample;state.piece='';
+    }else if(['splice-A','splice-E'].includes(options.joint)){
+      state.mode='joint';state.scope=options.joint;state.pattern='transport';state.piece='';
+    }else if(state.piece.startsWith('junction-')&&jointNodes[state.piece.slice(9)]){
+      state.mode='joint';state.scope=jointNodes[state.piece.slice(9)];state.piece='post-'+state.scope;
+    }else if(requested?.role==='post'){
+      state.mode='joint';state.scope=requested.label;
+    }else if(requested?.type==='frameBar'||requested?.type==='plywood'){
+      state.mode='booth';state.enabled=new Set(requested.type==='plywood'?['floor']:['post','overhead','floor']);
+    }else if(requested?.type==='wall'){
+      state.scope=requested.id.slice(-1);state.piece='';
+    }else if(/^[A-J][1-3]/.test(state.piece)){
+      state.scope=state.piece[0];
+      state.piece=state.piece.replace(/-floor$/,'-bottom');
+    }
+    const filters=root.querySelector('.av-filters');
+    const patternLabel=document.createElement('label');patternLabel.innerHTML='Stock layout<select data-av="pattern"><option value="standard">Post-to-post fields</option><option value="transport">Transport split at X 80</option></select>';filters.append(patternLabel);
+    const render=renderer(el('canvas'));let pieces=[],visible=[],raf=0,disposed=false,resize=null;
+    const abort=new AbortController(), listen=(node,type,fn,extra={})=>node.addEventListener(type,fn,{...extra,signal:abort.signal});
+    const option=(v,t)=>'<option value="'+html(v)+'">'+html(t)+'</option>';
+    const spotOptions=()=>state.mode==='wall'?T.walls.map(w=>[w.id,w.id+' · '+wallNames[w.id]]):
+      state.mode==='joint'?[...T.posts.map(n=>[n.id,n.id+' · '+getNodeName(n.id)]),['splice-A','Wall A · X 80 transport joint'],['splice-E','Wall E · X 80 transport joint']]:
+      [['flange','Stud flange to track flange'],['plywood','Track web to plywood'],['splice','Inline track ends · X 80']];
+    function resetCamera(){
+      state.zoom=1;state.panX=0;state.panY=0;
+      state.yaw=state.mode==='wall'&&T.walls.find(w=>w.id===state.scope)?.axis==='y'?1.12:.48;
+      state.pitch=state.mode==='booth'?.54:state.mode==='joint'?.48:state.mode==='bench'?.47:.30;
+      el('angle').value='0';
+    }
+    function paint(){if(!raf&&!disposed)raf=requestAnimationFrame(()=>{raf=0;if(!disposed)render.draw(visible,state);});}
+    function details(){
+      const p=visible.find(v=>v.id===state.piece),f=p?.info||{};
+      el('info').innerHTML=p?'<h3>'+html(p.label)+'</h3><dl>'+[['Profile',f.shape],['Dimension',f.length],['Location',f.ends]].filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+html(v)+'</dd></div>').join('')+'</dl><p>'+html(f.text)+'</p>':
+        '<p>Tap a visible part or choose its label to inspect its profile, dimensions and connection.</p>';
+      const [title,rows,extra]=summary(T,state);
+      el('summary').innerHTML='<h3>'+html(title)+'</h3><dl>'+rows.map(([k,v])=>'<div><dt>'+html(k)+'</dt><dd>'+html(v)+'</dd></div>').join('')+'</dl><p>'+html(extra)+'</p>';
+      el('piece').value=p?p.id:'';
+    }
+    function refresh(built=true){
+      if(built)pieces=buildAssembly(plan,T,state);
+      visible=pieces.filter(p=>state.enabled.has(p.layer));
+      if(!visible.some(p=>p.id===state.piece))state.piece='';
+      el('mode').value=state.mode;el('pattern').value=state.pattern;
+      el('scope-label').hidden=state.mode==='booth';el('level-label').hidden=state.mode!=='joint';el('level').value=state.level;
+      patternLabel.hidden=state.mode==='bench';el('pattern').disabled=state.mode==='joint'&&state.scope.startsWith('splice-');
+      el('scope-label').querySelector('span').textContent=state.mode==='wall'?'Wall':state.mode==='joint'?'Junction':'Sample';
+      el('scope').innerHTML=spotOptions().map(([v,t])=>option(v,t)).join('');el('scope').value=state.scope;
+      el('explode').checked=state.explode;
+      el('title').textContent=state.mode==='wall'?'Wall '+state.scope+' · '+wallNames[state.scope]:
+        state.mode==='joint'?(state.scope.startsWith('splice-')?'Transport joint · wall '+state.scope.slice(-1):state.scope+' · '+getNodeName(state.scope)):
+        state.mode==='bench'?spotOptions().find(o=>o[0]===state.scope)[1]:'Whole booth frame';
+      el('count').textContent=visible.length+' visible '+(visible.length===1?'piece':'pieces');
+      for(const input of root.querySelectorAll('[data-av-layer]')){
+        input.checked=state.enabled.has(input.dataset.avLayer);input.disabled=!pieces.some(p=>p.layer===input.dataset.avLayer);
+      }
+      el('piece').innerHTML=option('','Choose a visible piece')+visible.map(p=>option(p.id,p.label)).join('');
+      details();paint();
+    }
+    function select(id){state.piece=id;details();paint();}
+    function sceneChange(){state.piece='';state.explode=false;state.enabled=new Set(Object.keys(LAYERS));resetCamera();refresh();}
+    listen(el('mode'),'change',e=>{state.mode=e.target.value;state.scope=state.mode==='wall'?'A':state.mode==='joint'?'N12':state.mode==='bench'?'flange':'';state.level='base';sceneChange();});
+    listen(el('scope'),'change',e=>{state.scope=e.target.value;if(state.mode==='joint'&&state.scope.startsWith('splice-'))state.pattern='transport';sceneChange();});
+    listen(el('pattern'),'change',e=>{state.pattern=e.target.value;state.piece='';refresh();});
+    listen(el('level'),'change',e=>{state.level=e.target.value;sceneChange();});
+    listen(el('piece'),'change',e=>select(e.target.value));
+    listen(el('explode'),'change',e=>{state.explode=e.target.checked;paint();});
+    for(const inp of root.querySelectorAll('[data-av-layer]'))listen(inp,'change',()=>{const k=inp.dataset.avLayer;if(inp.checked)state.enabled.add(k);else state.enabled.delete(k);refresh(false);});
+    const orbit=(dx,dy)=>{state.yaw+=dx;state.pitch=Math.max(-1.38,Math.min(1.565,state.pitch+dy));paint();};
+    const zoom=f=>{state.zoom=Math.max(.5,Math.min(10,state.zoom*f));paint();};
+    listen(el('left'),'click',()=>orbit(-Math.PI/8,0));listen(el('right'),'click',()=>orbit(Math.PI/8,0));
+    listen(el('zoom-in'),'click',()=>zoom(1.35));listen(el('zoom-out'),'click',()=>zoom(1/1.35));
+    listen(el('fit'),'click',()=>{resetCamera();paint();});
+    listen(el('angle'),'change',e=>{
+      const choice=e.target.value;
+      if(choice==='0')resetCamera();
+      if(choice==='front'){state.yaw=state.mode==='wall'&&T.walls.find(w=>w.id===state.scope)?.axis==='y'?Math.PI/2:0;state.pitch=.0001;}
+      if(choice==='top'){state.yaw=0;state.pitch=Math.PI/2-.0001;}
+      state.panX=state.panY=0;state.zoom=1;paint();
+    });
+    let drag=null,pinch=null;const pointers=new Map(), canvas=el('canvas');
+    listen(canvas,'pointerdown',e=>{
+      if(e.pointerType==='mouse'&&e.button!==0&&e.button!==1)return;
+      e.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId,[e.clientX,e.clientY]);
+      if(pointers.size===1){drag={x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,moved:false,pan:e.shiftKey||e.button===1};}
+      if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={dist:Math.hypot(a[0]-b[0],a[1]-b[1]),cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2};drag=null;}
+    });
+    listen(canvas,'pointermove',e=>{
+      if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);
+      if(pinch&&pointers.size===2){const [a,b]=[...pointers.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);
+        const cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;if(pinch.dist>0)zoom(dist/pinch.dist);
+        state.panX+=cx-pinch.cx;state.panY+=cy-pinch.cy;pinch={dist,cx,cy};paint();return;}
+      if(!drag)return;const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
+      if(drag.moved){if(drag.pan){state.panX+=dx;state.panY+=dy;paint();}else orbit(-dx*.012,dy*.009);}
+      drag.px=e.clientX;drag.py=e.clientY;
+    });
+    const end=e=>{if(!pointers.has(e.pointerId))return;
+      if(e.type==='pointerup'&&drag&&!drag.moved&&!pinch)select(render.pick(e.clientX,e.clientY)?.id||'');
+      pointers.delete(e.pointerId);drag=null;pinch=null;
+    };
+    listen(canvas,'pointerup',end);listen(canvas,'pointercancel',end);
+    listen(canvas,'wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.sign(e.deltaY)*.15));},{passive:false});
+    listen(canvas,'keydown',e=>{
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'].includes(e.key))e.preventDefault();else return;
+      if(e.key==='ArrowLeft')orbit(-.14,0);if(e.key==='ArrowRight')orbit(.14,0);if(e.key==='ArrowUp')orbit(0,.1);if(e.key==='ArrowDown')orbit(0,-.1);
+      if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);if(e.key==='Home'){resetCamera();paint();}
+    });
+    if(window.ResizeObserver){resize=new ResizeObserver(paint);resize.observe(canvas);}else listen(window,'resize',paint);
+    resetCamera();refresh();
+    return {dispose(){disposed=true;abort.abort();if(raf)cancelAnimationFrame(raf);resize?.disconnect();}};
+  }
+  window.AssemblyView={mount};
+})();
+
+
+</script>
+<script>/* Signed-in hosting and offline file copies both keep entered receipt counts in this browser. */
+(() => {
+  'use strict';
+
+  const make = (id, sku, name, planned, unit, note) => ({id, sku, name, planned, unit, note});
+  const materials = [
+    make('stud','311149450','ProSTUD 20 EQ · 1⅝ in × 8 ft',85,'individual studs','162PDS125-18. The 85-stud allowance includes the optional transported panel splits, tip, backing and spares.'),
+    make('track','311149451','ProTRAK 20 EQ · 1⅝ in × 10 ft',18,'10-ft sticks','162PDT125-18. One stock stick can supply several floor and head pieces. See the track schedule for both layout options.'),
+    make('gypsum','202530243','UltraLight gypsum · ½ in × 4 × 8 ft',30,'individual sheets','14113411708. The selected face schedule uses 28 sheets plus two spares. Confirm the specified face material for the exhibit.'),
+    make('plywood','309628627','Fire-retardant CDX plywood · nominal ¾ in × 4 × 8 ft',7,'individual sheets','368211. Five whole sheets and five smaller pieces cover the floor. Include this quantity if the booth is using the R1 plywood floor.'),
+    make('framing-screws','100126679','Grip-Rite #7 × 7/16 in framing screws',2,'1-lb boxes','716FPHS1. About 353 per box per the source. Light stud flange to light track flange.'),
+    make('drywall-screws','100097819','Grip-Rite #6 × 1¼ in drywall screws',1,'5-lb boxes','114DWS5. Fine-thread bugle head, for one layer of ½-in board into a light steel flange.'),
+    make('floor-screws','204275048','Everbilt #8 × ½ in positioning screws',2,'50-count packs','802912. Two packs supply 100 screws for track positioning on plywood. The independent base restraint is a separate detail.')
+  ];
+  const tools = [
+    make('driver','317987592','Drill/driver kit',1,'kits','RYOBI PCL206K2 with two batteries and charger.'),
+    make('bits','202653577','#2 Phillips drive bits',1,'15-piece packs','Milwaukee 48-32-5004.'),
+    make('setters','309634643','Drywall screw setters',1,'4-piece packs','Milwaukee 48-32-2101.'),
+    make('twist-bits','315853368','Wood/metal twist drill bits',1,'15-piece sets','Match the required pilot and material.'),
+    make('depth-stop','313566720','Drill-depth stop collars',1,'sets','For a controlled-depth pilot on a floor offcut.'),
+    make('wiss-straight','100060795','Wiss M3RS straight aviation snips',null,'individual snips','Two individual straight cutters appear in the order. Count these toward straight cuts in light steel.'),
+    make('snips','332948323','Left, right and straight aviation snips',1,'3-piece sets','Original reference kit. The order already covers straight cuts with two Wiss snips. Check access to left/right cutters for the selected cuts before adding another tool.'),
+    make('clamps','205017708','Locking C-clamps',4,'individual clamps','Milwaukee 48-22-3521.'),
+    make('level','303215451','48-in level',1,'levels','For checking reference lines and alignment.'),
+    make('tapes','333949150','25-ft tape measures',1,'2-piece packs','Two tape measures per pack.'),
+    make('sawhorses','325186133','Folding sawhorses',1,'pairs','Two supports per pair.'),
+    make('knives','100000053','Retractable utility knives',2,'knives','Stanley 10-099.'),
+    make('blades','326155126','Replacement utility blades',1,'100-count packs','Husky.'),
+    make('square','202035306','48-in drywall T-square',1,'T-squares','For board layout.'),
+    make('rasp','328348844','Drywall rasp',1,'rasps','For board edges.'),
+    make('saw','205216317','7¼-in circular saw with wood blade',1,'saws','Conditional on plywood cuts being made by the crew.'),
+    make('ladders','335027386','6-ft fiberglass stepladders',2,'ladders','Werner Type I in the reference list. Access equipment for the issued installation sequence still needs review.'),
+    make('glasses','202552616','Safety glasses',1,'4-pair packs','Compare available pairs with the people doing the work.'),
+    make('gloves','330430807','A3 cut gloves',2,'pairs','Source SKU is large. Count suitable sizes for the assigned crew.'),
+    make('respirators','304748236','N95 particulate respirators',1,'20-count packs','3M. Check application and fit for the work.'),
+    make('earplugs','202691611','Foam earplugs',1,'80-count packs','Use the labeled selling unit on the receipt.')
+  ];
+  const finish = [
+    make('joint-tape','100392701','500-ft paper joint tape',1,'rolls','For the optional taped finish.'),
+    make('compound','100321605','4.5-gal joint compound',2,'pails','For the optional taped finish.'),
+    make('beads','311801978','8-ft corner bead',18,'individual lengths','Finish quantity. Narrow end caps require a coordinated detail.'),
+    make('knife6','100660218','6-in joint knife',1,'knives','Finish tool.'),
+    make('knife10','100660212','10-in joint knife',1,'knives','Finish tool.'),
+    make('pan','100389948','12-in mud pan',1,'pans','Finish tool.'),
+    make('sponge','204071013','150-grit sanding sponges',2,'sponges','Finish consumable.')
+  ];
+  const frameStock = [
+    make('heavy-channel','202714274','Full-depth Superstrut 12-gauge channel · 1⅝ × 1⅝ in',null,'10-ft sticks','ZA12HS10EG. The pricing proposal allocates 14 sticks to uprights and 13 to four through rails plus ten crossbars. Its 27-stick total excludes diagonal stock, base stock and spares.'),
+    make('short-channel','205328679','Short matching heavy channel · 24 in',null,'24-in lengths','ZA12HS2EG. The proposal lists seven diagonal braces plus one spare. Gussets and their fastener stack remain open.')
+  ];
+  const rows = [...materials,...tools,...finish,...frameStock];
+  const index = new Map(rows.map(row=>[row.id,row]));
+  // Only quantities visible in the supplied order are populated. A missing entry is unknown.
+  const receipt = Object.freeze({stud:'90',track:'21',gypsum:'30',plywood:'6','framing-screws':'2','drywall-screws':'1',setters:'1','wiss-straight':'2'});
+  function effective(id,edits) {return Object.hasOwn(edits,id)?edits[id]:(receipt[id]??'');}
+  function provenance(row,edits){
+    let base;
+    if(Object.hasOwn(receipt,row.id))base='Pasted order · '+receipt[row.id]+' '+row.unit;
+    else if(row.id==='floor-screws')base='Listed in order · pack count cut off. Confirm 2 × 50-packs.';
+    else if(row.id==='snips')base='Set unlisted · two individual straight snips listed separately.';
+    else base='Unlisted in pasted order';
+    return base+(Object.hasOwn(edits,row.id)?' · locally edited':'');
+  }
+  const groups = [
+    {label:'Wall and floor order', source:'Wall Materials Shopping List, pp. 1–2 · Plywood Floor Blueprint, p. 1.', rows:materials},
+    {label:'Heavy frame stock · proposal only', source:'Wall, Rail and Base Fit Review, pp. 2–6 · original pricing workbook. Enter what was purchased. These quantities remain outside the shortage calculation until the support and connection design is released.', rows:frameStock},
+    {label:'Tools and protective equipment', source:'Wall Materials Shopping List, p. 3. These reference quantities can be covered by suitable equipment already on hand. Additional dust collection, handling, staging and heavy-channel tools depend on the actual work.', rows:tools},
+    {label:'Optional taped finish', source:'Wall Materials Shopping List, p. 3. Compare these only if applying the taped finish.', rows:finish}
+  ];
+  const unresolved = [
+    ['Floor sheets and entry','Five full sheets and five front pieces establish placement. Obtain the floor-protection, joint/restraint, perimeter and entrance-transition details.'],
+    ['Post bases and ballast','Fourteen proposed posts occupy the plan. Their base shoes, supporting sill or base, retained ballast, ties and clear footprints need a released design and quantities.'],
+    ['Light wall fields to heavy posts','There are 27 light-field ends alongside posts, including the small H nose. A contact count does not select a structural clip, number of screws, or field-to-post fitting.'],
+    ['Head connections','Four continuous Y rails meet ten side-to-side crossbars in the proposal. Post heads, multiway connections, interference and allowable overall height depend on the released fitting schedule.'],
+    ['Diagonal end fittings','Seven proposed plan braces have fourteen ends. The review calls for fourteen gussets and 56 fastener positions. A particular make, part and rated connection are still open.'],
+    ['Temporary support and removal','Obtain the staged brace locations, retention, installation order and strike sequence before raising or removing frames.'],
+    ['Open wall tips and cladding','A-right, C-left, G-right, H-left and J-left need end closure and backing. Verify the short H nose, actual layers and supporting steel before fixing the board or the return.']
+  ];
+  const safe = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cacheKey='orama.r1.order-comparison.v1';
+  const accepted = value=>typeof value==='string' && /^\d{1,7}$/.test(value) && Number.isSafeInteger(Number(value));
+  let working = null;
+  let storageAvailable = true;
+  function getCounts(){
+    if(working) return working;
+    working=Object.create(null);
+    try {
+      const raw=JSON.parse(localStorage.getItem(cacheKey)||'{}');
+      if(raw&&typeof raw==='object'&&!Array.isArray(raw)){
+        for(const [id,value] of Object.entries(raw)) if(index.has(id)&&(value===''||accepted(value))) working[id]=value;
+      }
+    } catch {storageAvailable=false;}
+    return working;
+  }
+  function persist(){
+    try{localStorage.setItem(cacheKey,JSON.stringify(getCounts()));storageAvailable=true;}
+    catch{storageAvailable=false;}
+  }
+  function verdict(r,v){
+    if(v==='')return {state:'unknown',text:'Unknown'};
+    if(!accepted(v))return {state:'invalid',text:'Use whole units'};
+    if(r.planned===null)return {state:'recorded',text:'Recorded only'};
+    const difference=Number(v)-r.planned;
+    if(difference<0)return {state:'short',text:'Short '+(-difference)};
+    if(difference>0)return {state:'over',text:difference+' over'};
+    return {state:'match',text:'Matches'};
+  }
+  function cell(r,counts){
+    const value=effective(r.id,counts), status=verdict(r,value);
+    return '<tr><th scope="row"><b>'+safe(r.name)+'</b><small>'+safe(r.note)+'</small><a href="https://www.homedepot.com/p/'+r.sku+'" target="_blank" rel="noopener">HD '+r.sku+'</a></th>'+
+      '<td class="om-qty"><b>'+(r.planned===null?(r.id==='wiss-straight'?'Alternate':'TBD'):r.planned)+'</b><small>'+safe(r.unit)+'</small></td><td class="om-entry">'+
+      '<label><span class="om-input-label">Ordered</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="—" data-ordered="'+r.id+'" '+
+      'aria-label="'+safe('Ordered '+r.name+' in '+r.unit)+'" value="'+safe(value)+'"></label>'+
+      '<span class="om-balance" data-balance="'+r.id+'" data-state="'+status.state+'">'+safe(status.text)+'</span><small class="om-prov" data-provenance="'+r.id+'">'+safe(provenance(r,counts))+'</small></td></tr>';
+  }
+  function groupTable(g,counts,i){
+    return '<details class="om-group"'+(i===0?' open':'')+'><summary>'+safe(g.label)+'<small>'+g.rows.length+' lines</small></summary>'+
+      '<p class="om-source">'+safe(g.source)+'</p><table class="om-order-table"><thead><tr><th>Item and selling unit</th><th>Plan</th><th>Receipt</th></tr></thead>'+
+      '<tbody>'+g.rows.map(r=>cell(r,counts)).join('')+'</tbody></table></details>';
+  }
+  function sourceLine(){
+    return '<p class="om-source">Model source · Booth 494 Wall, Rail and Base Fit Review, pp. 3–5. Purchase allowance · Booth 494 Wall Materials Shopping List, pp. 1–2.</p>';
+  }
+  const inch=x=>window.TrackData.inches(x);
+  function asLength(value) {
+    const txt=String(inch(value));
+    return /[″"”]|\bin\.?\s*$/.test(txt)?txt:txt+'″';
+  }
+  function wallTable(scenario){
+    const model=window.TrackData, schedule=model.stockPlans[scenario];
+    return '<div class="om-wrap"><table class="om-schedule"><thead><tr><th>Wall</th><th>Floor pieces</th><th>Head pieces</th><th>Length allowances per layer</th></tr></thead><tbody>'+
+      model.walls.map(w=>{
+        const pieces=schedule.pieces.filter(p=>p.wall===w.id), floor=pieces.filter(p=>p.layer==='floor'), head=pieces.filter(p=>p.layer==='head');
+        const route='#/assembly/'+safe(w.id)+(scenario==='transport'?'/transport':'');
+        return '<tr><th scope="row"><a href="'+route+'">Wall '+safe(w.id)+'</a></th><td>'+floor.length+'</td><td>'+head.length+'</td><td>'+floor.map(p=>safe(asLength(p.length))).join(' + ')+(w.id==='H'?' <small>includes provisional nose</small>':'')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  function boughtTable(scenario){
+    const group=window.TrackData.stockPlans[scenario];
+    return '<div class="om-wrap"><table class="om-stock"><thead><tr><th>10-ft stick</th><th>Pieces from this stick</th><th>Left over</th></tr></thead><tbody>'+
+      group.sticks.map(st=>'<tr><th scope="row">'+safe(st.label)+'</th><td><ul>'+st.pieces.map(p=>'<li><b>'+safe(p.label)+'</b> '+(p.layer==='floor'?'floor':'head')+' · '+safe(asLength(p.length))+'</li>').join('')+'</ul></td><td>'+safe(asLength(st.remainder))+'</td></tr>').join('')+'</tbody></table></div>';
+  }
+  function estimatorMarkup(){
+    return '<section class="om-estimator"><h3>How many sticks for repeated pieces?</h3><p>For one repeated length, enter the number of fields and measured track length per field. For a mix of lengths, use the stock allocation above.</p>'+
+      '<div class="om-est-fields"><label>Fields<input data-est-count type="number" min="1" max="100000" step="1" inputmode="numeric" value="4"></label>'+
+      '<label>Piece length (in)<input data-est-length type="text" value="37 3/8" maxlength="24" title="Decimal or fraction in inches"></label>'+
+      '<label>Layers<select data-est-layers><option value="1">Floor only</option><option value="2">Floor and head</option></select></label></div>'+
+      '<output data-est-result aria-live="polite"></output><small>Assumes usable 120-in sticks. Budget ⅛ in per cut piece. A full, uncut 120-in stick has zero cut loss.</small></section>';
+  }
+  function parseLength(text){
+    const units={'⅛':'1/8','¼':'1/4','⅜':'3/8','½':'1/2','⅝':'5/8','¾':'3/4','⅞':'7/8'};
+    const normalized=text.replace(/[⅛¼⅜½⅝¾⅞]/g,c=>' '+units[c]).replace(/(?:in\.?|["″])\s*$/i,'').trim();
+    if(/^\d+(?:\.\d+)?$/.test(normalized)||/^\.\d+$/.test(normalized))return Number(normalized);
+    const f=normalized.match(/^(?:(\d+)[\s-]+)?(\d+)\s*\/\s*(\d+)$/);
+    return f&&+f[3]>0?Number(f[1]??0)+Number(f[2])/Number(f[3]):NaN;
+  }
+  function estimate(panel){
+    const count=Number(panel.querySelector('[data-est-count]').value);
+    const length=parseLength(panel.querySelector('[data-est-length]').value);
+    const layers=Number(panel.querySelector('[data-est-layers]').value);
+    const result=panel.querySelector('[data-est-result]');
+    if(!Number.isInteger(count)||count<1||count>100000||!(length>0)||!Number.isFinite(length)){
+      result.textContent='Enter a positive length and a whole field count between 1 and 100,000.';return;
+    }
+    if(length>120){
+      result.textContent='A single piece this long exceeds a 10-ft stick. Select a longer stock length or obtain a specified joint for this field.';return;
+    }
+    const pieceCount=count*layers, perStick=length===120?1:Math.floor((120+1e-9)/(length+0.125));
+    if(!perStick){
+      result.textContent='This cut leaves less than the assumed ⅛-in cut allowance. Verify the stock and cutting method.';return;
+    }
+    const sticks=Math.ceil(pieceCount/perStick);
+    result.textContent=pieceCount+' pieces · '+perStick+' per full stick · '+sticks+' ten-foot '+(sticks===1?'stick':'sticks')+' required.';
+  }
+  function scheduleView(scenario){
+    const data=window.TrackData;
+    if(!data?.stockPlans) return '<p>The track schedule could not load.</p>';
+    const group=data.stockPlans[scenario],split=scenario==='transport', floor=group.pieces.filter(p=>p.layer==='floor').length,head=group.pieces.length-floor;
+    return '<h2>Floor and head track schedule</h2><p>Each labeled field has a U-shaped light track at the floor and another at the head. Adjacent fields can meet the same heavy post. A 10-ft stick is purchase stock.</p>'+
+      '<fieldset class="om-selectors"><legend>Field plan</legend>'+
+      ['standard','transport'].map(v=>'<label><input type="radio" name="om-track-plan" value="'+v+'" '+(v===scenario?'checked':'')+'> '+(v==='standard'?'Full fields':'96-in transport option')+'</label>').join('')+'</fieldset>'+
+      '<dl class="om-stats"><div><dt>Floor track</dt><dd>'+floor+' pieces</dd></div><div><dt>Head track</dt><dd>'+head+' pieces</dd></div><div><dt>10-ft sticks in this layout</dt><dd>'+group.stockCount+'</dd></div><div><dt>Whole sticks left from 18</dt><dd>'+group.reserve+'</dd></div></dl>'+
+      '<p><b>Pasted order · 21 ten-foot sticks.</b> This allocation leaves <b>'+(Number(receipt.track)-group.stockCount)+' whole sticks</b> from that order. The procurement allowance was 18 total.</p>'+
+      '<p>'+(split?'Splitting A1 and E1 at X = 80 in produces four shorter fields in place of two and adds two frame joints, each with floor and head track ends. The proposed short sections still need a connection detail before fabrication.':'Every planned field fits a single 10-ft track at each level. The gaps between fields at heavy posts form wall-to-post interfaces. The earlier X = 120 in butt splice on A is superseded here.')+'</p>'+
+      '<p>The totals include a provisional floor and head piece for the H nose. Excluding those two entries leaves '+(floor-1)+' lower and '+(head-1)+' upper pieces. Identify the issued nose detail before cutting.</p>'+
+      '<p>If stock is assigned to each layer separately, this layout uses <b>'+group.floorOnlyCount+' sticks for the floor</b> and <b>'+group.headOnlyCount+' for the head</b>.</p>'+
+      wallTable(scenario)+
+      '<details class="om-group"><summary>10-ft stock allocation <small>'+group.stockCount+' sticks</small></summary><div class="om-pad"><p>This is an estimating layout using nominal 120-in sticks and a '+safe(asLength(group.kerf))+' allowance per cut. Confirm actual stock, operator cut method, flange clearances, caps and fittings before marking steel. Offcuts in the last column are individual remnants.</p>'+boughtTable(scenario)+'</div></details>'+
+      estimatorMarkup()+sourceLine();
+  }
+  function interfaceView(){
+    return '<h2>Connection and support items awaiting details</h2><p>These interfaces have locations in the drawings. Their final components and quantities depend on a coordinated installation detail.</p><dl class="om-interfaces">'+
+      unresolved.map(([label,note])=>'<div><dt>'+safe(label)+'</dt><dd>'+safe(note)+'</dd></div>').join('')+'</dl><p class="om-source">Sources · Booth 494 Wall, Rail and Base Fit Review, pp. 3–11, and Plywood Floor Blueprint, p. 1.</p>';
+  }
+  function mount(element){
+    const counts=getCounts();let tab='receipt', scenario='standard', previousEdits=null;
+    element.innerHTML='<div class="om-root" data-order-matrix><div class="om-tabs" role="group" aria-label="Order comparison views">'+
+      [['receipt','Compare order'],['schedule','Track schedule'],['interfaces','Connection gaps']].map(([id,title])=>'<button type="button" data-order-tab="'+id+'">'+title+'</button>').join('')+'</div><section class="om-panel" data-om-panel></section></div>';
+    const panel=element.querySelector('[data-om-panel]');
+    function summary(){
+      const el=panel.querySelector('[data-order-summary]');if(!el)return;
+      const entered=materials.filter(r=>accepted(effective(r.id,counts)));
+      const low=entered.filter(r=>Number(effective(r.id,counts))<r.planned).length;
+      el.textContent=entered.length+' of '+materials.length+' material quantities known · '+low+' below allowance';
+      const status=panel.querySelector('[data-order-storage]');
+      if(status)status.textContent=storageAvailable?'Edits stay in this browser. Original ordered quantities are shown beside each entry.':'Edits are available in this session. Browser storage is unavailable.';
+      if(panel.querySelector('[data-om-restore]'))panel.querySelector('[data-om-restore]').disabled=!Object.keys(counts).length;
+    }
+    function paint(){
+      element.querySelectorAll('[data-order-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.orderTab===tab)));
+      if(tab==='receipt'){
+        panel.innerHTML='<h2>Compare the order with R1</h2><div class="om-shortage"><strong>Plywood · 1 more 4 × 8 ft sheet for the R1 floor</strong><p>The pasted order lists six sheets (192 sq ft). The 200 sq ft layout uses seven stock sheets for five full panels and five short panels.</p></div>'+
+          '<p>Ordered quantities come from the supplied item lines. The #8 floor screws appear without a visible pack count. Heavy structural channel, bases, ballast and connection hardware are unlisted. Verify separate purchases, existing tools and deliveries against these entries.</p>'+
+          '<p>Edit a quantity in the selling unit shown. Zero means confirmed absent. A blank means unknown.</p><div class="om-tally"><b data-order-summary></b><small data-order-storage></small><div class="om-reset"><button type="button" data-om-restore>Restore receipt values</button>'+(previousEdits?'<button type="button" data-om-undo>Undo restore</button>':'')+'</div></div>'+
+          groups.map((g,i)=>groupTable(g,counts,i)).join('');
+        summary();
+      } else {
+        panel.innerHTML=tab==='schedule'?scheduleView(scenario):interfaceView();
+        if(panel.querySelector('[data-est-result]'))estimate(panel);
+      }
+    }
+    function onClick(e){
+      const switcher=e.target.closest('[data-order-tab]');
+      if(switcher){tab=switcher.dataset.orderTab;paint();return;}
+      if(e.target.closest('[data-om-restore]')){
+        previousEdits={...counts};for(const id of Object.keys(counts))delete counts[id];
+        persist();paint();return;
+      }
+      if(e.target.closest('[data-om-undo]')&&previousEdits){
+        Object.assign(counts,previousEdits);previousEdits=null;persist();paint();
+      }
+    }
+    function onChange(e){
+      if(e.target.hasAttribute('data-est-layers'))estimate(panel);
+      if(e.target.name==='om-track-plan'){
+        scenario=e.target.value;paint();
+        panel.querySelector('input[name="om-track-plan"]:checked')?.focus({preventScroll:true});
+      }
+    }
+    function onInput(e){
+      const input=e.target, id=input.dataset.ordered;
+      if(input.matches('[data-est-count],[data-est-length],[data-est-layers]')){estimate(panel);return;}
+      if(!index.has(id))return;
+      const v=input.value.trim(), result=verdict(index.get(id),v);
+      if(accepted(v)||v===''){
+        if(v===(receipt[id]??''))delete counts[id]; else counts[id]=v;
+      }else counts[id]='';
+      previousEdits=null;panel.querySelector('[data-om-undo]')?.remove();
+      persist();input.setAttribute('aria-invalid',String(result.state==='invalid'));
+      const output=panel.querySelector('[data-balance="'+id+'"]');
+      output.textContent=result.text;output.dataset.state=result.state;
+      panel.querySelector('[data-provenance="'+id+'"]').textContent=provenance(index.get(id),counts);summary();
+    }
+    element.addEventListener('click',onClick);element.addEventListener('change',onChange);element.addEventListener('input',onInput);paint();
+    return {dispose(){element.removeEventListener('click',onClick);element.removeEventListener('change',onChange);element.removeEventListener('input',onInput);}};
+  }
+  window.OrderMatrix={mount};
+})();
+</script>
 <script>/* Page routing, illustrated work cards and a device-local checklist. */
 (() => {
   'use strict';
@@ -1327,6 +2218,7 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     if (Array.isArray(data)) done = new Set(data.filter(k=>checkable.includes(k)));
   } catch { saved=false; }
   let active = null, mapOptions=null, drawingOptions=null, overviewView='plan', query='', category='', zoom=1, toastTimer;
+  let activeWorkspace=null;
   function notice(message) { const node=$('toast');node.textContent=message;node.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{node.hidden=true;},3600); }
   function crumb(items) {
     return '<nav class="crumb" aria-label="Breadcrumb">'+
@@ -1340,7 +2232,14 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     try { a=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent); }
     catch { return {name:'missing'}; }
     if(!a.length||a[0]==='overview'&&a.length===1)return {name:'overview'};
-    if(['parts','studio','references'].includes(a[0])&&a.length===1)return {name:a[0]};
+    if(['parts','studio','references','materials'].includes(a[0])&&a.length===1)return {name:a[0]};
+    if(a[0]==='assembly'){
+      if(a.length===1)return {name:'assembly'};
+      if(/^[A-J]$/i.test(a[1]||'')&&(a.length===2||a.length===3&&['transport','standard'].includes(a[2])))return {name:'assembly',wall:a[1].toUpperCase(),variant:a[2]||'standard'};
+      if(a.length===3&&a[1]==='sample'&&['flange','plywood'].includes(a[2]))return {name:'assembly',sample:a[2]};
+      if(a.length===3&&a[1]==='joint'&&['splice-A','splice-E'].includes(a[2]))return {name:'assembly',joint:a[2],variant:'transport'};
+      if(a.length===3&&a[1]==='piece'&&byId.has(a[2]))return {name:'assembly',piece:a[2]};
+    }
     if(a[0]==='phase' && (a.length===2 || a.length===3)){
       const p=phases.find(p=>p.id===a[1]); if(p&&a.length===2)return {name:'phase',p};
       const s=p?.steps.find(s=>s.id===a[2]);if(s)return {name:'step',p,s};
@@ -1354,8 +2253,9 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     const p=active.p;
     $('phaseNav').innerHTML=phases.map((ph,i)=>`<a class="ph-link" href="${pUrl(ph)}" ${p===ph?'aria-current="step"':''}><span class="phase-no">${num(i+1)}</span><span>${esc(ph.title)}</span></a>`).join('');
     $('overviewNav').toggleAttribute('aria-current',active.name==='overview'); if(active.name==='overview')$('overviewNav').setAttribute('aria-current','page');
-    document.querySelectorAll('[data-top]').forEach(a=>{const n=['parts','studio'].includes(active.name)?active.name:'guide';if(a.dataset.top===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    const options=[['#/overview','Plan overview'],...phases.map((v,i)=>[pUrl(v),num(i+1)+' · '+v.title]),['#/parts','Parts index'],['#/references','Sources and open details'],['#/studio','3D studio']];
+    const section=active.name==='studio'?'assembly':['parts','materials','assembly'].includes(active.name)?active.name:'guide';
+    document.querySelectorAll('[data-top]').forEach(a=>{if(a.dataset.top===section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    const options=[['#/overview','Plan overview'],['#/assembly','3D assembly'],['#/materials','Order check and stock plan'],...phases.map((v,i)=>[pUrl(v),num(i+1)+' · '+v.title]),['#/parts','Parts index'],['#/references','Sources and open details'],['#/studio','Editable floorplan studio']];
     $('jumpPhase').innerHTML=options.map(([u,t])=>`<option value="${esc(u)}">${esc(t)}</option>`).join('');
     $('jumpPhase').value=p?pUrl(p):(active.name==='piece'?'#/parts':'#/'+active.name);
     $('progressBox').innerHTML=`<strong>Your checklist</strong><progress value="${done.size}" max="${checkable.length}"></progress><span>${done.size} of ${checkable.length} available checks</span><small>${saved?'Saved on this device':'This session only'}</small>`;
@@ -1385,7 +2285,12 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     return crumb([[p.short]])+header('Phase '+num(i+1)+' of '+num(phases.length),p.title,p.summary,btn('Open step 1',sUrl(p,first),true))+
       '<div class="phase-work">'+planPane('Phase map',{ids,phase:p.id})+
       `<section class="section"><div class="between"><h2>Steps</h2><span class="small-text">${p.steps.length} in this phase</span></div><div class="step-list">${p.steps.map((s,j)=>stepRow(p,s,j)).join('')}</div></section></div>`+
-      related(ids,'Pieces and junctions in this phase')+nextPhase(i);
+      related(ids,'Pieces and junctions in this phase')+phaseWorkspaceLink(p)+nextPhase(i);
+  }
+  function phaseWorkspaceLink(p){
+    if(p.id==='receive')return btn('Check order quantities','#/materials');
+    if(['walls','posts','overhead','finishes','floor'].includes(p.id))return btn('Inspect physical pieces in 3D','#/assembly');
+    return '';
   }
   function nextPhase(i){return '<div class="subnav">'+(i?btn('Previous phase',pUrl(phases[i-1])):'<span></span>')+(i<phases.length-1?btn('Next phase',pUrl(phases[i+1])):btn('Plan overview','#/overview'))+'</div>';}
   function related(ids,title){
@@ -1411,13 +2316,21 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
   function utilityButtons(){return '<div class="actions"><button data-share type="button">Copy link</button><button data-print type="button">Print card</button></div>';}
   function stepPage(p,s){
     const opts={ids:s.items,step:s,phase:p.id},marked=done.has(key(p,s));
+    const samples={'light-frame-sample':[['Stud-to-track screw in 3D','#/assembly/sample/flange'],['Track-to-plywood screw in 3D','#/assembly/sample/plywood']],
+      'rear-fields':[['Wall A in 3D','#/assembly/A'],['Wall A transport joint','#/assembly/joint/splice-A']],
+      'inner-fields':[['Wall E in 3D','#/assembly/E'],['Wall E transport joint','#/assembly/joint/splice-E']],
+      'count-floor':[['Compare plywood with the order','#/materials']],
+      'sort-metal':[['Inspect the steel profiles','#/assembly'],['Check ordered stock','#/materials']]};
+    const links=(samples[s.id]||[]).map(([label,href])=>btn(label,href)).join('');
     return crumb([[p.short,pUrl(p)],['Step '+(p.steps.indexOf(s)+1)]])+header('Phase '+num(phases.indexOf(p)+1)+'  /  Step '+(p.steps.indexOf(s)+1)+' of '+p.steps.length,s.title,s.action)+
       `<article class="instruction">${illustration(opts)}<div class="pad">${holdBox(s.hold)}${toolsList(s.tools)}<h2 class="section">Procedure</h2>${manual(s.instructions)}${checkBox(s.check)}<p class="ref">Source · ${esc(s.source)}</p></div><footer class="stepfoot"><div>${s.hold?'<span class="status hold">Installation on hold</span>':`<button data-done type="button" class="${marked?'':'primary'}" aria-pressed="${marked}">${marked?'Checked · undo':'Mark step checked'}</button>`} ${!s.hold?'<small>On this device</small>':''}</div>${utilityButtons()}</footer></article>`+
-      related(s.items,'Open a piece or junction card')+mapDisclosure(opts)+nextSteps(p,s);
+      (links?'<div class="actions">'+links+'</div>':'')+related(s.items,'Open a piece or junction card')+mapDisclosure(opts)+nextSteps(p,s);
   }
   function piecePage(p,s,c){
     const opts={ids:[c.id],selected:c.id,step:s,phase:p.id};
-    return crumb([['Parts index','#/parts'],[c.category]])+header(c.category,c.label,c.detail,btn('Open installation step',sUrl(p,s),true))+
+    const assembly=c.id.startsWith('wall-')?'#/assembly/'+c.id.slice(5):'#/assembly/piece/'+encodeURIComponent(c.id);
+    const inspect=c.category==='Tables'?'':btn('Inspect in 3D',assembly);
+    return crumb([['Parts index','#/parts'],[c.category]])+header(c.category,c.label,c.detail,btn('Open installation step',sUrl(p,s),true)+inspect)+
       `<article class="piece-meta">${illustration(opts)}<dl class="measure-list">${c.measurements.map(m=>`<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join('')}</dl><div class="pad"><h2>Identify and position</h2>${manual(c.instructions)}${checkBox(c.check)}${holdBox(c.hold)}<p class="ref">Source · ${esc(s.source)}</p></div><footer class="stepfoot">${btn('Phase map',pUrl(p))}${utilityButtons()}</footer></article>`+mapDisclosure(opts)+related(s.items.filter(x=>x!==c.id),'Other pieces in this step');
   }
   function searchResults(){
@@ -1448,9 +2361,10 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
     frame.srcdoc=new TextDecoder().decode(bytes);frame.dataset.loaded='true';
   }
   function render(scroll=true){
+    activeWorkspace?.dispose?.();activeWorkspace=null;
     active=parseRoute();const {name,p,s,c}=active;mapOptions=null;drawingOptions=null;
     if($('mapDialog').open)$('mapDialog').close();
-    navigation();document.body.classList.toggle('studio-mode',name==='studio');$('studioShell').hidden=name!=='studio';
+    navigation();document.body.classList.toggle('studio-mode',name==='studio');document.body.classList.toggle('assembly-mode',name==='assembly');$('studioShell').hidden=name!=='studio';
     let markup;
     switch(name){
       case 'overview':markup=overview();break;
@@ -1459,10 +2373,14 @@ main{min-width:0;padding:clamp(21px,3vw,46px) clamp(15px,3.5vw,60px) 72px}.mobil
       case 'piece':markup=piecePage(p,s,c);break;
       case 'parts':markup=partsPage();break;
       case 'references':markup=references();break;
-      case 'studio':markup=header('Editable project','Floorplan Studio','Studio edits save as a separate project. The crew instructions follow the R1 reference map.',btn('Back to crew guide','#/overview'));break;
+      case 'materials':markup=header('R1 procurement','Order check','Compare your order with the wall-material allowance, then see how the track pieces fit into stock lengths.',btn('View pieces in 3D','#/assembly'))+'<section id="materialsWorkspace" aria-label="Order quantities and stock layout"></section>';break;
+      case 'assembly':markup=header('R1 component model','3D assembly','Inspect the light-steel track, studs, heavy channel and connection interfaces.',btn('Order and stock counts','#/materials')+btn('Edit floor plan','#/studio'))+'<section id="assemblyWorkspace" aria-label="Explorable assembly model"></section>';break;
+      case 'studio':markup=header('Editable project','Floorplan Studio','Studio edits save as a separate project. The crew instructions and component takeoff follow the R1 reference map.',btn('View physical assembly','#/assembly'));break;
       default:markup=header('Page unavailable','Guide link not found','Choose a phase or search the parts index.',btn('Open overview','#/overview',true));
     }
     $('screen').innerHTML=markup;
+    if(name==='materials')activeWorkspace=OrderMatrix.mount($('materialsWorkspace'));
+    if(name==='assembly')activeWorkspace=AssemblyView.mount($('assemblyWorkspace'),{wall:active.wall,piece:active.piece,variant:active.variant,sample:active.sample,joint:active.joint});
     if(name==='parts'){searchResults();$('partSearch').addEventListener('input',e=>{query=e.target.value;searchResults();});$('partCategory').addEventListener('change',e=>{category=e.target.value;searchResults();});}
     if(name==='studio')loadStudio();
     document.title=($('screen').querySelector('h1')?.textContent||'Booth 494')+' · Orama field guide';
